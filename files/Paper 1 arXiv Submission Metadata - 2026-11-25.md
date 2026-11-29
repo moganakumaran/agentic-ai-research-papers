@@ -6,7 +6,9 @@ except where a field is explicitly marked as a recommendation or TO UPDATE.
 
 ## Title
 
-Episodic Failure Memory Does Not Help Text-to-SQL Agents: A Compute-Fair, Corrected-Label Evaluation on BIRD
+Episodic Failure Memory Does Not Help Text-to-SQL Agents: An Attempt-Matched, Corrected-Label Evaluation on BIRD
+
+**Retitle note (2026-11-28):** the title above is the author's chosen retitle of the same day, replacing the earlier "Episodic Failure Memory Does Not Help Text-to-SQL Agents: A Compute-Fair, Corrected-Label Evaluation on BIRD". Only the subtitle changed ("A Compute-Fair" → "An Attempt-Matched"), naming the protocol's actual property; the PVLDB version carries the same change plus its `[Experiment, Analysis & Benchmark]` suffix. Body-text uses of "compute-fair" as a defined term (§4) are unchanged. The Comments page count below (25 pages) was re-confirmed against the retitled build the same day.
 
 ## Author
 
@@ -41,7 +43,7 @@ Episodic memory of past failures is widely assumed to help LLM agents, and memor
 4. **⚠ Abstract length.** The verbatim abstract above is 4,047 characters; arXiv's submission form caps the abstract field at 1,920 characters. A shortened abstract (same claims, compressed) will be needed for the form itself — the full text above is the manuscript's abstract, kept verbatim here for the record.
 5. **Title form.** Use the title exactly as above for arXiv — the `[Experiment, Analysis & Benchmark]` suffix belongs only to the PVLDB version, not the arXiv one.
 
-## Compressed abstract for the arXiv form — FINAL (approved by Mohan, 2026-11-25)
+## Compressed abstract for the arXiv form — FINAL (approved by Mohan, 2026-11-25; revised 1,904-character version re-approved by Mohan as-is, 2026-11-28)
 
 Drafted 2026-11-25 for the arXiv submission form's abstract field (cap 1,920 characters including spaces) and approved by Mohan the same day, including his addition of the corrected-label memory figure (−0.5) from §5.2 — the one claim below sourced to the paper body rather than the full abstract. Every other claim and number is taken from the full abstract above — nothing new, nothing strengthened. The manuscript's own abstract is unchanged; this is only for the form field.
 

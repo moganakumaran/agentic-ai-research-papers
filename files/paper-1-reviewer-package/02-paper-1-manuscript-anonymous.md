@@ -1,4 +1,4 @@
-# Episodic Failure Memory Does Not Help Text-to-SQL Agents: A Compute-Fair, Corrected-Label Evaluation on BIRD
+# Episodic Failure Memory Does Not Help Text-to-SQL Agents: An Attempt-Matched, Corrected-Label Evaluation on BIRD
 
 **Anonymous Author(s)**
 *Manuscript draft — submitted for double-blind review. Author-identifying information, affiliations, and acknowledgments are withheld.*
