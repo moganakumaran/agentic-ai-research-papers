@@ -1,0 +1,31 @@
+{
+ "precision_orig": {
+  "k": 24,
+  "n": 100,
+  "wilson": [
+   0.1669132550788802,
+   0.33232336428099796
+  ]
+ },
+ "precision_corr": {
+  "k": 21,
+  "n": 62,
+  "wilson": [
+   0.23341701803417314,
+   0.4628230055039211
+  ]
+ },
+ "same62": {
+  "orig": 18,
+  "corr": 21,
+  "both": 17,
+  "orig_only": 1,
+  "corr_only": 4,
+  "neither": 40
+ },
+ "groups": {
+  "paired_ep_correct": 24,
+  "paired_ep_incorrect": 76,
+  "paired_ep_mixed": 0
+ }
+}

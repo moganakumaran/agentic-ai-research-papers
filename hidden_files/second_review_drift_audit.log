@@ -1,0 +1,71 @@
+[1/60] q5 schema_column_rename: flags=0
+[2/60] q346 schema_column_rename: flags=0
+[3/60] q531 data_unit_change: flags=0
+[4/60] q1471 category_merge: flags=0
+[5/60] q1025 data_unit_change: flags=1
+[6/60] q94 temporal_grain_change: flags=0
+[7/60] q846 data_unit_change: flags=1
+[8/60] q1317 schema_column_rename: flags=0
+[9/60] q717 data_value_recode: flags=0
+[10/60] q1149 schema_column_rename: flags=0
+[11/60] q195 schema_column_rename: flags=0
+[12/60] q12 schema_column_rename: flags=0
+[13/60] q347 data_value_recode: flags=0
+[14/60] q532 schema_column_rename: flags=0
+[15/60] q1483 data_value_recode: flags=0
+[16/60] q1028 schema_column_rename: flags=0
+[17/60] q95 temporal_grain_change: flags=0
+[18/60] q847 data_unit_change: flags=1
+[19/60] q1322 schema_column_rename: flags=0
+[20/60] q719 data_value_recode: flags=0
+[21/60] q1150 schema_column_rename: flags=0
+[22/60] q197 category_merge: flags=0
+[23/60] q17 schema_column_rename: flags=0
+[24/60] q349 schema_column_rename: flags=0
+[25/60] q533 schema_column_rename: flags=0
+[26/60] q1484 schema_column_rename: flags=0
+[27/60] q1030 data_unit_change: flags=1
+[28/60] q98 category_merge: flags=0
+[29/60] q859 data_value_recode: flags=0
+[30/60] q1323 schema_column_rename: flags=0
+[31/60] q723 data_value_recode: flags=0
+[32/60] q1152 schema_column_rename: flags=0
+[33/60] q198 category_merge: flags=0
+[34/60] q24 data_unit_change: flags=0
+[35/60] q352 schema_column_rename: flags=0
+[36/60] q539 category_merge: flags=0
+[37/60] q1486 data_value_recode: flags=0
+[38/60] q1032 data_unit_change: flags=1
+[39/60] q99 temporal_grain_change: flags=0
+[40/60] q861 category_merge: flags=0
+[41/60] q1331 schema_type_change: flags=0
+[42/60] q726 data_value_recode: flags=0
+[43/60] q1156 null_semantics_change: flags=0
+[44/60] q200 category_merge: flags=0
+[45/60] q25 schema_column_rename: flags=0
+[46/60] q366 data_value_recode: flags=0
+[47/60] q549 category_merge: flags=0
+[48/60] q1493 data_value_recode: flags=0
+[49/60] q1035 schema_column_rename: flags=0
+[50/60] q116 schema_type_change: flags=0
+[51/60] q862 data_unit_change: flags=1
+[52/60] q1334 category_merge: flags=0
+[53/60] q728 schema_type_change: flags=0
+[54/60] q1157 data_unit_change: flags=1
+[55/60] q201 schema_column_rename: flags=0
+[56/60] q27 schema_column_rename: flags=0
+[57/60] q371 schema_column_rename: flags=0
+[58/60] q565 schema_type_change: flags=0
+[59/60] q1498 schema_column_rename: flags=0
+[60/60] q1036 temporal_grain_change: flags=0
+total 60; clean-51 flagged: 0; known-defective flagged: 7/9
+CONTROL q1471 (category_merge): flags=[]
+CONTROL q1025 (data_unit_change): flags=['C3 zero-row collapse (orig >=1 row, drifted 0 rows)']
+CONTROL q846 (data_unit_change): flags=['C3 zero-row collapse (orig >=1 row, drifted 0 rows)']
+CONTROL q847 (data_unit_change): flags=['C3 zero-row collapse (orig >=1 row, drifted 0 rows)']
+CONTROL q1030 (data_unit_change): flags=['C3 zero-row collapse (orig >=1 row, drifted 0 rows)']
+CONTROL q98 (category_merge): flags=[]
+CONTROL q1032 (data_unit_change): flags=['C3 zero-row collapse (orig >=1 row, drifted 0 rows)']
+CONTROL q862 (data_unit_change): flags=['C6 unit-change count collapse to 0 (q862 mode)']
+CONTROL q1157 (data_unit_change): flags=['C3 zero-row collapse (orig >=1 row, drifted 0 rows)']
+wrote second_review_drift_audit.json
