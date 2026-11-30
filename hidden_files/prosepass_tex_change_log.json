@@ -1,0 +1,252 @@
+[
+ {
+  "pair": 0,
+  "old_flat": "It is non-significant, and against the verifier-matched baseline the advantage is only $+1.3$ points ($+1.5$ corrected; \\S5.2), because generate-and-select bypasses the self-verifier the other arms use.",
+  "new": "Against the verifier-matched baseline the advantage shrinks to $+1.3$ points ($+1.5$ corrected; \\S5.2), and it is non-significant, because generate-and-select bypasses the self-verifier the other arms use."
+ },
+ {
+  "pair": 1,
+  "old_flat": "Under a strictly enforced cap in the replication, the same arm is null on original labels as well.",
+  "new": "Under a strictly enforced cap in the replication, the same arm is null on original labels too."
+ },
+ {
+  "pair": 2,
+  "old_flat": "On this substrate, under attempt-matched comparison, episodic failure memory of the form we test is not where the gains are.",
+  "new": "So on this substrate, under attempt-matched comparison, the gains are not in episodic failure memory of the form we test."
+ },
+ {
+  "pair": 3,
+  "old_flat": "An earlier draft reported the corrected margin as exactly 0.0; that figure used corrected golds from a file that also revises the questions the agents never saw, and is withdrawn under Amendment A16 (\\S7).",
+  "new": "An earlier draft reported the corrected margin as exactly 0.0. That figure used corrected golds from a file that also revises the questions the agents never saw; it is withdrawn under Amendment A16 (\\S7)."
+ },
+ {
+  "pair": 4,
+  "old_flat": "The two headline contrasts use different task sets, so we also computed the original-label contrasts on the identical 49 tasks, from the stored traces.",
+  "new": "The two headline contrasts use different task sets. So we also computed the original-label contrasts on the identical 49 tasks, from the stored traces."
+ },
+ {
+  "pair": 5,
+  "old_flat": "For data agents, the intuition seems especially strong. Data agents are systems that answer questions by generating and executing SQL over enterprise schemas.",
+  "new": "For data agents the intuition seems especially strong: these are systems that answer questions by generating and executing SQL over enterprise schemas."
+ },
+ {
+  "pair": 6,
+  "old_flat": "The highest BIRD accuracy reported by a multi-agent Text-to-SQL system at its time, CHASE-SQL (73.01\\% dev, 73.0\\% test), is a generate-and-select method whose gains come at explicitly higher test-time compute; it says nothing about memory.",
+  "new": "CHASE-SQL, the multi-agent Text-to-SQL system with the highest BIRD accuracy reported at its time (73.01\\% dev, 73.0\\% test), is a generate-and-select method. Its gains come at explicitly higher test-time compute, and it says nothing about memory."
+ },
+ {
+  "pair": 7,
+  "old_flat": "General-domain work offers a cautionary signal: consolidated LLM memory can degrade performance below a no-memory baseline",
+  "new": "Signals from general-domain work are cautionary: consolidated LLM memory can degrade performance below a no-memory baseline"
+ },
+ {
+  "pair": 8,
+  "old_flat": "Meanwhile the labels themselves are suspect. A recent audit of BIRD and Spider 2.0 reported a 52.8\\% annotation error rate on the BIRD Mini-Dev subset it audited, with leaderboard rank shifts of up to nine places after correction.",
+  "new": "The labels are suspect too. A recent audit of BIRD and Spider 2.0 put the annotation error rate at 52.8\\% on the BIRD Mini-Dev subset it audited, with leaderboard rank shifts of up to nine places after correction."
+ },
+ {
+  "pair": 9,
+  "old_flat": "Sixty execution-verified drifted database variants (55\\% silent semantic drift), a same-task undrifted control, and a frozen pre-drift memory arm let us measure both the drift effect and negative transfer directly:",
+  "new": "Sixty execution-verified drifted database variants (55\\% silent semantic drift), a same-task undrifted control, and a frozen pre-drift memory arm: together they let us measure the drift effect and negative transfer directly."
+ },
+ {
+  "pair": 10,
+  "old_flat": "Memory episodes are acquired only from agent-discovered, execution-verified remediations; gold SQL never touches the store. The acquisition rate (56.5\\%) is reported as a headline statistic, so a null result cannot be dismissed as an empty store.",
+  "new": "Memory episodes are acquired only from agent-discovered, execution-verified remediations; gold SQL never touches the store. We report the acquisition rate (56.5\\%) as a headline statistic, so nobody can dismiss a null result as an empty store."
+ },
+ {
+  "pair": 11,
+  "old_flat": "BIRD~\\cite{bird} is the standard large-scale Text-to-SQL benchmark: 12,751 question--SQL pairs over 95 databases, where GPT-4 reached 54.89\\% execution accuracy against 92.96\\% human performance. Spider 2.0~\\cite{spider2} moves to enterprise workflows, where a leading agent scored 17.0\\% (arXiv v1) to 21.3\\% (ICLR 2025 version) --- version matters when quoting results. Jin et al.~\\cite{jin} audited both benchmarks and reported an annotation error rate of 52.8\\% on the BIRD Mini-Dev subset they audited, with corrected-label rank shifts of $-9$ to $+9$ places.",
+  "new": "BIRD~\\cite{bird} is the standard large-scale Text-to-SQL benchmark: 12,751 question--SQL pairs over 95 databases. On it, GPT-4 reached 54.89\\% execution accuracy; human performance is 92.96\\%. Spider 2.0~\\cite{spider2} moves to enterprise workflows, where a leading agent scored 17.0\\% (arXiv v1) to 21.3\\% (ICLR 2025 version). Version matters when quoting results. Jin et al.~\\cite{jin} audited both benchmarks and reported an annotation error rate of 52.8\\% on the BIRD Mini-Dev subset they audited, with corrected-label rank shifts of $-9$ to $+9$ places."
+ },
+ {
+  "pair": 12,
+  "old_flat": "DIN-SQL~\\cite{dinsql} reaches 50.72\\% dev with a single model under decomposed prompting, so decomposition gains are not inherently multi-agent.",
+  "new": "DIN-SQL~\\cite{dinsql} reaches 50.72\\% dev with a single model under decomposed prompting --- decomposition gains are not inherently multi-agent."
+ },
+ {
+  "pair": 13,
+  "old_flat": "The canonical memory mechanisms are general-domain.",
+  "new": "The canonical memory mechanisms come from the general domain."
+ },
+ {
+  "pair": 14,
+  "old_flat": "None of these was evaluated on Text-to-SQL or any data-agent task.",
+  "new": "None was evaluated on Text-to-SQL, or on any data-agent task."
+ },
+ {
+  "pair": 15,
+  "old_flat": "Our A1/A2 arms implement one form of the episodic family: verbatim replay of raw traces of the agent's own execution-verified, self-accepted repairs, with no LLM consolidation and no distillation into lessons.",
+  "new": "Our A1/A2 arms implement one form of the episodic family. They replay raw traces verbatim: the agent's own execution-verified, self-accepted repairs, with no LLM consolidation and no distillation into lessons."
+ },
+ {
+  "pair": 16,
+  "old_flat": "The deployment-realistic cell is that conjunction, and a gap analysis of it (two scoped passes over arXiv and major venues, November 2026) found no study in it.",
+  "new": "That conjunction is the deployment-realistic cell. A gap analysis of it, two scoped passes over arXiv and major venues in November 2026, found no study in it."
+ },
+ {
+  "pair": 17,
+  "old_flat": "A6 validated the adjustment by execution, but it never compared drifted against original results task by task, and direct execution now shows the construction is not uniformly valid: 9 of the 60 tasks are semantically defective as posed (Amendment A16). Seven unit-change tasks scaled an ID or join-key column on one side of a join only, severing it (the drifted golds of q1025, q1030, q1032, q846, q847, and q1157 return empty; q862's intended count of 12 collapses to 0), and two category merges removed the category the question explicitly targets (q1471: EUR merged into CZK; q98: the weekly category merged away).",
+  "new": "A6 validated the adjustment by execution. What it never did was compare drifted against original results task by task, and direct execution now shows the construction is not uniformly valid: 9 of the 60 tasks are semantically defective as posed (Amendment A16). Seven unit-change tasks scaled an ID or join-key column on one side of a join only, severing it (the drifted golds of q1025, q1030, q1032, q846, q847, and q1157 return empty; q862's intended count of 12 collapses to 0). Two category merges removed the very category the question targets (q1471: EUR merged into CZK; q98: the weekly category merged away)."
+ },
+ {
+  "pair": 18,
+  "old_flat": "The adjustment is not optional: unadjusted corrected golds do not execute on renamed schemas (22 of 23), so an unadjusted corrected view under drift is mechanically broken.",
+  "new": "The adjustment is not optional. Unadjusted corrected golds do not execute on renamed schemas (22 of 23); an unadjusted corrected view under drift is mechanically broken."
+ },
+ {
+  "pair": 19,
+  "old_flat": "The drift rescoring uses a 90-second execution limit (Amendment A16): at A6's 15-second limit, slow card\\_games queries ($\\sim$28 s, matching the adjusted gold) time out and A6's own published drift contrasts do not reproduce on this machine; at 90 seconds all 19 reproduce digit-for-digit (\\S7).",
+  "new": "The drift rescoring uses a 90-second execution limit (Amendment A16). At A6's 15-second limit, slow card\\_games queries ($\\sim$28 s, matching the adjusted gold) time out, and A6's own published drift contrasts do not reproduce on this machine. At 90 seconds, all 19 reproduce digit-for-digit (\\S7)."
+ },
+ {
+  "pair": 20,
+  "old_flat": "No LLM consolidation is applied.",
+  "new": "Stored episodes get no LLM consolidation."
+ },
+ {
+  "pair": 21,
+  "old_flat": "Three fallback paths complete the as-run behaviour: no candidate executes $\\rightarrow$ the first candidate is returned, marked unaccepted, with no selector call; the selector call exceeds the remaining budget $\\rightarrow$ the first executed candidate is returned; the budget estimator blocks every candidate call $\\rightarrow$ a single capped ``mercy'' call instead (Amendment A13; \\S5.5).",
+  "new": "Three fallback paths complete the as-run behaviour. If no candidate executes, the first candidate is returned, marked unaccepted, with no selector call. If the selector call exceeds the remaining budget, the first executed candidate is returned. If the budget estimator blocks every candidate call, a single capped ``mercy'' call is made (Amendment A13; \\S5.5)."
+ },
+ {
+  "pair": 22,
+  "old_flat": "A1's mechanism with the store built on the original databases before drift (16--22 episodes per run), frozen at the drift boundary, and never updated during the drift phase.",
+  "new": "A1's mechanism, but with the store built on the original databases before drift (16--22 episodes per run): frozen at the drift boundary, never updated during the drift phase."
+ },
+ {
+  "pair": 23,
+  "old_flat": "The acquisition rule is the methodological core of the study, because a memory evaluation is only meaningful if the memory could plausibly have been built in deployment.",
+  "new": "The acquisition rule is the methodological core of the study. A memory evaluation means little if the memory could not plausibly have been built in deployment."
+ },
+ {
+  "pair": 24,
+  "old_flat": "``Verified'' here means exactly that conjunction: the remediation executed, and the agent's own verifier accepted it, never checked against gold. Correctness played no part in acquisition; it was assessed only retrospectively, in the post-hoc audit reported in \\S7.",
+  "new": "``Verified'' here means exactly that conjunction. The remediation executed, and the agent's own verifier accepted it, never checked against gold. Correctness played no part in acquisition and was assessed only retrospectively, in the post-hoc audit reported in \\S7."
+ },
+ {
+  "pair": 25,
+  "old_flat": "It is reported as a headline statistic alongside accuracy, so that a null accuracy result can be checked against the possibility that the store was simply empty. The rule is enforced in harness code, not by convention.",
+  "new": "It is reported as a headline statistic alongside accuracy, so that a null accuracy result can be checked against the possibility that the store was simply empty. And the rule is enforced in harness code, not by convention."
+ },
+ {
+  "pair": 26,
+  "old_flat": "Failure classes were derived by blind open coding of dry-run traces (two annotators, 6/6 per-task primary-defect agreement on the local-model run; seed classes admitted only at reconciliation), then frozen before the study:",
+  "new": "Failure classes come from blind open coding of dry-run traces (two annotators, 6/6 per-task primary-defect agreement on the local-model run; seed classes admitted only at reconciliation), frozen before the study:"
+ },
+ {
+  "pair": 27,
+  "old_flat": "Scoring is execution accuracy under our own scorer (released as \\texttt{results\\_equal} in \\texttt{pilot\\_lib.py}); it is not the official BIRD evaluation script. A post-hoc parity check rescoring the stored primary-split predictions under the official BIRD evaluator (set equality, duplicates collapsed) flips 62 of 1,552 arm judgments, all in one direction: the official scorer is strictly more lenient, since our multiset comparison counts duplicate rows. Both scorings are reported (\\S5.1); no headline conclusion changes. Predicted and gold SQL are each executed read-only against the task's database under the same 10-second limit, with result sets fetched up to 100,000 rows. A prediction that errors, times out, or is absent scores incorrect. A gold execution that errors or times out likewise makes the comparison false for every arm. The comparison first converts every cell value to its string representation. Column names are never compared; column order matters only through row position. If the gold query contains ORDER BY, the two stringified row lists must be identical in order; otherwise they are compared as multisets (sorted row tuples), so duplicate rows count with multiplicity. There is no numeric tolerance: values must match exactly after string conversion, so 1 and 1.0 differ, and dates and timestamps compare as their stored strings.",
+  "new": "Scoring is execution accuracy under our own scorer (released as \\texttt{results\\_equal} in \\texttt{pilot\\_lib.py}), not the official BIRD evaluation script. We did rescore the stored primary-split predictions under the official BIRD evaluator post hoc (set equality, duplicates collapsed): 62 of 1,552 arm judgments flip, all in one direction. The official scorer is strictly more lenient, since our multiset comparison counts duplicate rows. Both scorings are reported (\\S5.1); no headline conclusion changes. Predicted and gold SQL are each executed read-only against the task's database under the same 10-second limit, with result sets fetched up to 100,000 rows. A prediction that errors, times out, or is absent scores incorrect; so does a gold execution that errors or times out, which makes the comparison false for every arm. The comparison first converts every cell value to its string representation. Column names are never compared. Column order matters only through row position. If the gold query contains ORDER BY, the two stringified row lists must be identical in order; otherwise they are compared as multisets (sorted row tuples), so duplicate rows count with multiplicity. There is no numeric tolerance. Values must match exactly after string conversion, so 1 and 1.0 differ, and dates and timestamps compare as their stored strings."
+ },
+ {
+  "pair": 28,
+  "old_flat": "The frozen protocol's primary contrast is A1$-$A0 on the repeated-failure split; all other contrasts are secondary, reported with the same paired machinery so the reader can judge multiplicity directly.",
+  "new": "The frozen protocol's primary contrast is A1$-$A0 on the repeated-failure split. Everything else is secondary, reported with the same paired machinery so the reader can judge multiplicity directly."
+ },
+ {
+  "pair": 29,
+  "old_flat": "and neither changes the frozen primary contrasts.",
+  "new": "and neither addition changes the frozen primary contrasts."
+ },
+ {
+  "pair": 30,
+  "old_flat": "Restricting the corrected view to the 15 tasks whose golds actually changed leaves the contrast at exactly 0.0 points ($-10.0\\ldots+10.0$). The corrected-label null is therefore not a dilution artifact of the 34 audited-unchanged tasks.",
+  "new": "Restrict the corrected view to the 15 tasks whose golds actually changed and the contrast sits at exactly 0.0 points ($-10.0\\ldots+10.0$). So the corrected-label null is not a dilution artifact of the 34 audited-unchanged tasks."
+ },
+ {
+  "pair": 31,
+  "old_flat": "A1's Session-2 trajectories used a mean of 3,506 tokens against A0's 2,862 ($+22\\%$, the injected memory context) at essentially identical attempt counts (1.69 vs 1.68).",
+  "new": "A1's Session-2 trajectories used a mean of 3,506 tokens against A0's 2,862 ($+22\\%$: the injected memory context), at essentially identical attempt counts (1.69 vs 1.68)."
+ },
+ {
+  "pair": 32,
+  "old_flat": "A3 is the study's only positive arm on original labels: 0.637 pass@1. It beats A0 by \\textbf{$+9.8$ points ($+4.1\\ldots+16.0$)} and A1 by \\textbf{$+11.6$ ($+5.7\\ldots+18.0$)}.",
+  "new": "On original labels, A3 is the only positive arm: 0.637 pass@1, beating A0 by \\textbf{$+9.8$ points ($+4.1\\ldots+16.0$)} and A1 by \\textbf{$+11.6$ ($+5.7\\ldots+18.0$)}."
+ },
+ {
+  "pair": 33,
+  "old_flat": "A second, independent reason not to read the $+9.8$ as a clean selection win: as run, A3 generates three candidates from one prompt each (no error feedback, no retry) and returns the selector's pick without the self-verification step A0 and A1 apply (\\S3.3), and \\S5.6 shows the verifier is a net harm, removing it raises A0 by 8.5 points, so part of A3's advantage may be verifier avoidance rather than selection. The verifier-matched contrast bears this out: against the verifier-off no-memory baseline (Amendment A14), A3 beats A0 by only \\textbf{$+1.3$ points ($-1.8\\ldots+4.4$)} on original labels and \\textbf{$+1.5$ ($-4.6\\ldots+7.1$)} on corrected labels, neither significant. The replication (\\S5.5) adds a third leg: under a strictly enforced token cap, A3 is null on original labels too. The $+9.8$ therefore rests jointly on the label view, the token budget, and the verifier asymmetry; no single contrast rescues it as a method win.",
+  "new": "A second, independent reason not to read the $+9.8$ as a clean selection win. As run, A3 generates three candidates from one prompt each (no error feedback, no retry) and returns the selector's pick without the self-verification step A0 and A1 apply (\\S3.3). The verifier matters here. \\S5.6 shows it is a net harm; removing it raises A0 by 8.5 points, so part of A3's advantage may be verifier avoidance rather than selection. The verifier-matched contrast bears this out. Against the verifier-off no-memory baseline (Amendment A14), A3 beats A0 by only \\textbf{$+1.3$ points ($-1.8\\ldots+4.4$)} on original labels and \\textbf{$+1.5$ ($-4.6\\ldots+7.1$)} on corrected labels, neither significant. The replication (\\S5.5) adds a third leg: under a strictly enforced token cap, A3 is null on original labels too. So the $+9.8$ rests jointly on the label view, the token budget, and the verifier asymmetry. No single contrast rescues it as a method win."
+ },
+ {
+  "pair": 34,
+  "old_flat": "An earlier draft reported the corrected-label A3 margin as exactly 0.0 points --- an artefact of the provenance error disclosed in \\S3.1 (full-file corrected golds scored against agents prompted with the original inputs).",
+  "new": "An earlier draft reported the corrected-label A3 margin as exactly 0.0 points. That was an artefact of the provenance error disclosed in \\S3.1 (full-file corrected golds scored against agents prompted with the original inputs)."
+ },
+ {
+  "pair": 35,
+  "old_flat": "The adjusted view removes the artifact.",
+  "new": "The adjusted view removes that artifact."
+ },
+ {
+  "pair": 36,
+  "old_flat": "on all 60 tasks they are $-4.6$ (A1$-$A0), $-1.7$ (A4$-$A0), and $+2.9$ (A4$-$A1) on both views.",
+  "new": "on all 60 tasks: $-4.6$ (A1$-$A0), $-1.7$ (A4$-$A0), and $+2.9$ (A4$-$A1) on both views."
+ },
+ {
+  "pair": 37,
+  "old_flat": "The A4$-$A1 row is descriptive: staleness, store size (16--22 frozen episodes per run vs 72 acquired by A1), recency, and acquisition substrate vary together in that contrast.",
+  "new": "The A4$-$A1 row is descriptive --- staleness, store size (16--22 frozen episodes per run vs 72 acquired by A1), recency, and acquisition substrate vary together in that contrast."
+ },
+ {
+  "pair": 38,
+  "old_flat": "Stale memory (A4) is within $\\pm$2 points of no-memory overall on both label views. It is \\textbf{exactly 0.0 on the 24 clean silent-drift tasks} on original labels ($-6.3\\ldots+5.2$), and $+1.0$ points ($-5.2\\ldots+7.3$) on the corrected view",
+  "new": "Stale memory (A4) sits within $\\pm$2 points of no-memory overall, on both label views. On the 24 clean silent-drift tasks it is \\textbf{exactly 0.0} on original labels ($-6.3\\ldots+5.2$), and $+1.0$ points ($-5.2\\ldots+7.3$) on the corrected view"
+ },
+ {
+  "pair": 39,
+  "old_flat": "The discarded run is preserved in the artifacts.",
+  "new": "We preserved the discarded run in the artifacts."
+ },
+ {
+  "pair": 40,
+  "old_flat": "The headline result is a second, independent null for failure memory: A0 and A1 both score \\textbf{0.583 pass@1}. The paired difference is \\textbf{exactly 0.0 points (95\\% CI $-4.6\\ldots+4.6$)} on the 97 primary tasks. A3 is also null in the replication ($+0.8$ vs A0, $-6.4\\ldots+8.3$). On corrected labels (49 tasks), A1$-$A0 is $+3.6$ points ($0.0\\ldots+8.7$). The interval touches zero and is not a significant effect.",
+  "new": "The headline result is a second, independent null for failure memory. A0 and A1 both score \\textbf{0.583 pass@1}: the paired difference is \\textbf{exactly 0.0 points (95\\% CI $-4.6\\ldots+4.6$)} on the 97 primary tasks. A3 is also null in the replication ($+0.8$ vs A0, $-6.4\\ldots+8.3$). On corrected labels (49 tasks), A1$-$A0 is $+3.6$ points ($0.0\\ldots+8.7$): the interval touches zero and is not a significant effect."
+ },
+ {
+  "pair": 41,
+  "old_flat": "Taken together: the null spans two models, two token regimes (A1 at 3,506 vs 1,614 mean tokens under each model's own tokenizer --- per-model context costs, not doses of a common quantity), and two very different acquisition rates. Model identity moves the baseline level (0.583 vs 0.539) but not the memory contrast.",
+  "new": "Taken together, the null spans two models, two token regimes (A1 at 3,506 vs 1,614 mean tokens under each model's own tokenizer --- per-model context costs, not doses of a common quantity), and two very different acquisition rates. Model identity moves the baseline level (0.583 vs 0.539), not the memory contrast."
+ },
+ {
+  "pair": 42,
+  "old_flat": "First, the verifier is not a hidden helper; it is a \\textbf{net harm}.",
+  "new": "First: the verifier is not a hidden helper. It is a \\textbf{net harm}."
+ },
+ {
+  "pair": 43,
+  "old_flat": "The well-stocked store does not beat the thin one, and neither beats no memory.",
+  "new": "The well-stocked store does not beat the thin one. Neither beats no memory."
+ },
+ {
+  "pair": 44,
+  "old_flat": "The coupling itself remains a design finding --- memory acquisition that depends on verifier signals inherits the verifier's failure modes, and here the store was stocked by a component that is itself net-harmful.",
+  "new": "The coupling itself remains a design finding: memory acquisition that depends on verifier signals inherits the verifier's failure modes. Here, the store was stocked by a component that is itself net-harmful."
+ },
+ {
+  "pair": 45,
+  "old_flat": "Within the similarity band studied (all pairs structurally similar, distances 0.086--0.307), the null does not vary with pair distance, so ``the pairs were not similar enough'' is not supported as an explanation inside this band; the near-duplicate regime below distance 0.10 was excluded by design and remains untested (\\S7). Candidate mechanisms, listed as hypotheses our data suggests but does not adjudicate, are retrieved episodes acting as distractors ($+22\\%$ tokens for no gain), and Session-2 failures dominated by classes memory cannot fix (e.g., F7 answer-shape errors).",
+  "new": "Within the similarity band studied (all pairs structurally similar, distances 0.086--0.307), the null does not vary with pair distance. So ``the pairs were not similar enough'' is not supported as an explanation inside this band; the near-duplicate regime below distance 0.10 was excluded by design and remains untested (\\S7). Candidate mechanisms, listed as hypotheses our data suggests but does not adjudicate, are these: retrieved episodes acting as distractors ($+22\\%$ tokens for no gain), and Session-2 failures dominated by classes memory cannot fix (e.g., F7 answer-shape errors)."
+ },
+ {
+  "pair": 46,
+  "old_flat": "One contrast is sensitive to executor timeouts under load: the SQL-only A3$-$A0 margin turns on a single task (q356), whose gold and predictions take $\\sim$0.1 s of CPU but were interrupted by the 10-second wall-clock deadline during a loaded rescoring run, moving the margin from $+8.2$ to $+6.1$. The reported $+8.2$ is the value reproduced whenever executions complete; the interval already spans zero, and the fragility is an additional reason not to over-read it.",
+  "new": "One contrast is sensitive to executor timeouts under load. The SQL-only A3$-$A0 margin turns on a single task (q356), whose gold and predictions take $\\sim$0.1 s of CPU but were interrupted by the 10-second wall-clock deadline during a loaded rescoring run, moving the margin from $+8.2$ to $+6.1$. The reported $+8.2$ is what reproduces whenever executions complete; the interval already spans zero, and this fragility is an additional reason not to over-read it."
+ },
+ {
+  "pair": 47,
+  "old_flat": "Fifty-one valid drift tasks yield $\\pm$5--12-point intervals; small stale-memory effects in either direction are not excluded. Nine of the 60 drift tasks are semantically defective as posed (\\S3.2) and are excluded from the primary analysis; the exclusion moves the paired drift effect from $-8.3$ to $-11.3$ points on original labels (\\S5.4).",
+  "new": "Fifty-one valid drift tasks yield $\\pm$5--12-point intervals, so small stale-memory effects in either direction are not excluded. Nine of the 60 drift tasks are semantically defective as posed (\\S3.2) and are excluded from the primary analysis. That exclusion moves the paired drift effect from $-8.3$ to $-11.3$ points on original labels (\\S5.4)."
+ },
+ {
+  "pair": 48,
+  "old_flat": "But ``compute-fair'' here means attempt-matched comparisons with complete token accounting. Exact token equality is achieved only for the A1--A2 contrast (3,463 vs 3,506).",
+  "new": "But ``compute-fair'' here means attempt-matched comparisons with complete token accounting; exact token equality is achieved only for the A1--A2 contrast (3,463 vs 3,506)."
+ },
+ {
+  "pair": 49,
+  "old_flat": "We read this less as a verdict on memory in principle than as a measurement of where the burden of proof now sits: claims that agent memory helps --- and agent evaluation results generally --- should survive corrected labels and whole-trajectory compute accounting before they are believed.",
+  "new": "We read this less as a verdict on memory in principle than as a measurement of where the burden of proof now sits. Claims that agent memory helps, and agent evaluation results generally, should survive corrected labels and whole-trajectory compute accounting before they are believed."
+ }
+]
