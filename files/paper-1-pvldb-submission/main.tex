@@ -181,7 +181,7 @@ One qualification matters for interpreting the A1--A2 comparison. A2 was designe
 
 An undrifted control run (Amendment A14), A0 on the original databases for exactly the drift tasks, separates the drift effect from task difficulty. The drift tasks are intrinsically harder than the repeated split (undrifted A0 on the 51 valid tasks: 0.372 original labels, 0.382 corrected). Nine of the 60 drift tasks are semantically defective as posed (\S3.2) and are excluded from the primary analysis below (clean-51); the 60-task numbers follow alongside. The \textbf{paired drift effect} on identical tasks is \textbf{$-11.3$ points on original labels ($-19.6\ldots-3.9$, significant)}. On corrected labels, scored against the drift-adjusted SQL-only corrected golds of \S3.2, it is \textbf{$-7.4$ points ($-17.7\ldots+2.5$, not significant)}. Drift is a real accuracy cost (about 11 points on original labels, 7 on corrected), not the halving a naive cross-split comparison would suggest. On all 60 tasks the effects are $-8.3$ points on original labels ($-18.3\ldots+1.7$) and $-5.8$ points on corrected labels ($-16.7\ldots+4.6$), neither significant. The corrected view carries a methodological note: an earlier version scored the drifted side against \emph{unadjusted} corrected golds and reported $-15.4$ points ($-26.7\ldots-4.2$), an artifact of the scoring rule, since on the 23 rename tasks the unadjusted corrected gold does not execute on the drifted database (22 of 23), making every corrected pass on the drifted side false by construction. The adjusted view removes that artifact.
 
-Table 1 reports the arm contrasts against the drifted baseline on the clean-51 (A0 0.260 original, 0.309 corrected):
+Table~\ref{tab:drift} reports the arm contrasts against the drifted baseline on the clean-51 (A0 0.260 original, 0.309 corrected):
 
 \begin{table*}[t]
   \caption{Drift-split contrasts on the clean-51 (paired pass@1 differences, percentage points, with bootstrap 95\% CIs) against the drifted A0 baseline. The 60-task numbers are in the text.}
@@ -224,7 +224,7 @@ A store-transplant condition (Amendment A15) removes the confound: arm A1-T runs
 
 \subsection{Reliability: pass$^k$}
 
-The frozen claim was stated in terms of pass$^k$, so we report it in Table 2 for the primary contrasts ($\tau$-bench estimator $C(c,k)/C(4,k)$ over the 4 runs per task; paired differences, original labels, 97 primary tasks):
+The frozen claim was stated in terms of pass$^k$, so we report it in Table~\ref{tab:passk} for the primary contrasts ($\tau$-bench estimator $C(c,k)/C(4,k)$ over the 4 runs per task; paired differences, original labels, 97 primary tasks):
 
 \begin{table*}[t]
   \caption{Paired pass$^k$ differences (percentage points) for the primary contrasts, original labels, 97 primary tasks.}

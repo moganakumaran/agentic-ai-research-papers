@@ -138,3 +138,42 @@ provenance), §5.7→§4/§5.5 (sampling parameters).
 - Em-dash characters: 0 in every copy (unchanged).
 - Changed regions per file: exactly the nine edited lines (Part 1 + eight
   audit fixes), confirmed by diff.
+
+## Addendum (2026-11-30): table-number reference fix — recommendation-only item CLOSED
+
+Mohan approved the fix. Applied to all three source copies.
+
+Enumeration (floats in order of appearance):
+- MDs (both): (1) §3.1 label-status table, (2) §5.1 primary-contrast
+  table, (3) §5.2 generate-and-select contrasts table, (4) §5.4 drift
+  table, (5) §5.7 pass^k table. Hard-coded references found: exactly
+  two per MD ("Table 1" for the drift table, "Table 2" for the pass^k
+  table). Figure references are hard-coded ("Figure 1" drift
+  composition, "Figure 2" forest plot) and already match appearance
+  order; unchanged.
+- PVLDB tex: table floats tab:labels (§3.1) = 1, tab:drift (§5.4) = 2,
+  tab:passk (§5.7) = 3 (no §5.1/§5.2 table floats exist in the tex).
+  Figure floats fig:drift = 1, fig:forest = 2, both already referenced
+  via \ref. Hard-coded table references found: exactly two ("Table 1"
+  for drift, "Table 2" for pass^k); the §3.1 reference was already
+  Table~\ref{tab:labels}.
+
+Changes:
+- Tex: "Table 1 reports the arm contrasts..." ->
+  "Table~\ref{tab:drift} reports the arm contrasts..."; "we report it
+  in Table 2 for the primary contrasts" -> "we report it in
+  Table~\ref{tab:passk} for the primary contrasts". The tex now has no
+  hard-coded "Table <digit>" float references; all three table
+  references are \ref-based.
+- Both MDs: "Table 1 reports the arm contrasts..." -> "Table 4
+  reports..."; "Table 2 reports it for the primary contrasts." ->
+  "Table 5 reports it for the primary contrasts." (arXiv build order:
+  labels 1, §5.1 2, §5.2 3, drift 4, pass^k 5.)
+
+Verification: per-file git diff shows exactly the two reference lines
+changed per file and nothing else; whole-document numeral diff confined
+to the corrected reference digits (MDs: -1, -2, +4, +5, one each; tex:
+-1, -2, with \ref label text carrying no numerals); em-dash characters
+remain 0 in every copy. Rendered numbers are confirmed by float order
+in the sources and can only be finally confirmed at the next PDF
+rebuild (not rebuilt in this task).

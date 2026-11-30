@@ -194,7 +194,7 @@ One qualification matters for interpreting the A1–A2 comparison. A2 was design
 
 An undrifted control run separates the drift effect from task difficulty. The control (Amendment A14) runs A0 on the original databases, for exactly the drift tasks. The drift tasks are intrinsically harder than the repeated split. Undrifted A0 on the 51 valid tasks scores 0.372 on original labels and 0.382 on corrected labels. Nine of the 60 drift tasks are semantically defective as posed (§3.2). They are excluded from the primary analysis below (clean-51). The 60-task numbers follow alongside. The paired drift effect on identical tasks is **−11.3 points on original labels (−19.6…−3.9, significant)**. On corrected labels, scored against the drift-adjusted SQL-only corrected golds of §3.2, it is **−7.4 points (−17.7…+2.5, not significant)**. Drift is a real accuracy cost. It is about 11 points on original labels and 7 on corrected labels. It is not the halving that a naive cross-split comparison would suggest. On all 60 tasks the effects are −8.3 points on original labels (−18.3…+1.7) and −5.8 points on corrected labels (−16.7…+4.6). Neither is significant. The corrected view carries a methodological note. An earlier version of this analysis scored the drifted side against *unadjusted* corrected golds. It reported −15.4 points (−26.7…−4.2). That number was an artifact of the scoring rule, not of agent behavior. On the 23 rename tasks, the unadjusted corrected gold does not execute on the drifted database (22 of 23). So every corrected pass on the drifted side was false by construction, while the undrifted side scored normally. The adjusted view removes that artifact.
 
-Table 1 reports the arm contrasts against the drifted baseline on the clean-51 (A0 0.260 original, 0.309 corrected):
+Table 4 reports the arm contrasts against the drifted baseline on the clean-51 (A0 0.260 original, 0.309 corrected):
 
 | Contrast | Original labels | Corrected labels (SQL-only) |
 |---|---|---|
@@ -232,7 +232,7 @@ A store-transplant condition (Amendment A15) removes the confound. Arm A1-T runs
 
 ### 5.7 Reliability: pass^k^
 
-The frozen claim was stated in terms of pass^k^. Table 2 reports it for the primary contrasts. The estimator is the τ-bench estimator, C(c,k)/C(4,k), over the 4 runs per task. The differences are paired, on original labels, over the 97 primary tasks.
+The frozen claim was stated in terms of pass^k^. Table 5 reports it for the primary contrasts. The estimator is the τ-bench estimator, C(c,k)/C(4,k), over the 4 runs per task. The differences are paired, on original labels, over the 97 primary tasks.
 
 | Contrast | pass@1 (pass^1^) | pass^2^ | pass^4^ |
 |---|---|---|---|
