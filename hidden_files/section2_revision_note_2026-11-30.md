@@ -73,3 +73,30 @@ Anonymous MD, PVLDB main.tex. PDFs NOT rebuilt.
 - All protected figures verified present after the edit: Vo 66.34 / 69.79 /
   47.35 / 48.44; Wang 4.34, 5.6%, 2.03, three seeds; MEM-SQL 823; Jin 52.8% /
   498 / −9 to +9; Spider 2.0 17.0 / 21.3.
+
+## Addendum — §2 micro-pass (2026-11-30, Mohan approved)
+
+Five edits only, applied to both MD masters and main.tex:
+1. Roadmap sentence cut (MDs only; the tex §2 has no roadmap sentence).
+2. GPT-4 clause cut: MDs lost the standalone sentence "On it, GPT-4 reached
+   54.89% execution accuracy."; tex lost the equivalent sentence. The BIRD
+   identification sentence (12,751 pairs / 95 databases) is unchanged.
+3. Data agents opener "Multi-agent Text-to-SQL is an active design space." cut;
+   the block now opens with CHASE-SQL in all copies.
+4. Generative Agents + MemGPT sentences merged into one in all copies. In the
+   MDs the merged sentence adds the "(Park et al., 2023)" citation the
+   Generative Agents sentence previously lacked (the tex already carried
+   \cite{generativeagents}); both citations live in the tex.
+5. Polarity sentence cut: standalone sentence in the MDs; in the tex it was a
+   parenthetical inside the Vo sentence, removed leaving "oracle-verified,
+   improving Spider ...".
+
+Verification: MD §2 1,046 -> 1,010 words in both masters (the merge is net +5
+words in the MDs because of the added Park citation, so the total is above the
+~985-995 pre-estimate; pure cuts were 41 words). Tex §2 872 -> 852 tokens.
+Numeral diff (MDs): removed 54.89 and the "4" of GPT-4; added exactly one
+numeral, the "2023" of the prescribed Park citation. Tex: removed 54.89 and
+"4"; added none. All protected figures verified present (Vo, Wang, MEM-SQL
+823, Jin 52.8/498, Spider 17.0/21.3, Agrawal 84.3). Text outside §2
+byte-identical in every copy (asserted programmatically); em dashes remain 0
+paper-wide; tex brace balance 0 in §2. PDFs not rebuilt.
