@@ -47,10 +47,14 @@ A related incident-memory system mines fingerprint-conditioned playbooks from IT
 
 The substrate is classic BIRD Dev (dev_20240627, pinned): 1,534 tasks over 11 databases. Because label quality is a variable in this study, every task carries a label status:
 
-- **L1: corrected label available.** The label comes from Jin et al.'s audit: 498 tasks. Of these, 184 have SQL differing from the original gold under the SQL-only corrections used here. Under the full-corrections file, 220 differ; that file also revises questions and evidence. See the provenance note below.
-- **L2: original label only.** 1,035 tasks.
-- **L3: disputed, no correction.** Excluded from all primary metrics and logged: 1 task, question 1006, whose gold error was discovered by this study's dry runs. The gold's string-parsing ordering returns a 2:00.000 lap as "fastest", while the milliseconds column's minimum is 1:07.411. Direct execution verified the error.
-- **L4: ambiguous.** More than one defensible correct answer, with no corrected gold resolving it: 0 tasks met this criterion. The tier was defined before the study and never used.
+| Tier | Label status | Tasks |
+| --- | --- | --- |
+| L1 | Corrected label available (Jin et al.'s audit) | 498 |
+| L2 | Original label only | 1,035 |
+| L3 | Disputed, no correction (excluded from all primary metrics) | 1 |
+| L4 | Ambiguous, no corrected gold (defined before the study; never used) | 0 |
+
+Of these, 184 have SQL differing from the original gold under the SQL-only corrections used here. Under the full-corrections file, 220 differ; that file also revises questions and evidence. See the provenance note below. The disputed task is question 1006, excluded from all primary metrics and logged; its gold error was discovered by this study's dry runs. The gold's string-parsing ordering returns a 2:00.000 lap as "fastest", while the milliseconds column's minimum is 1:07.411. Direct execution verified the error. The ambiguous tier covers tasks with more than one defensible correct answer, with no corrected gold resolving it; no task met this criterion.
 
 All results are reported dually, on original labels for the full primary set and on corrected labels for the L1 subset. The manifest, splits, and all file hashes were frozen before the study. The single post-freeze change (the L3 relabelling of q1006) was made by dated amendment, with the original hash preserved. Within the corrected-label subsets used below, 15 of the 49 primary tasks have golds that differ from the original (34 are audited-unchanged). And 21 of the 60 drift tasks have differing golds. A dilution caveat applies to those counts. Of the 15 changed-gold primary tasks, 3 have corrected SQL that differs textually from the original but returns identical results on the undrifted database. So the result-changing subset is 12 tasks. Of the 21 changed-gold drift tasks, 6 have corrected SQL that differs textually but returns identical results on the undrifted database. So the result-changing drift subset is 15 tasks.
 
