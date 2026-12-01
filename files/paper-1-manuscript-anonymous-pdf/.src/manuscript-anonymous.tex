@@ -651,64 +651,60 @@ policy in §3.1.
 
 \subsection{4. Experimental setup}\label{experimental-setup}
 
-The setup is defined below: the frozen protocol and its power, the model
-and harness, and the analysis.
-
 \textbf{Protocol freeze and power.} The protocol was frozen before any
 run. It covers the claim, the arms, the splits, the exclusion rules, and
 the analysis plan. Afterwards it changed only through dated amendments
 (A1--A16), which are released with the study artifacts. A
-simulation-based power analysis started from dry-run base rates:
-per-task latent success probabilities, 4 runs per task per arm, and a
-paired test on run-mean pass@1. It found power nearly invariant to base
-rate in {[}0.30, 0.55{]}. The minimum detectable effect at 80\% power
-was 10--12 points at n = 100. The pre-committed GO margin for the memory
-hypothesis was therefore +12 points of paired pass@1 (A1 − A0), with the
-95\% CI excluding zero. The protocol also pre-committed the framing: a
-null would pivot this paper to the attempt-matched negative-result
-framing, rather than quietly change the claim. The frozen protocol fixes
-the primary analysis: the repeated-split contrast set of §5.1--§5.3. Two
-later additions are post-hoc, and they are labeled where they appear:
-the Amendment A14 control and ablation runs (the drift control and the
-verifier ablation), prompted by external critique of a draft, and the
-Amendment A15 store-transplant condition (§5.6), added in revision.
-Neither addition changes the frozen primary contrasts.
+simulation-based power analysis started from dry-run base rates. It
+modelled per-task latent success probabilities, with 4 runs per task per
+arm and a paired test on run-mean pass@1. Power barely changed across
+base rates in {[}0.30, 0.55{]}. The minimum detectable effect at 80\%
+power was 10--12 points at n = 100. The pre-committed GO margin for the
+memory hypothesis was therefore +12 points of paired pass@1 (A1 − A0),
+with the 95\% CI excluding zero. The protocol also pre-committed the
+framing: a null would pivot this paper to the attempt-matched
+negative-result framing, rather than quietly change the claim. The
+frozen protocol fixes the primary analysis: the repeated-split contrast
+set of §5.1--§5.3. Two later additions are post-hoc, and they are
+labeled where they appear. The Amendment A14 control and ablation runs
+(the drift control and the verifier ablation) were prompted by external
+critique of a draft. The Amendment A15 store-transplant condition (§5.6)
+was added in revision. Neither addition changes the frozen primary
+contrasts.
 
 \textbf{Model and harness.} The main study uses a single pinned
 snapshot, gpt-5-mini-2025-08-07 (mini in what follows), via API. §5.5
 replicates the primary contrasts on Qwen2.5-Coder-32B-Instruct. Four
 runs per task per arm throughout. Decoding was fixed by the harness's
-request construction, which is released with the artifacts. Main-study
-requests contained only the model identifier, a single user-turn
-message, and a completion-token cap (max\_completion\_tokens = 4000). No
-temperature or other sampling parameter was sent. So the provider's
-default sampling for the snapshot applied, and the harness did not
-record it further. Replication requests were sent through OpenRouter.
-They were constructed the same way, except that they set temperature to
-0 in the request body.
+request construction. Main-study requests contained only the model
+identifier, a single user-turn message, and a completion-token cap
+(max\_completion\_tokens = 4000). No temperature or other sampling
+parameter was sent. So the provider's default sampling for the snapshot
+applied, and the harness did not record it further. Replication requests
+were sent through OpenRouter. They were constructed the same way, except
+that they set temperature to 0 in the request body.
 
 Scoring is execution accuracy under our own scorer, released as
 results\_equal in pilot\_lib.py. It is not the official BIRD evaluation
-script. We did rescore the stored primary-split predictions under the
-official BIRD evaluator post hoc: set equality over raw result tuples,
-with duplicates collapsed. That rescoring flips 62 of 1,552 arm
-judgments, all in one direction. The official scorer is strictly more
-lenient, because our multiset comparison counts duplicate rows with
-multiplicity. Both scorings are preserved and reported (§5.1). No
-headline conclusion changes under either. Predicted and gold SQL are
-each executed read-only against the task's database, under the same
-10-second limit. Result sets are fetched up to 100,000 rows. A
-prediction that errors, times out, or is absent scores incorrect. A gold
-execution that errors or times out does the same: it makes the
-comparison false for every arm. The comparison first converts every cell
-value to its string representation. Column names are never compared.
-Column order matters only through row position. If the gold query
-contains ORDER BY, the two stringified row lists must be identical in
-order. Otherwise they are compared as multisets (sorted row tuples), so
-duplicate rows count with multiplicity. There is no numeric tolerance.
-Values must match exactly after string conversion, so 1 and 1.0 differ.
-Dates and timestamps compare as their stored strings. NULLs pass through
-the same string conversion on both sides.
+script. Post hoc, we rescored the stored primary-split predictions under
+the official BIRD evaluator (set equality over raw result tuples, with
+duplicates collapsed). That rescoring flips 62 of 1,552 arm judgments,
+all in one direction. The official scorer is strictly more lenient,
+because our multiset comparison counts duplicate rows with multiplicity.
+Both scorings are preserved and reported (§5.1). No headline conclusion
+changes under either. Predicted and gold SQL are each executed read-only
+against the task's database, under the same 10-second limit. Result sets
+are fetched up to 100,000 rows. A prediction that errors, times out, or
+is absent scores incorrect. A gold execution that errors or times out
+does the same: it makes the comparison false for every arm. Every cell
+value is first converted to its string representation. Column names are
+never compared. Column order matters only through row position. If the
+gold query contains ORDER BY, the two stringified row lists must be
+identical in order. Otherwise they are compared as multisets (sorted row
+tuples), so duplicate rows count with multiplicity. There is no numeric
+tolerance. Values must match exactly after string conversion, so 1 and
+1.0 differ. Dates and timestamps compare as their stored strings. NULLs
+pass through the same string conversion on both sides.
 
 The full prompt set, including the verifier prompt, is released with the
 artifacts. The main study cost \$14.91 across 3,760 trajectories: 2,800
@@ -719,17 +715,16 @@ budget caps recorded in the amendments.
 
 \textbf{Analysis.} The frozen protocol's primary contrast is A1 − A0 on
 the repeated-failure split. All other contrasts are secondary. They are
-reported with the same paired machinery, so the reader can judge
+reported with the same paired analysis, so the reader can judge
 multiplicity directly. The primary estimand is the paired difference in
 run-mean pass@1 against original BIRD golds, on the 97 primary tasks.
 The corrected-label view is a pre-committed secondary view of the same
 contrasts, on the 49-task L1 subset. The original-label view is primary
 for a practical reason. Corrected labels cover only 49 of the 97 primary
-tasks, and the GO margin was powered on the full set. Primary contrasts
-are paired per-task differences in run-mean pass@1. Their intervals are
-task-level bootstrap 95\% CIs (10,000 resamples, fixed seed). Token
-fairness is reported dually: attempt-matched (same step limits) and
-token-measured (actual mean tokens per trajectory per arm).
+tasks, and the GO margin was powered on the full set. The contrasts'
+intervals are task-level bootstrap 95\% CIs (10,000 resamples, fixed
+seed). Token fairness is reported two ways: attempt-matched (same step
+limits) and token-measured (actual mean tokens per trajectory per arm).
 Token-matching is treated openly as an approximation. ``Compute-fair''
 in this paper names exactly that combination: attempt-matched
 comparisons with complete token accounting. It does not name exact token
