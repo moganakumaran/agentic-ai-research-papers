@@ -118,9 +118,9 @@ repairs, admitted only if they executed and passed the agent's own
 verifier. Its two variants are one retrieval design. The
 failure-fingerprinted variant scores −1.8 points (95\% confidence
 interval (CI) −5.7\ldots+2.1), its fingerprint fast-path firing in only
-9 of 400 Session-2 trajectories; the generic variant scores −4.6 points
-(−9.5\ldots0.0). Both cost equal or greater tokens than the baseline.
-The null replicates on an open-weight model: 0.0 points
+9 of the 400 Session-2 trajectories run; the generic variant scores −4.6
+points (−9.5\ldots0.0). Both cost equal or greater tokens than the
+baseline. The null replicates on an open-weight model: 0.0 points
 (−4.6\ldots+4.6), though that model's store was thin (acquisition rate
 0.132). Under drift (60 tasks, 55\% silent), the primary analysis covers
 51 tasks, 24 of them silent. The frozen pre-drift memory, the
@@ -248,13 +248,13 @@ scored 17.0\% (arXiv v1) to 21.3\% (ICLR 2025 version). Version matters
 when quoting results. Jin et al.~audited both benchmarks. They reported
 an annotation error rate of 52.8\% on the BIRD Mini-Dev subset they
 audited, with corrected-label rank shifts of −9 to +9 places. Their
-released corrections cover 498 BIRD Dev tasks, the set our
-corrected-label view uses (§3.1). A recent audit reinforces the point
-from another angle. A task-level audit of eight frontier benchmarks
-found verified task validity of only 29.3\% for multi-step suites,
-against 92.5\% for closed-form benchmarks (Zhu and Cat, 2026, preprint).
-Label and metric validity is a live methodological problem, not a niche
-concern of this study.
+released corrections cover 498 BIRD Dev tasks, the release our
+corrected-label view draws on (§3.1). A recent audit reinforces the
+point from another angle. A task-level audit of eight frontier
+benchmarks found verified task validity of only 29.3\% for multi-step
+suites, against 92.5\% for closed-form benchmarks (Zhu and Cat, 2026,
+preprint). Label and metric validity is a live methodological problem,
+not a niche concern of this study.
 
 \textbf{Data agents.} CHASE-SQL (Pourreza et al., ICLR 2025) reported
 the highest BIRD execution accuracy among multi-agent systems at its
@@ -364,6 +364,18 @@ every task carries a label status:
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Label status of BIRD Dev tasks under the study's label
+policy.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Label status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tasks
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Tier
@@ -397,17 +409,17 @@ resolving it; no task met this criterion.
 All results are reported dually, on original labels for the full primary
 set and on corrected labels for the L1 subset. The manifest, splits, and
 all file hashes were frozen before the study. The single post-freeze
-change to the frozen manifest (the L3 relabelling of q1006) was made by
+change to the frozen manifest (the L3 relabeling of q1006) was made by
 dated amendment, with the original hash preserved. Within the
-corrected-label subsets used below, 15 of the 49 primary tasks have
-golds that differ from the original (34 are audited-unchanged). And 21
-of the 60 drift tasks have differing golds. A dilution caveat applies to
-those counts. Of the 15 changed-gold primary tasks, 3 have corrected SQL
-that differs textually from the original but returns identical results
-on the undrifted database. So the result-changing subset is 12 tasks. Of
-the 21 changed-gold drift tasks, 6 have corrected SQL that differs
-textually but returns identical results on the undrifted database. So
-the result-changing drift subset is 15 tasks.
+corrected-label subsets used below, 15 of the 49 primary tasks (§3.2)
+have golds that differ from the original (34 are audited-unchanged). And
+21 of the 60 drift tasks (§3.2) have differing golds. A dilution caveat
+applies to those counts. Of the 15 changed-gold primary tasks, 3 have
+corrected SQL that differs textually from the original but returns
+identical results on the undrifted database. So the result-changing
+subset is 12 tasks. Of the 21 changed-gold drift tasks, 6 have corrected
+SQL that differs textually but returns identical results on the
+undrifted database. So the result-changing drift subset is 15 tasks.
 
 \textbf{Corrected-label provenance (Amendment A16, 2026-11-24).} Jin et
 al.~release two corrections files. The full-corrections file's entries
@@ -477,11 +489,11 @@ query text. The remaining operators leave the query unchanged. Each
 adjusted corrected gold was validated by execution: all 60 execute on
 their drifted databases. For the 23 rename tasks, the adjusted gold's
 result on the drifted database reproduces the corrected gold's result on
-the original database exactly. For the remaining operators, the
-corrected query text is unchanged, or its value literals are adjusted to
-the drifted encoding. Amendment A6 validated the adjustment by
-execution. What it never did was compare drifted against original
-results task by task.
+the original database exactly. For the other operators, the corrected
+query text is unchanged, or its value literals are adjusted to the
+drifted encoding. Amendment A6 validated the adjustment by execution.
+What it never did was compare drifted against original results task by
+task.
 
 Direct execution now shows the construction is not uniformly valid: 9 of
 the 60 tasks are semantically defective as posed (Amendment A16). Seven
@@ -589,7 +601,7 @@ verifier itself is ablated in §5.6.)
   but the store is built on the original databases before drift (16--22
   episodes per run), frozen at the drift boundary, and never updated
   during the drift phase. A1's drift-phase store, by contrast, starts
-  empty and grows during the phase (72 episodes acquired).
+  empty and grows during the phase (72 episodes acquired in total).
 \end{itemize}
 
 \subsubsection{3.4 Memory acquisition
@@ -656,7 +668,7 @@ run. It covers the claim, the arms, the splits, the exclusion rules, and
 the analysis plan. Afterwards it changed only through dated amendments
 (A1--A16), which are released with the study artifacts. A
 simulation-based power analysis started from dry-run base rates. It
-modelled per-task latent success probabilities, with 4 runs per task per
+modeled per-task latent success probabilities, with 4 runs per task per
 arm and a paired test on run-mean pass@1. Power barely changed across
 base rates in {[}0.30, 0.55{]}. The minimum detectable effect at 80\%
 power was 10--12 points at n = 100. The pre-committed GO margin for the
@@ -664,8 +676,8 @@ memory hypothesis was therefore +12 points of paired pass@1 (A1 − A0),
 with the 95\% CI excluding zero. The protocol also pre-committed the
 framing: a null would pivot this paper to the attempt-matched
 negative-result framing, rather than quietly change the claim. The
-frozen protocol fixes the primary analysis: the repeated-split contrast
-set of §5.1--§5.3. Two later additions are post-hoc, and they are
+frozen protocol fixes the primary analysis set: the repeated-split
+contrasts of §5.1--§5.3. Two later additions are post-hoc, and they are
 labeled where they appear. The Amendment A14 control and ablation runs
 (the drift control and the verifier ablation) were prompted by external
 critique of a draft. The Amendment A15 store-transplant condition (§5.6)
@@ -758,6 +770,18 @@ tasks.
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
   >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{Primary contrast on the repeated-failure split (97 primary
+Session-2 tasks): A1 vs A0 pass@1 scores and paired differences with
+95\% CIs, on original and corrected labels, with post-hoc sensitivity
+analyses.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+View
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Scores / contrast
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 View
@@ -774,13 +798,13 @@ Original labels: A1 − A0 & \textbf{−1.8 points (95\% CI
 Corrected labels, 49 tasks: A1 − A0 & −0.5 points (−5.6\ldots+4.6) \\
 Corrected labels, 15 changed-gold tasks: A1 − A0 & 0.0 points
 (−10.0\ldots+10.0) \\
-Near distance tertile: A1 − A0 & −3.8 points {[}−9.1\ldots+1.5{]} \\
-Mid distance tertile: A1 − A0 & +0.8 points {[}−7.0\ldots+10.2{]} \\
-Far distance tertile: A1 − A0 & −2.3 points {[}−9.4\ldots+3.1{]} \\
+Near distance tertile: A1 − A0 & −3.8 points (−9.1\ldots+1.5) \\
+Mid distance tertile: A1 − A0 & +0.8 points (−7.0\ldots+10.2) \\
+Far distance tertile: A1 − A0 & −2.3 points (−9.4\ldots+3.1) \\
 Official BIRD evaluator: A1 − A0 & −2.6 points (−6.7\ldots+1.5) \\
-Cluster bootstrap: interval for A1 − A0 & {[}−5.1, +1.6{]} \\
-Two-stage hierarchical bootstrap: interval for A1 − A0 & {[}−6.7,
-+3.4{]} \\
+Cluster bootstrap: interval for A1 − A0 & (−5.1\ldots+1.6) \\
+Two-stage hierarchical bootstrap: interval for A1 − A0 &
+(−6.7\ldots+3.4) \\
 \end{longtable}
 
 The pre-committed GO criterion was +12 points, with the interval
@@ -808,9 +832,10 @@ acquired 100 execution-verified episodes. The acquisition rate was
 unresolved and logged.
 
 Memory was not free, either. A1's Session-2 trajectories used a mean of
-3,506 tokens, against 2,862 for A0. That is +22\%, and it is the cost of
-the injected memory context. Attempt counts were essentially identical:
-1.69 against 1.68. Memory cost more compute and returned nothing.
+3,506 tokens, against 2,862 for A0. That is +22.5\%, and it is the cost
+of the injected memory context. Attempt counts were essentially
+identical: 1.69 against 1.68. Memory cost more compute and returned
+nothing.
 
 The store's content quality is itself audited post hoc (§7). Only 24.0\%
 of the acquired episodes reproduce their own task's gold result. So this
@@ -829,6 +854,21 @@ both label views and on the identical 49 tasks.
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Generate-and-select (A3) contrasts: paired pass@1 differences
+(points, with 95\% CIs) on the headline sets and on the identical 49
+tasks, under original and corrected labels.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Original labels (headline sets)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Original labels (identical tasks)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Corrected labels
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Contrast
@@ -892,14 +932,14 @@ selection win. A3's pipeline differs from the base agent's in more than
 the selection step. As run, A3 generates three candidates from one
 prompt each, with no error feedback and no retry. It returns the
 selector's pick without the self-verification step A0 and A1 apply
-(§3.3). Section 5.6 shows the verifier is a net harm: removing it raises
-A0 by 8.5 points. So part of A3's advantage may be verifier avoidance
-rather than selection. The verifier-matched contrast bears this out.
-Against the verifier-off no-memory baseline (Amendment A14), A3 beats A0
-by only +1.3 points (−1.8\ldots+4.4) on original labels. On corrected
-labels the margin is +1.5 (−4.6\ldots+7.1). Neither is significant. The
-replication (§5.5) adds a third leg: under a strictly enforced token
-cap, A3 is null on original labels too.
+(§3.3). §5.6 shows the verifier is a net harm: removing it raises A0 by
+8.5 points. So part of A3's advantage may be verifier avoidance rather
+than selection. The verifier-matched contrast bears this out. Against
+the verifier-off no-memory baseline (Amendment A14), A3 beats A0 by only
++1.3 points (−1.8\ldots+4.4) on original labels. On corrected labels the
+margin is +1.5 (−4.6\ldots+7.1). Neither is significant. The replication
+(§5.5) adds a third leg: under a strictly enforced token cap, A3 is null
+on original labels too.
 
 An earlier draft of this section reported the corrected-label A3 margin
 as exactly 0.0 points. It attributed the collapse to the label change on
@@ -988,6 +1028,14 @@ Table 4 reports the arm contrasts against the drifted baseline on the
 clean-51 (A0 0.260 original, 0.309 corrected):
 
 \begin{longtable}[]{@{}lll@{}}
+\caption{Drift-split contrasts on the clean-51 (paired pass@1
+differences, percentage points, with bootstrap 95\% CIs) against the
+drifted A0 baseline. The 60-task numbers are in the
+text.}\tabularnewline
+\toprule\noalign{}
+Contrast & Original labels & Corrected labels (SQL-only) \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Contrast & Original labels & Corrected labels (SQL-only) \\
 \midrule\noalign{}
@@ -1174,6 +1222,21 @@ paired, on original labels, over the 97 primary tasks.
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Paired pass\textsuperscript{k} differences (percentage points)
+for the primary contrasts, original labels, 97 primary
+tasks.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+pass@1 (pass\textsuperscript{1})
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+pass\textsuperscript{2}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+pass\textsuperscript{4}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Contrast
@@ -1239,10 +1302,10 @@ not similar enough'' is not supported as an explanation inside this
 band. The near-duplicate regime below distance 0.10 was excluded by
 design, and it remains untested (§7). Our data suggests candidate
 mechanisms, but it does not adjudicate them. The candidates include
-retrieved episodes acting as distractors (+22\% tokens for no gain), and
-Session-2 failures dominated by classes memory cannot fix, such as F7
-answer-shape errors. We list them as hypotheses. Adjudicating them would
-require arms this study did not run: oracle retrieval of the
+retrieved episodes acting as distractors (+22.5\% tokens for no gain),
+and Session-2 failures dominated by classes memory cannot fix, such as
+F7 answer-shape errors. We list them as hypotheses. Adjudicating them
+would require arms this study did not run: oracle retrieval of the
 known-relevant episode, and injection of random episodes as a placebo.
 
 Second, \textbf{evaluation hygiene is not a formality; it changes the
@@ -1345,9 +1408,9 @@ validity}\label{limitations-and-threats-to-validity}
   sample from any observed distribution of schema evolution.
 \item
   \textbf{Fairness notion.} The headline A1−A0 contrast is
-  attempt-matched, not token-matched. A1 used 22\% more tokens than A0:
-  3,506 against 2,862, the cost of the injected context. The imbalance
-  favors the memory arm. So it cannot explain the null. But
+  attempt-matched, not token-matched. A1 used 22.5\% more tokens than
+  A0: 3,506 against 2,862, the cost of the injected context. The
+  imbalance favors the memory arm. So it cannot explain the null. But
   ``compute-fair'' in this paper means attempt-matched comparisons with
   complete token accounting. Exact token equality is achieved only for
   the A1--A2 contrast: 3,463 against 3,506. Even with per-call caps,
