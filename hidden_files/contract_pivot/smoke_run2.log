@@ -1,0 +1,17 @@
+('P05', 'CH', 'announced'): status=done usd=0.016133 ledger=0.016133
+('P05', 'CH', 'silent'): status=done usd=0.011468 ledger=0.027599
+('P05', 'EP', 'announced'): status=done usd=0.011631 ledger=0.039231
+('P05', 'EP', 'silent'): status=done usd=0.009507 ledger=0.048737
+('P05', 'FR', 'announced'): status=done usd=0.008135 ledger=0.056872
+('P05', 'FR', 'silent'): status=done usd=0.008715 ledger=0.065587
+('P05', 'NM', 'announced'): status=done usd=0.006593 ledger=0.07218
+('P05', 'NM', 'silent'): status=done usd=0.006593 ledger=0.078773
+('P07', 'CH', 'announced'): status=done usd=0.016681 ledger=0.095454
+('P07', 'CH', 'silent'): status=done usd=0.009536 ledger=0.10499
+('P07', 'EP', 'announced'): status=done usd=0.026843 ledger=0.131832
+('P07', 'EP', 'silent'): status=done usd=0.014008 ledger=0.14584
+('P07', 'FR', 'announced'): status=done usd=0.011234 ledger=0.157074
+('P07', 'FR', 'silent'): status=done usd=0.009374 ledger=0.166448
+('P07', 'NM', 'announced'): status=done usd=0.017132 ledger=0.183581
+('P07', 'NM', 'silent'): status=done usd=0.015863 ledger=0.199443
+END mode=smoke ledger={'total_usd': 0.199443, 'openai_usd': 0.199443, 'calls': 64}

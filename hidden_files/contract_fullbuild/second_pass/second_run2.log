@@ -1,0 +1,63 @@
+B001: A1=True A2=True A3=True A5=True
+B002: A1=True A2=True A3=True A5=True
+B008: A1=True A2=True A3=True A5=True
+B009: A1=True A2=True A3=True A5=True
+B012: A1=True A2=True A3=True A5=True
+B017: A1=True A2=True A3=True A5=True
+B021: A1=True A2=True A3=True A5=True
+B023: A1=True A2=True A3=True A5=True
+B024: A1=True A2=True A3=True A5=True
+B104: A1=True A2=True A3=True A5=True
+B116: A1=True A2=True A3=True A5=True
+B148: A1=True A2=True A3=True A5=True
+B152: A1=True A2=True A3=True A5=True
+B273: A1=True A2=True A3=True A5=True
+B279: A1=True A2=True A3=True A5=True
+B286: A1=True A2=True A3=True A5=True
+B287: A1=True A2=True A3=True A5=True
+B306: A1=True A2=True A3=True A5=True
+B307: A1=True A2=True A3=True A5=True
+B333: A1=True A2=True A3=True A5=True
+B355: A1=True A2=True A3=True A5=True
+B361: A1=True A2=True A3=True A5=True
+B365: A1=True A2=True A3=True A5=True
+B383: A1=True A2=True A3=True A5=True
+B386: A1=True A2=True A3=True A5=True
+B387: A1=True A2=True A3=True A5=True
+B417: A1=True A2=True A3=True A5=True
+B429: A1=True A2=True A3=True A5=True
+B436: A1=True A2=True A3=True A5=True
+B439: A1=True A2=True A3=True A5=True
+B443: A1=True A2=True A3=True A5=True
+B453: A1=True A2=True A3=True A5=True
+B460: A1=True A2=True A3=True A5=True
+B461: A1=True A2=True A3=True A5=True
+B465: A1=True A2=True A3=True A5=True
+B470: A1=True A2=True A3=True A5=True
+B471: A1=True A2=True A3=True A5=True
+B477: A1=True A2=True A3=True A5=True
+B586: A1=True A2=True A3=True A5=True
+B588: A1=True A2=True A3=True A5=True
+B592: A1=True A2=True A3=True A5=True
+B596: A1=True A2=True A3=True A5=True
+B607: A1=True A2=True A3=True A5=True
+B671: A1=True A2=True A3=True A5=True
+B736: A1=True A2=True A3=True A5=True
+B737: A1=True A2=True A3=True A5=True
+B744: A1=True A2=True A3=True A5=True
+B746: A1=True A2=True A3=True A5=True
+B747: A1=True A2=True A3=True A5=True
+B749: A1=True A2=True A3=True A5=True
+B754: A1=True A2=True A3=True A5=True
+B756: A1=True A2=True A3=True A5=True
+P08: A1=True A2=True A3=True A5=True
+P11: A1=True A2=True A3=True A5=True
+P12: A1=True A2=True A3=True A5=True
+{
+ "n": 55,
+ "a1_fail": [],
+ "a2_fail": [],
+ "a3_fail": [],
+ "a5_fail": [],
+ "disagreement_candidates": []
+}

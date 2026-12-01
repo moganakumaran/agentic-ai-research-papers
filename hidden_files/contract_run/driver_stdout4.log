@@ -1,0 +1,4 @@
+[2026-11-30 07:20:11] RESTART: llama-server started pid=1714 reason=initial start (server was down)
+[2026-11-30 07:20:33] server healthy
+[2026-11-30 07:20:53] planned resume test: terminating runner at >=50 units
+[2026-11-30 07:20:53] RESTART: planned resume test: terminated runner; duplicate done-keys=0; relaunching

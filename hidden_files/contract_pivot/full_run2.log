@@ -1,0 +1,4 @@
+('P11', 'FR', 'announced'): status=done usd=0.048216 ledger=1.659986
+('P11', 'FR', 'silent'): status=done usd=0.040865 ledger=1.700852
+('P11', 'NM', 'announced'): status=done usd=0.037822 ledger=1.738675
+END mode=full ledger={'total_usd': 1.738675, 'openai_usd': 1.738675, 'calls': 390}

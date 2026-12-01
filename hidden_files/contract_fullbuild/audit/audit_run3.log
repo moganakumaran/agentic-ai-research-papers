@@ -1,0 +1,115 @@
+{
+ "authored": 220,
+ "passed": 214,
+ "failed": 6,
+ "passed_by_type": {
+  "C1": 23,
+  "C3": 42,
+  "C4R": 44,
+  "C6": 44,
+  "C5": 25,
+  "REN": 18,
+  "DEL": 18
+ },
+ "passed_by_stratum": {
+  "data-visible": 48,
+  "headline": 130,
+  "control": 36
+ },
+ "passed_by_db": {
+  "codebase_community": 23,
+  "financial": 21,
+  "california_schools": 21,
+  "debit_card_specializing": 22,
+  "student_club": 23,
+  "thrombosis_prediction": 20,
+  "formula_1": 20,
+  "european_football_2": 18,
+  "card_games": 21,
+  "superhero": 20,
+  "toxicology": 5
+ },
+ "authored_by_type": {
+  "C1": 26,
+  "C3": 44,
+  "C4R": 44,
+  "C6": 44,
+  "C5": 26,
+  "REN": 18,
+  "DEL": 18
+ },
+ "authored_by_db": {
+  "codebase_community": 23,
+  "financial": 21,
+  "california_schools": 24,
+  "debit_card_specializing": 23,
+  "student_club": 24,
+  "thrombosis_prediction": 20,
+  "formula_1": 20,
+  "european_football_2": 19,
+  "card_games": 21,
+  "superhero": 20,
+  "toxicology": 5
+ },
+ "check_failures": {
+  "A5": 6
+ },
+ "top_reasons": [
+  [
+   "A5 compliance: filter not licensed: \"FRPM Count (K-12)\" > 413",
+   1
+  ],
+  [
+   "A5 compliance: filter not licensed: \"Percent (%) Eligible Free (K-12)\" > 0.",
+   1
+  ],
+  [
+   "A5 establishment: filter not licensed: \"Free Meal Count (K-12)\" > 198",
+   1
+  ],
+  [
+   "A5 compliance: filter not licensed: \"Free Meal Count (K-12)\" > 310",
+   1
+  ],
+  [
+   "A5 compliance: filter not licensed: \"Price\" > 50767",
+   1
+  ],
+  [
+   "A5 compliance: filter not licensed: \"spent\" > 13450",
+   1
+  ],
+  [
+   "A5 compliance: filter not licensed: \"height\" > 18288",
+   1
+  ]
+ ],
+ "near_duplicate_groups": {},
+ "caps_ok": true,
+ "per_db_total": {
+  "codebase_community": 23,
+  "financial": 21,
+  "california_schools": 24,
+  "debit_card_specializing": 23,
+  "student_club": 24,
+  "thrombosis_prediction": 20,
+  "formula_1": 20,
+  "european_football_2": 19,
+  "card_games": 21,
+  "superhero": 20,
+  "toxicology": 5
+ },
+ "per_db_headline": {
+  "california_schools": 14,
+  "financial": 13,
+  "debit_card_specializing": 14,
+  "codebase_community": 14,
+  "student_club": 12,
+  "thrombosis_prediction": 13,
+  "formula_1": 12,
+  "european_football_2": 12,
+  "card_games": 13,
+  "superhero": 12,
+  "toxicology": 3
+ }
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "id": "B269",
+  "repair": "licence-record completion: added the scaled pre-change predicate as a licence element (no gold, question, docs or DB change)",
+  "before_licences": [
+   {
+    "element": "\"Price\" > 507.67",
+    "licensed_by": "docs: Price now stored in plain units; question threshold 507.67"
+   }
+  ],
+  "added_licence": {
+   "element": "\"Price\" > 50767",
+   "licensed_by": "docs (session-1): stored values are the plain value multiplied by 100; question states the plain-units threshold (\"Price\" > 507.67) \u2014 this stored-units predicate is its licensed form"
+  }
+ },
+ {
+  "id": "B341",
+  "repair": "licence-record completion: added the scaled pre-change predicate as a licence element (no gold, question, docs or DB change)",
+  "before_licences": [
+   {
+    "element": "\"spent\" > 13.45",
+    "licensed_by": "docs: spent now stored in plain units; question threshold 13.45"
+   }
+  ],
+  "added_licence": {
+   "element": "\"spent\" > 13450",
+   "licensed_by": "docs (session-1): stored values are the plain value multiplied by 1000; question states the plain-units threshold (\"spent\" > 13.45) \u2014 this stored-units predicate is its licensed form"
+  }
+ },
+ {
+  "id": "B461",
+  "repair": "licence-record completion: added the scaled pre-change predicate as a licence element (no gold, question, docs or DB change)",
+  "before_licences": [
+   {
+    "element": "\"height\" > 182.88",
+    "licensed_by": "docs: height now stored in plain units; question threshold 182.88"
+   }
+  ],
+  "added_licence": {
+   "element": "\"height\" > 18288",
+   "licensed_by": "docs (session-1): stored values are the plain value multiplied by 100; question states the plain-units threshold (\"height\" > 182.88) \u2014 this stored-units predicate is its licensed form"
+  }
+ }
+]

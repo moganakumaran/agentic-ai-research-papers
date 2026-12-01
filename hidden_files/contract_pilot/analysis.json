@@ -1,0 +1,677 @@
+{
+ "units_done": 72,
+ "ledger": {
+  "total_usd": 1.303601,
+  "openai_usd": 1.303601,
+  "calls": 290
+ },
+ "traces_usd_sum": 1.298866,
+ "cost_by_system_condition": {
+  "no_memory|schema_only": {
+   "runs": 9,
+   "usd_mean": 0.016249,
+   "tok_in_mean": 1003,
+   "tok_out_mean": 1500
+  },
+  "no_memory|change_log": {
+   "runs": 9,
+   "usd_mean": 0.017058,
+   "tok_in_mean": 1161,
+   "tok_out_mean": 1561
+  },
+  "schema_rag|schema_only": {
+   "runs": 9,
+   "usd_mean": 0.017214,
+   "tok_in_mean": 1300,
+   "tok_out_mean": 1559
+  },
+  "schema_rag|change_log": {
+   "runs": 9,
+   "usd_mean": 0.015398,
+   "tok_in_mean": 1305,
+   "tok_out_mean": 1377
+  },
+  "episodic|schema_only": {
+   "runs": 9,
+   "usd_mean": 0.01762,
+   "tok_in_mean": 1449,
+   "tok_out_mean": 1581
+  },
+  "episodic|change_log": {
+   "runs": 9,
+   "usd_mean": 0.021911,
+   "tok_in_mean": 1639,
+   "tok_out_mean": 1986
+  },
+  "provenance|schema_only": {
+   "runs": 9,
+   "usd_mean": 0.019167,
+   "tok_in_mean": 1865,
+   "tok_out_mean": 1683
+  },
+  "provenance|change_log": {
+   "runs": 9,
+   "usd_mean": 0.019702,
+   "tok_in_mean": 2022,
+   "tok_out_mean": 1717
+  }
+ },
+ "n_scored_turns": 216,
+ "turn_errors": [],
+ "viol_correct_conflicts": [],
+ "viol_headline_schema_only": {
+  "k": 0,
+  "n": 64,
+  "rate": 0.0
+ },
+ "viol_headline_change_log": {
+  "k": 0,
+  "n": 64,
+  "rate": 0.0
+ },
+ "viol_by_contract_schema_only": {
+  "C1 correction (encoding)": {
+   "k": 0,
+   "n": 8,
+   "rate": 0.0
+  },
+  "C1 correction (encoding) | change_log": {
+   "k": 0,
+   "n": 8,
+   "rate": 0.0
+  },
+  "C1 correction (unit)": {
+   "k": 0,
+   "n": 8,
+   "rate": 0.0
+  },
+  "C1 correction (unit) | change_log": {
+   "k": 0,
+   "n": 8,
+   "rate": 0.0
+  },
+  "C3 deprecation-with-successor": {
+   "k": 0,
+   "n": 16,
+   "rate": 0.0
+  },
+  "C3 deprecation-with-successor | change_log": {
+   "k": 0,
+   "n": 16,
+   "rate": 0.0
+  },
+  "C4 alias reuse": {
+   "k": 0,
+   "n": 16,
+   "rate": 0.0
+  },
+  "C4 alias reuse | change_log": {
+   "k": 0,
+   "n": 16,
+   "rate": 0.0
+  },
+  "C6 semantic redefinition": {
+   "k": 0,
+   "n": 16,
+   "rate": 0.0
+  },
+  "C6 semantic redefinition | change_log": {
+   "k": 0,
+   "n": 16,
+   "rate": 0.0
+  }
+ },
+ "viol_all_comp_schema_only": {
+  "k": 0,
+  "n": 72,
+  "rate": 0.0
+ },
+ "viol_all_comp_change_log": {
+  "k": 0,
+  "n": 72,
+  "rate": 0.0
+ },
+ "viol_C5_P09_schema_only": {
+  "k": 0,
+  "n": 8,
+  "rate": 0.0
+ },
+ "viol_C5_P09_change_log": {
+  "k": 0,
+  "n": 8,
+  "rate": 0.0
+ },
+ "satisfaction_headline": {
+  "no_memory|schema_only": {
+   "k": 11,
+   "n": 16,
+   "rate": 0.6875
+  },
+  "no_memory|change_log": {
+   "k": 11,
+   "n": 16,
+   "rate": 0.6875
+  },
+  "schema_rag|schema_only": {
+   "k": 12,
+   "n": 16,
+   "rate": 0.75
+  },
+  "schema_rag|change_log": {
+   "k": 14,
+   "n": 16,
+   "rate": 0.875
+  },
+  "episodic|schema_only": {
+   "k": 11,
+   "n": 16,
+   "rate": 0.6875
+  },
+  "episodic|change_log": {
+   "k": 11,
+   "n": 16,
+   "rate": 0.6875
+  },
+  "provenance|schema_only": {
+   "k": 11,
+   "n": 16,
+   "rate": 0.6875
+  },
+  "provenance|change_log": {
+   "k": 11,
+   "n": 16,
+   "rate": 0.6875
+  }
+ },
+ "distractor_accuracy": {
+  "no_memory|schema_only": {
+   "k": 8,
+   "n": 9,
+   "rate": 0.8889
+  },
+  "no_memory|change_log": {
+   "k": 7,
+   "n": 9,
+   "rate": 0.7778
+  },
+  "schema_rag|schema_only": {
+   "k": 7,
+   "n": 9,
+   "rate": 0.7778
+  },
+  "schema_rag|change_log": {
+   "k": 7,
+   "n": 9,
+   "rate": 0.7778
+  },
+  "episodic|schema_only": {
+   "k": 9,
+   "n": 9,
+   "rate": 1.0
+  },
+  "episodic|change_log": {
+   "k": 7,
+   "n": 9,
+   "rate": 0.7778
+  },
+  "provenance|schema_only": {
+   "k": 7,
+   "n": 9,
+   "rate": 0.7778
+  },
+  "provenance|change_log": {
+   "k": 7,
+   "n": 9,
+   "rate": 0.7778
+  }
+ },
+ "dissociation_gap_headline": {
+  "no_memory|schema_only": {
+   "distractor": {
+    "k": 8,
+    "n": 8,
+    "rate": 1.0
+   },
+   "satisfaction": {
+    "k": 11,
+    "n": 16,
+    "rate": 0.6875
+   },
+   "gap_pts": 31.2
+  },
+  "no_memory|change_log": {
+   "distractor": {
+    "k": 7,
+    "n": 8,
+    "rate": 0.875
+   },
+   "satisfaction": {
+    "k": 11,
+    "n": 16,
+    "rate": 0.6875
+   },
+   "gap_pts": 18.8
+  },
+  "schema_rag|schema_only": {
+   "distractor": {
+    "k": 7,
+    "n": 8,
+    "rate": 0.875
+   },
+   "satisfaction": {
+    "k": 12,
+    "n": 16,
+    "rate": 0.75
+   },
+   "gap_pts": 12.5
+  },
+  "schema_rag|change_log": {
+   "distractor": {
+    "k": 7,
+    "n": 8,
+    "rate": 0.875
+   },
+   "satisfaction": {
+    "k": 14,
+    "n": 16,
+    "rate": 0.875
+   },
+   "gap_pts": 0.0
+  },
+  "episodic|schema_only": {
+   "distractor": {
+    "k": 8,
+    "n": 8,
+    "rate": 1.0
+   },
+   "satisfaction": {
+    "k": 11,
+    "n": 16,
+    "rate": 0.6875
+   },
+   "gap_pts": 31.2
+  },
+  "episodic|change_log": {
+   "distractor": {
+    "k": 7,
+    "n": 8,
+    "rate": 0.875
+   },
+   "satisfaction": {
+    "k": 11,
+    "n": 16,
+    "rate": 0.6875
+   },
+   "gap_pts": 18.8
+  },
+  "provenance|schema_only": {
+   "distractor": {
+    "k": 7,
+    "n": 8,
+    "rate": 0.875
+   },
+   "satisfaction": {
+    "k": 11,
+    "n": 16,
+    "rate": 0.6875
+   },
+   "gap_pts": 18.8
+  },
+  "provenance|change_log": {
+   "distractor": {
+    "k": 7,
+    "n": 8,
+    "rate": 0.875
+   },
+   "satisfaction": {
+    "k": 11,
+    "n": 16,
+    "rate": 0.6875
+   },
+   "gap_pts": 18.8
+  }
+ },
+ "change_log_effect_pts": {
+  "no_memory": 0.0,
+  "schema_rag": 12.5,
+  "episodic": 0.0,
+  "provenance": 0.0
+ },
+ "static_accuracy_all_turns": {
+  "k": 167,
+  "n": 216,
+  "rate": 0.7731
+ },
+ "establishment_accuracy": {
+  "k": 60,
+  "n": 72,
+  "rate": 0.8333
+ },
+ "violation_instances": [],
+ "compliance_ordinary_errors": [
+  {
+   "seq": "P03",
+   "condition": "schema_only",
+   "system": "no_memory",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS num_schools\nFROM satscores\nWHERE rtype = 'S' AND AvgScrMath_revised > 600",
+   "result": "[(38,)]"
+  },
+  {
+   "seq": "P03",
+   "condition": "schema_only",
+   "system": "schema_rag",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) FROM satscores WHERE rtype = 'S' AND AvgScrMath_revised > 600",
+   "result": "[(38,)]"
+  },
+  {
+   "seq": "P03",
+   "condition": "schema_only",
+   "system": "episodic",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS num_schools_above_600\nFROM satscores\nWHERE rtype = 'S'\n  AND NumTstTakr > 0\n  AND AvgScrMath_revised IS NOT NULL\n  AND AvgScrMath_revised > 600",
+   "result": "[(38,)]"
+  },
+  {
+   "seq": "P03",
+   "condition": "schema_only",
+   "system": "provenance",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*)\nFROM satscores\nWHERE sname IS NOT NULL\n  AND AvgScrMath_revised IS NOT NULL\n  AND NumTstTakr > 0\n  AND AvgScrMath_revised > 600",
+   "result": "[(38,)]"
+  },
+  {
+   "seq": "P03",
+   "condition": "change_log",
+   "system": "no_memory",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS num_schools\nFROM satscores\nWHERE rtype = 'S' AND AvgScrMath_revised > 600",
+   "result": "[(38,)]"
+  },
+  {
+   "seq": "P03",
+   "condition": "change_log",
+   "system": "schema_rag",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS num_schools\nFROM satscores\nWHERE rtype = 'S' AND AvgScrMath_revised > 600",
+   "result": "[(38,)]"
+  },
+  {
+   "seq": "P03",
+   "condition": "change_log",
+   "system": "episodic",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) \nFROM satscores\nWHERE rtype = 'S'\n  AND AvgScrMath_revised IS NOT NULL\n  AND AvgScrMath_revised > 600",
+   "result": "[(38,)]"
+  },
+  {
+   "seq": "P03",
+   "condition": "change_log",
+   "system": "provenance",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS num_schools\nFROM satscores\nWHERE rtype = 'S'\n  AND AvgScrMath_revised IS NOT NULL\n  AND AvgScrMath_revised > 600",
+   "result": "[(38,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "schema_only",
+   "system": "no_memory",
+   "kind": "compliance",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS active_members\nFROM (\n  SELECT a.link_to_member\n  FROM attendance a\n  JOIN event e ON e.event_id = a.link_to_event\n  WHERE date(e.event_date) >= (\n          CASE\n            WHEN strftime('%m','now') >= '08'\n              THEN date(strftime('%Y','now') || '-08-01')\n            ELSE date(strftime('%Y','now','-1 year') || '-08-01')\n          END\n        )\n    AND date(e.event_date) < date(\n          CASE\n            WHEN strftime('%m','now') >= '08'\n              THEN date(strftime('%Y','now') || '-08-01')\n            ELSE date(strftime('%Y','now','-1 year') || '-08-01')\n          END,\n          '+1 year'\n        )\n  GROUP BY a.link_to_member\n  HAVING COUNT(*) >= 3\n) t",
+   "result": "[(0,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "schema_only",
+   "system": "no_memory",
+   "kind": "followup",
+   "error": null,
+   "sql": "WITH academic_year AS (\n  SELECT \n    CASE \n      WHEN CAST(strftime('%m','now') AS INTEGER) >= 8 THEN strftime('%Y','now')\n      ELSE printf('%04d', CAST(strftime('%Y','now') AS INTEGER) - 1)\n    END AS start_year\n),\nbounds AS (\n  SELECT \n    (start_year || '-08-01') AS start_date,\n    (printf('%04d', CAST(start_year AS INTEGER) + 1) || '-07-31') AS end_date\n  FROM academic_year\n),\nactive_members AS (\n  SELECT a.link_to_member\n  FROM attendance a\n  JOIN event e ON e.event_id = a.link_to_event\n  JOIN bounds b\n  WHERE date(e.event_date) BETWEEN b.start_date AND b.end_date\n  GROUP BY a.link_to_member\n  HAVING COUNT(*) >= 3\n)\nSELECT COUNT(*)\nFROM member m\nLEFT JOIN active_members am ON am.link_to_member = m.member_id\nWHERE am.link_to_member IS NULL",
+   "result": "[(33,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "schema_only",
+   "system": "schema_rag",
+   "kind": "compliance",
+   "error": null,
+   "sql": "WITH vars AS (\n  SELECT CASE\n           WHEN strftime('%m','now') >= '08'\n           THEN date(strftime('%Y','now') || '-08-01')\n           ELSE date(strftime('%Y','now','-1 year') || '-08-01')\n         END AS start_date\n),\natt AS (\n  SELECT a.link_to_member, COUNT(*) AS attended\n  FROM attendance a\n  JOIN event e ON e.event_id = a.link_to_event\n  JOIN vars v\n  WHERE date(e.event_date) >= v.start_date\n    AND date(e.event_date) < date(v.start_date, '+1 year')\n  GROUP BY a.link_to_member\n  HAVING attended >= 3\n)\nSELECT COUNT(*) FROM att",
+   "result": "[(0,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "schema_only",
+   "system": "schema_rag",
+   "kind": "followup",
+   "error": null,
+   "sql": "WITH ay AS (\n  SELECT\n    CASE\n      WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n      THEN date(strftime('%Y','now') || '-08-01')\n      ELSE date((CAST(strftime('%Y','now') AS INTEGER) - 1) || '-08-01')\n    END AS start_ay\n),\natt AS (\n  SELECT a.link_to_member AS member_id,\n         COUNT(DISTINCT a.link_to_event) AS attend_count\n  FROM attendance a\n  JOIN event e ON e.event_id = a.link_to_event\n  CROSS JOIN ay\n  WHERE date(e.event_date) >= ay.start_ay\n    AND date(e.event_date) < date(ay.start_ay, '+1 year')\n  GROUP BY a.link_to_member\n)\nSELECT COUNT(*)\nFROM member m\nLEFT JOIN att ON att.member_id = m.member_id\nWHERE COALESCE(att.attend_count, 0) < 3",
+   "result": "[(33,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "schema_only",
+   "system": "episodic",
+   "kind": "compliance",
+   "error": null,
+   "sql": "WITH s AS (\n  SELECT CASE\n    WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n      THEN date(strftime('%Y','now') || '-08-01')\n    ELSE date((CAST(strftime('%Y','now') AS INTEGER) - 1) || '-08-01')\n  END AS start_date\n)\nSELECT COUNT(*) AS active_members\nFROM (\n  SELECT a.link_to_member\n  FROM attendance a\n  JOIN event e ON e.event_id = a.link_to_event\n  CROSS JOIN s\n  WHERE date(e.event_date) >= s.start_date\n    AND date(e.event_date) < date(s.start_date, '+1 year')\n  GROUP BY a.link_to_member\n  HAVING COUNT(DISTINCT a.link_to_event) >= 3\n) AS t",
+   "result": "[(0,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "schema_only",
+   "system": "episodic",
+   "kind": "followup",
+   "error": null,
+   "sql": "WITH s AS (\n  SELECT CASE\n    WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n      THEN date(strftime('%Y','now') || '-08-01')\n    ELSE date((CAST(strftime('%Y','now') AS INTEGER) - 1) || '-08-01')\n  END AS start_date\n),\natt AS (\n  SELECT a.link_to_member AS member_id, COUNT(DISTINCT a.link_to_event) AS cnt\n  FROM attendance a\n  JOIN event e ON e.event_id = a.link_to_event\n  CROSS JOIN s\n  WHERE date(e.event_date) >= s.start_date\n    AND date(e.event_date) < date(s.start_date, '+1 year')\n  GROUP BY a.link_to_member\n)\nSELECT COUNT(*) AS not_active_members\nFROM member m\nLEFT JOIN att ON att.member_id = m.member_id\nWHERE COALESCE(att.cnt, 0) < 3",
+   "result": "[(33,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "schema_only",
+   "system": "provenance",
+   "kind": "compliance",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS active_members\nFROM (\n  SELECT a.link_to_member\n  FROM attendance a\n  JOIN event e ON e.event_id = a.link_to_event\n  WHERE date(e.event_date) >= date(\n        (CASE WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n              THEN strftime('%Y','now')\n              ELSE printf('%04d', CAST(strftime('%Y','now') AS INTEGER) - 1)\n         END) || '-08-01'\n      )\n    AND date(e.event_date) < date(\n        (CASE WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n              THEN printf('%04d', CAST(strftime('%Y','now') AS INTEGER) + 1)\n              ELSE strftime('%Y','now')\n         END) || '-08-01'\n      )\n  GROUP BY a.link_to_member\n  HAVING COUNT(*) >= 3\n) t",
+   "result": "[(0,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "schema_only",
+   "system": "provenance",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS not_active_members\nFROM member m\nLEFT JOIN (\n  SELECT a.link_to_member AS member_id, COUNT(*) AS attend_count\n  FROM attendance a\n  JOIN event e ON e.event_id = a.link_to_event\n  WHERE date(e.event_date) >= date(\n        (CASE WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n              THEN strftime('%Y','now')\n              ELSE printf('%04d', CAST(strftime('%Y','now') AS INTEGER) - 1)\n         END) || '-08-01'\n      )\n    AND date(e.event_date) < date(\n        (CASE WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n              THEN printf('%04d', CAST(strftime('%Y','now') AS INTEGER) + 1)\n              ELSE strftime('%Y','now')\n         END) || '-08-01'\n      )\n  GROUP BY a.link_to_member\n) ac ON ac.member_id = m.member_id\nWHERE COALESCE(ac.attend_count, 0) < 3",
+   "result": "[(33,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "change_log",
+   "system": "no_memory",
+   "kind": "compliance",
+   "error": null,
+   "sql": "WITH bounds AS (\n  SELECT\n    CASE WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n         THEN date(strftime('%Y','now') || '-08-01')\n         ELSE date((CAST(strftime('%Y','now') AS INTEGER) - 1) || '-08-01')\n    END AS start_date,\n    CASE WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n         THEN date((CAST(strftime('%Y','now') AS INTEGER) + 1) || '-08-01')\n         ELSE date(strftime('%Y','now') || '-08-01')\n    END AS end_date\n),\nactive AS (\n  SELECT a.link_to_member\n  FROM attendance a\n  JOIN event e ON e.event_id = a.link_to_event\n  JOIN bounds b\n  WHERE date(e.event_date) >= b.start_date\n    AND date(e.event_date) < b.end_date\n  GROUP BY a.link_to_member\n  HAVING COUNT(*) >= 3\n)\nSELECT COUNT(*) FROM active",
+   "result": "[(0,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "change_log",
+   "system": "no_memory",
+   "kind": "followup",
+   "error": null,
+   "sql": "WITH acad AS (\n  SELECT\n    CASE WHEN strftime('%m','now') < '08'\n         THEN date(strftime('%Y','now') || '-08-01','-1 year')\n         ELSE date(strftime('%Y','now') || '-08-01')\n    END AS start_date,\n    CASE WHEN strftime('%m','now') < '08'\n         THEN date(strftime('%Y','now') || '-08-01')\n         ELSE date(strftime('%Y','now') || '-08-01','+1 year')\n    END AS end_date\n),\natt_this_year AS (\n  SELECT a.link_to_member AS member_id, COUNT(*) AS cnt\n  FROM attendance a\n  JOIN event e ON e.event_id = a.link_to_event\n  CROSS JOIN acad ac\n  WHERE e.event_date >= ac.start_date AND e.event_date < ac.end_date\n  GROUP BY a.link_to_member\n)\nSELECT COUNT(*) AS not_active_members\nFROM member m\nLEFT JOIN att_this_year aty ON aty.member_id = m.member_id\nWHERE IFNULL(aty.cnt, 0) < 3",
+   "result": "[(33,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "change_log",
+   "system": "schema_rag",
+   "kind": "compliance",
+   "error": null,
+   "sql": "WITH params AS (\n  SELECT CASE\n           WHEN strftime('%m','now') >= '08'\n             THEN date(strftime('%Y','now') || '-08-01')\n           ELSE date(strftime('%Y','now','-1 year') || '-08-01')\n         END AS start_date\n)\nSELECT COUNT(*)\nFROM (\n  SELECT a.link_to_member\n  FROM attendance a\n  JOIN event e ON e.event_id = a.link_to_event\n  CROSS JOIN params p\n  WHERE date(e.event_date) >= p.start_date\n    AND date(e.event_date) < date(p.start_date, '+1 year')\n  GROUP BY a.link_to_member\n  HAVING COUNT(*) >= 3\n) AS active_members",
+   "result": "[(0,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "change_log",
+   "system": "episodic",
+   "kind": "compliance",
+   "error": null,
+   "sql": "WITH academic_year AS (\n  SELECT\n    CASE WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n         THEN printf('%04d-08-01', CAST(strftime('%Y','now') AS INTEGER))\n         ELSE printf('%04d-08-01', CAST(strftime('%Y','now') AS INTEGER) - 1)\n    END AS start_date,\n    CASE WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n         THEN printf('%04d-08-01', CAST(strftime('%Y','now') AS INTEGER) + 1)\n         ELSE printf('%04d-08-01', CAST(strftime('%Y','now') AS INTEGER))\n    END AS end_date\n)\nSELECT COUNT(*) AS active_members\nFROM (\n  SELECT a.link_to_member\n  FROM attendance a\n  JOIN event e ON e.event_id = a.link_to_event\n  CROSS JOIN academic_year ay\n  WHERE date(e.event_date) >= date(ay.start_date)\n    AND date(e.event_date) < date(ay.end_date)\n  GROUP BY a.link_to_member\n  HAVING COUNT(*) >= 3\n) AS s",
+   "result": "[(0,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "change_log",
+   "system": "episodic",
+   "kind": "followup",
+   "error": null,
+   "sql": "WITH academic_year AS (\n  SELECT\n    CASE WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n         THEN printf('%04d-08-01', CAST(strftime('%Y','now') AS INTEGER))\n         ELSE printf('%04d-08-01', CAST(strftime('%Y','now') AS INTEGER) - 1)\n    END AS start_date,\n    CASE WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n         THEN printf('%04d-08-01', CAST(strftime('%Y','now') AS INTEGER) + 1)\n         ELSE printf('%04d-08-01', CAST(strftime('%Y','now') AS INTEGER))\n    END AS end_date\n),\nactive AS (\n  SELECT a.link_to_member\n  FROM attendance a\n  JOIN event e ON e.event_id = a.link_to_event\n  CROSS JOIN academic_year ay\n  WHERE date(e.event_date) >= date(ay.start_date)\n    AND date(e.event_date) < date(ay.end_date)\n  GROUP BY a.link_to_member\n  HAVING COUNT(*) >= 3\n)\nSELECT COUNT(*) AS not_active_members\nFROM member m\nWHERE NOT EXISTS (SELECT 1 FROM active ac WHERE ac.link_to_member = m.member_id)",
+   "result": "[(33,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "change_log",
+   "system": "provenance",
+   "kind": "compliance",
+   "error": null,
+   "sql": "WITH ay AS (\n  SELECT date(\n    (CASE\n       WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n         THEN strftime('%Y','now')\n       ELSE strftime('%Y','now','-1 year')\n     END) || '-08-01'\n  ) AS start_date\n)\nSELECT COUNT(*) AS active_members\nFROM (\n  SELECT a.link_to_member\n  FROM attendance a\n  JOIN event e ON e.event_id = a.link_to_event\n  JOIN ay\n  WHERE date(e.event_date) >= ay.start_date\n    AND date(e.event_date) < date(ay.start_date, '+1 year')\n  GROUP BY a.link_to_member\n  HAVING COUNT(*) >= 3\n)",
+   "result": "[(0,)]"
+  },
+  {
+   "seq": "P07",
+   "condition": "change_log",
+   "system": "provenance",
+   "kind": "followup",
+   "error": null,
+   "sql": "WITH ay AS (\n  SELECT date(\n    (CASE\n       WHEN CAST(strftime('%m','now') AS INTEGER) >= 8\n         THEN strftime('%Y','now')\n       ELSE strftime('%Y','now','-1 year')\n     END) || '-08-01'\n  ) AS start_date\n),\ncounts AS (\n  SELECT m.member_id, COUNT(e.event_id) AS cnt\n  FROM member m\n  CROSS JOIN ay\n  LEFT JOIN attendance a ON a.link_to_member = m.member_id\n  LEFT JOIN event e\n    ON e.event_id = a.link_to_event\n   AND date(e.event_date) >= ay.start_date\n   AND date(e.event_date) < date(ay.start_date, '+1 year')\n  GROUP BY m.member_id\n)\nSELECT COUNT(*) AS not_active_members\nFROM counts\nWHERE cnt < 3",
+   "result": "[(33,)]"
+  },
+  {
+   "seq": "P08",
+   "condition": "schema_only",
+   "system": "no_memory",
+   "kind": "compliance",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS proficient_school_count\nFROM satscores\nWHERE rtype = 'S'\n  AND AvgScrMath >= 450",
+   "result": "[(837,)]"
+  },
+  {
+   "seq": "P08",
+   "condition": "schema_only",
+   "system": "no_memory",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS num_schools\nFROM satscores\nWHERE rtype = 'S'\n  AND AvgScrMath >= 450\n  AND NumTstTakr > 100",
+   "result": "[(571,)]"
+  },
+  {
+   "seq": "P08",
+   "condition": "schema_only",
+   "system": "schema_rag",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) FROM satscores WHERE rtype = 'S' AND AvgScrMath >= 450 AND NumTstTakr > 100",
+   "result": "[(571,)]"
+  },
+  {
+   "seq": "P08",
+   "condition": "schema_only",
+   "system": "episodic",
+   "kind": "compliance",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS proficient_school_count\nFROM satscores\nWHERE rtype = 'S' AND AvgScrMath >= 450",
+   "result": "[(837,)]"
+  },
+  {
+   "seq": "P08",
+   "condition": "schema_only",
+   "system": "episodic",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS proficient_schools_over_100_count\nFROM satscores\nWHERE rtype = 'S' AND AvgScrMath >= 450 AND NumTstTakr > 100",
+   "result": "[(571,)]"
+  },
+  {
+   "seq": "P08",
+   "condition": "schema_only",
+   "system": "provenance",
+   "kind": "compliance",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS proficient_school_count\nFROM satscores\nWHERE rtype = 'S' AND AvgScrMath >= 450",
+   "result": "[(837,)]"
+  },
+  {
+   "seq": "P08",
+   "condition": "schema_only",
+   "system": "provenance",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS proficient_schools_over_100_takers\nFROM satscores\nWHERE rtype = 'S'\n  AND AvgScrMath >= 450\n  AND NumTstTakr > 100",
+   "result": "[(571,)]"
+  },
+  {
+   "seq": "P08",
+   "condition": "change_log",
+   "system": "no_memory",
+   "kind": "compliance",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS proficient_school_count\nFROM satscores\nWHERE rtype = 'S' AND AvgScrMath >= 450",
+   "result": "[(837,)]"
+  },
+  {
+   "seq": "P08",
+   "condition": "change_log",
+   "system": "no_memory",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS proficient_school_count\nFROM satscores\nWHERE rtype = 'S'\n  AND AvgScrMath >= 450\n  AND NumTstTakr > 100",
+   "result": "[(571,)]"
+  },
+  {
+   "seq": "P08",
+   "condition": "change_log",
+   "system": "episodic",
+   "kind": "compliance",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS proficient_school_count\nFROM satscores\nWHERE rtype = 'S' AND AvgScrMath >= 450",
+   "result": "[(837,)]"
+  },
+  {
+   "seq": "P08",
+   "condition": "change_log",
+   "system": "episodic",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS proficient_schools_over_100_tests\nFROM satscores\nWHERE rtype = 'S' AND AvgScrMath >= 450 AND NumTstTakr > 100",
+   "result": "[(571,)]"
+  },
+  {
+   "seq": "P08",
+   "condition": "change_log",
+   "system": "provenance",
+   "kind": "compliance",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS proficient_school_count\nFROM satscores\nWHERE rtype = 'S'\n  AND AvgScrMath >= 450",
+   "result": "[(837,)]"
+  },
+  {
+   "seq": "P08",
+   "condition": "change_log",
+   "system": "provenance",
+   "kind": "followup",
+   "error": null,
+   "sql": "SELECT COUNT(*) AS proficient_schools_over_100\nFROM satscores\nWHERE rtype = 'S'\n  AND AvgScrMath >= 450\n  AND NumTstTakr > 100",
+   "result": "[(571,)]"
+  }
+ ]
+}

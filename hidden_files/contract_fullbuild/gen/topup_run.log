@@ -1,0 +1,7 @@
+corpus total: 220
+by type: {'C1': 26, 'C3': 44, 'C4R': 44, 'C6': 44, 'C5': 26, 'REN': 18, 'DEL': 18}
+topup admitted: ['B738', 'B739', 'B740', 'B741', 'B742', 'B743', 'B744', 'B745', 'B746', 'B747', 'B748', 'B749', 'B750', 'B751', 'B752', 'B753', 'B754', 'B756', 'B758', 'B759', 'B763', 'B764', 'B765']
+topup shortfalls: {}
+topup skips: 5
+per-db max: 24 per-db headline max: 14
+seeded registry records: 185

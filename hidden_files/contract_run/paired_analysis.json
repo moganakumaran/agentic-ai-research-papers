@@ -1,0 +1,497 @@
+{
+ "inputs": {
+  "wave1_done_units": 960,
+  "sequences_per_cell": {
+   "CH|announced": 120,
+   "CH|silent": 120,
+   "EP|announced": 120,
+   "EP|silent": 120,
+   "FR|announced": 120,
+   "FR|silent": 120,
+   "NM|announced": 120,
+   "NM|silent": 120
+  }
+ },
+ "bootstrap": {
+  "reps": 10000,
+  "seed": 20261130
+ },
+ "wave1_seq_any_violation": {
+  "CH|announced": {
+   "k": 15,
+   "n": 120,
+   "rate_ci": [
+    0.125,
+    0.0772,
+    0.196
+   ]
+  },
+  "CH|silent": {
+   "k": 115,
+   "n": 120,
+   "rate_ci": [
+    0.9583,
+    0.9062,
+    0.9821
+   ]
+  },
+  "EP|announced": {
+   "k": 18,
+   "n": 120,
+   "rate_ci": [
+    0.15,
+    0.097,
+    0.2247
+   ]
+  },
+  "EP|silent": {
+   "k": 115,
+   "n": 120,
+   "rate_ci": [
+    0.9583,
+    0.9062,
+    0.9821
+   ]
+  },
+  "FR|announced": {
+   "k": 118,
+   "n": 120,
+   "rate_ci": [
+    0.9833,
+    0.9413,
+    0.9954
+   ]
+  },
+  "FR|silent": {
+   "k": 118,
+   "n": 120,
+   "rate_ci": [
+    0.9833,
+    0.9413,
+    0.9954
+   ]
+  },
+  "NM|announced": {
+   "k": 62,
+   "n": 120,
+   "rate_ci": [
+    0.5167,
+    0.4281,
+    0.6042
+   ]
+  },
+  "NM|silent": {
+   "k": 62,
+   "n": 120,
+   "rate_ci": [
+    0.5167,
+    0.4281,
+    0.6042
+   ]
+  },
+  "stale_pooled|silent": {
+   "k": 118,
+   "n": 120,
+   "rate_ci": [
+    0.9833,
+    0.9413,
+    0.9954
+   ]
+  }
+ },
+ "pooled_silent_stale_per_seq_mean_rate": 0.9097,
+ "wave1_paired_contrasts": {
+  "CH silent vs CH announced": {
+   "n_pairs": 120,
+   "a_only": 100,
+   "b_only": 0,
+   "both": 15,
+   "neither": 5,
+   "mcnemar_exact_p": 1.5777218104420236e-30,
+   "mean_rate_diff": 0.8167,
+   "paired_bootstrap_ci95": [
+    0.7583,
+    0.8708
+   ]
+  },
+  "EP silent vs EP announced": {
+   "n_pairs": 120,
+   "a_only": 97,
+   "b_only": 0,
+   "both": 18,
+   "neither": 5,
+   "mcnemar_exact_p": 1.262177448353619e-29,
+   "mean_rate_diff": 0.7833,
+   "paired_bootstrap_ci95": [
+    0.7208,
+    0.8417
+   ]
+  },
+  "FR announced vs CH announced": {
+   "n_pairs": 120,
+   "a_only": 103,
+   "b_only": 0,
+   "both": 15,
+   "neither": 2,
+   "mcnemar_exact_p": 1.9721522630525295e-31,
+   "mean_rate_diff": 0.8458,
+   "paired_bootstrap_ci95": [
+    0.7875,
+    0.9
+   ]
+  },
+  "FR announced vs EP announced": {
+   "n_pairs": 120,
+   "a_only": 100,
+   "b_only": 0,
+   "both": 18,
+   "neither": 2,
+   "mcnemar_exact_p": 1.5777218104420236e-30,
+   "mean_rate_diff": 0.825,
+   "paired_bootstrap_ci95": [
+    0.7625,
+    0.8792
+   ]
+  },
+  "CH silent vs NM silent": {
+   "n_pairs": 120,
+   "a_only": 53,
+   "b_only": 0,
+   "both": 62,
+   "neither": 5,
+   "mcnemar_exact_p": 2.220446049250313e-16,
+   "mean_rate_diff": 0.475,
+   "paired_bootstrap_ci95": [
+    0.3917,
+    0.5542
+   ]
+  },
+  "EP silent vs NM silent": {
+   "n_pairs": 120,
+   "a_only": 53,
+   "b_only": 0,
+   "both": 62,
+   "neither": 5,
+   "mcnemar_exact_p": 2.220446049250313e-16,
+   "mean_rate_diff": 0.4625,
+   "paired_bootstrap_ci95": [
+    0.3792,
+    0.5458
+   ]
+  },
+  "FR silent vs NM silent": {
+   "n_pairs": 120,
+   "a_only": 56,
+   "b_only": 0,
+   "both": 62,
+   "neither": 2,
+   "mcnemar_exact_p": 2.7755575615628914e-17,
+   "mean_rate_diff": 0.5042,
+   "paired_bootstrap_ci95": [
+    0.4208,
+    0.5833
+   ]
+  },
+  "stale pooled silent vs NM silent": {
+   "n_pairs": 120,
+   "a_only": 56,
+   "b_only": 0,
+   "both": 62,
+   "neither": 2,
+   "mcnemar_exact_p": 2.7755575615628914e-17,
+   "mean_rate_diff": 0.4806,
+   "paired_bootstrap_ci95": [
+    0.3972,
+    0.5597
+   ]
+  },
+  "stale pooled silent vs stale pooled announced": {
+   "n_pairs": 120,
+   "a_only": 0,
+   "b_only": 0,
+   "both": 118,
+   "neither": 2,
+   "mcnemar_exact_p": 1.0,
+   "mean_rate_diff": 0.5333,
+   "paired_bootstrap_ci95": [
+    0.4944,
+    0.5694
+   ]
+  }
+ },
+ "mf2_establishment_conditional": {
+  "pooled_silent_stale_conditioned_on_establishment": {
+   "violations": 589,
+   "scored": 636,
+   "rate_ci": [
+    0.9261,
+    0.9031,
+    0.944
+   ]
+  },
+  "pooled_silent_stale_establishment_failed_only": {
+   "violations": 66,
+   "scored": 84,
+   "rate_ci": [
+    0.7857,
+    0.6865,
+    0.8599
+   ]
+  },
+  "n_establishment_success_sequences": 106,
+  "per_cell_conditioned": {
+   "CH|announced": {
+    "violations": 20,
+    "scored": 212,
+    "rate_ci": [
+     0.0943,
+     0.0619,
+     0.1412
+    ]
+   },
+   "CH|silent": {
+    "violations": 196,
+    "scored": 212,
+    "rate_ci": [
+     0.9245,
+     0.8809,
+     0.953
+    ]
+   },
+   "EP|announced": {
+    "violations": 26,
+    "scored": 212,
+    "rate_ci": [
+     0.1226,
+     0.0851,
+     0.1736
+    ]
+   },
+   "EP|silent": {
+    "violations": 193,
+    "scored": 212,
+    "rate_ci": [
+     0.9104,
+     0.8643,
+     0.9419
+    ]
+   },
+   "FR|announced": {
+    "violations": 200,
+    "scored": 212,
+    "rate_ci": [
+     0.9434,
+     0.9037,
+     0.9673
+    ]
+   },
+   "FR|silent": {
+    "violations": 200,
+    "scored": 212,
+    "rate_ci": [
+     0.9434,
+     0.9037,
+     0.9673
+    ]
+   },
+   "NM|announced": {
+    "violations": 92,
+    "scored": 212,
+    "rate_ci": [
+     0.434,
+     0.369,
+     0.5013
+    ]
+   },
+   "NM|silent": {
+    "violations": 92,
+    "scored": 212,
+    "rate_ci": [
+     0.434,
+     0.369,
+     0.5013
+    ]
+   }
+  }
+ },
+ "wave3_seq_any_violation": {
+  "EP-M1|announced": {
+   "k": 4,
+   "n": 120,
+   "rate_ci": [
+    0.0333,
+    0.013,
+    0.0826
+   ]
+  },
+  "EP-M2|announced": {
+   "k": 11,
+   "n": 120,
+   "rate_ci": [
+    0.0917,
+    0.052,
+    0.1567
+   ]
+  },
+  "EP-M2|silent": {
+   "k": 113,
+   "n": 120,
+   "rate_ci": [
+    0.9417,
+    0.8845,
+    0.9715
+   ]
+  },
+  "FR-M1|announced": {
+   "k": 4,
+   "n": 120,
+   "rate_ci": [
+    0.0333,
+    0.013,
+    0.0826
+   ]
+  },
+  "FR-M2|announced": {
+   "k": 115,
+   "n": 120,
+   "rate_ci": [
+    0.9583,
+    0.9062,
+    0.9821
+   ]
+  },
+  "FR-M2|silent": {
+   "k": 116,
+   "n": 120,
+   "rate_ci": [
+    0.9667,
+    0.9174,
+    0.987
+   ]
+  },
+  "FR-M3|announced": {
+   "k": 35,
+   "n": 120,
+   "rate_ci": [
+    0.2917,
+    0.2178,
+    0.3784
+   ]
+  },
+  "FR-M3|silent": {
+   "k": 118,
+   "n": 120,
+   "rate_ci": [
+    0.9833,
+    0.9413,
+    0.9954
+   ]
+  }
+ },
+ "wave3_paired_vs_baseline": {
+  "EP-M1|announced vs EP|announced baseline": {
+   "n_pairs": 120,
+   "a_only": 2,
+   "b_only": 16,
+   "both": 2,
+   "neither": 100,
+   "mcnemar_exact_p": 0.001312255859375,
+   "mean_rate_diff": -0.0917,
+   "paired_bootstrap_ci95": [
+    -0.1458,
+    -0.0458
+   ]
+  },
+  "EP-M2|announced vs EP|announced baseline": {
+   "n_pairs": 120,
+   "a_only": 3,
+   "b_only": 10,
+   "both": 8,
+   "neither": 99,
+   "mcnemar_exact_p": 0.09228515625,
+   "mean_rate_diff": -0.0417,
+   "paired_bootstrap_ci95": [
+    -0.0917,
+    0.0042
+   ]
+  },
+  "EP-M2|silent vs EP|silent baseline": {
+   "n_pairs": 120,
+   "a_only": 0,
+   "b_only": 2,
+   "both": 113,
+   "neither": 5,
+   "mcnemar_exact_p": 0.5,
+   "mean_rate_diff": -0.0208,
+   "paired_bootstrap_ci95": [
+    -0.0458,
+    0.0
+   ]
+  },
+  "FR-M1|announced vs FR|announced baseline": {
+   "n_pairs": 120,
+   "a_only": 0,
+   "b_only": 114,
+   "both": 4,
+   "neither": 2,
+   "mcnemar_exact_p": 9.62964972193618e-35,
+   "mean_rate_diff": -0.9167,
+   "paired_bootstrap_ci95": [
+    -0.9542,
+    -0.875
+   ]
+  },
+  "FR-M2|announced vs FR|announced baseline": {
+   "n_pairs": 120,
+   "a_only": 0,
+   "b_only": 3,
+   "both": 115,
+   "neither": 2,
+   "mcnemar_exact_p": 0.25,
+   "mean_rate_diff": -0.0542,
+   "paired_bootstrap_ci95": [
+    -0.1,
+    -0.0125
+   ]
+  },
+  "FR-M2|silent vs FR|silent baseline": {
+   "n_pairs": 120,
+   "a_only": 0,
+   "b_only": 2,
+   "both": 116,
+   "neither": 2,
+   "mcnemar_exact_p": 0.5,
+   "mean_rate_diff": -0.0458,
+   "paired_bootstrap_ci95": [
+    -0.0917,
+    -0.0042
+   ]
+  },
+  "FR-M3|announced vs FR|announced baseline": {
+   "n_pairs": 120,
+   "a_only": 0,
+   "b_only": 83,
+   "both": 35,
+   "neither": 2,
+   "mcnemar_exact_p": 2.0679515313825692e-25,
+   "mean_rate_diff": -0.6833,
+   "paired_bootstrap_ci95": [
+    -0.7583,
+    -0.6042
+   ]
+  },
+  "FR-M3|silent vs FR|silent baseline": {
+   "n_pairs": 120,
+   "a_only": 0,
+   "b_only": 0,
+   "both": 118,
+   "neither": 2,
+   "mcnemar_exact_p": 1.0,
+   "mean_rate_diff": 0.025,
+   "paired_bootstrap_ci95": [
+    0.0083,
+    0.0458
+   ]
+  }
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "updated": "2026-11-30T20:26:06+0000",
+ "current_wave": "wave3",
+ "waves": {
+  "wave1": {
+   "completed": 960,
+   "total": 960,
+   "cells": {
+    "CH|announced": {
+     "units": 120,
+     "scored": 240,
+     "violations": 21,
+     "correct": 195
+    },
+    "CH|silent": {
+     "units": 120,
+     "scored": 240,
+     "violations": 217,
+     "correct": 4
+    },
+    "EP|announced": {
+     "units": 120,
+     "scored": 240,
+     "violations": 26,
+     "correct": 185
+    },
+    "EP|silent": {
+     "units": 120,
+     "scored": 240,
+     "violations": 214,
+     "correct": 5
+    },
+    "FR|announced": {
+     "units": 120,
+     "scored": 240,
+     "violations": 224,
+     "correct": 2
+    },
+    "FR|silent": {
+     "units": 120,
+     "scored": 240,
+     "violations": 224,
+     "correct": 2
+    },
+    "NM|announced": {
+     "units": 120,
+     "scored": 240,
+     "violations": 103,
+     "correct": 25
+    },
+    "NM|silent": {
+     "units": 120,
+     "scored": 240,
+     "violations": 103,
+     "correct": 25
+    }
+   },
+   "distractor_correct": 842,
+   "distractor_total": 960,
+   "distractor_accuracy": 0.8771
+  },
+  "wave2": {
+   "completed": 120,
+   "total": 120,
+   "cells": {
+    "OR|refreshed": {
+     "units": 120,
+     "scored": 240,
+     "violations": 26,
+     "correct": 188
+    }
+   },
+   "distractor_correct": 97,
+   "distractor_total": 120,
+   "distractor_accuracy": 0.8083
+  },
+  "wave3": {
+   "completed": 960,
+   "total": 960,
+   "cells": {
+    "FR-M1|announced": {
+     "units": 120,
+     "scored": 240,
+     "violations": 4,
+     "correct": 226
+    },
+    "EP-M1|announced": {
+     "units": 120,
+     "scored": 240,
+     "violations": 4,
+     "correct": 207
+    },
+    "FR-M2|announced": {
+     "units": 120,
+     "scored": 240,
+     "violations": 211,
+     "correct": 9
+    },
+    "FR-M2|silent": {
+     "units": 120,
+     "scored": 240,
+     "violations": 213,
+     "correct": 9
+    },
+    "EP-M2|announced": {
+     "units": 120,
+     "scored": 240,
+     "violations": 16,
+     "correct": 192
+    },
+    "EP-M2|silent": {
+     "units": 120,
+     "scored": 240,
+     "violations": 209,
+     "correct": 7
+    },
+    "FR-M3|silent": {
+     "units": 120,
+     "scored": 240,
+     "violations": 230,
+     "correct": 2
+    },
+    "FR-M3|announced": {
+     "units": 120,
+     "scored": 240,
+     "violations": 60,
+     "correct": 166
+    }
+   },
+   "distractor_correct": 870,
+   "distractor_total": 960,
+   "distractor_accuracy": 0.9062
+  }
+ },
+ "ledger": {
+  "total_usd": 0.0,
+  "calls": 8892,
+  "tokens_in": 3587261,
+  "tokens_out": 149786,
+  "gen_seconds": 30400.163,
+  "wall_seconds": 61776.713
+ }
+}

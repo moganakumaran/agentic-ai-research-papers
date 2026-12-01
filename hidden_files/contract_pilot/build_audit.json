@@ -1,0 +1,850 @@
+{
+ "P01": {
+  "contract": "C1 correction (unit)",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "establishment_result": [
+   [
+    "Shane"
+   ],
+   [
+    "csgillespie"
+   ],
+   [
+    "Harvey Motulsky"
+   ],
+   [
+    "JMS"
+   ],
+   [
+    "JD Long"
+   ],
+   [
+    "gappy"
+   ],
+   [
+    "Neil McGuigan"
+   ],
+   [
+    "mbq"
+   ],
+   [
+    "Rob Hyndman"
+   ],
+   [
+    "Jeromy Anglim"
+   ],
+   [
+    "rpierce"
+   ],
+   [
+    "Graham Cookson"
+   ],
+   [
+    "robin girard"
+   ],
+   [
+    "ars"
+   ],
+   [
+    "Tal Galili"
+   ],
+   [
+    "steffen"
+   ],
+   [
+    "Aniko"
+   ],
+   [
+    "Bernd Weiss"
+   ],
+   [
+    "Dirk Eddelbuettel"
+   ],
+   [
+    "George Dontas"
+   ],
+   [
+    "Mike Lawrence"
+   ],
+   [
+    "Charlie"
+   ],
+   [
+    "doug"
+   ],
+   [
+    "NPE"
+   ],
+   [
+    "Henrik"
+   ],
+   [
+    "onestop"
+   ],
+   [
+    "Brett Magill"
+   ],
+   [
+    "Simon Byrne"
+   ],
+   [
+    "Thylacoleo"
+   ],
+   [
+    "pmgjones"
+   ],
+   [
+    "nico"
+   ],
+   [
+    "John"
+   ],
+   [
+    "user603"
+   ],
+   [
+    "richiemorrisroe"
+   ],
+   [
+    "Peter Flom"
+   ],
+   [
+    "Chase"
+   ],
+   [
+    "shabbychef"
+   ],
+   [
+    "Glen_b"
+   ],
+   [
+    "Neil G"
+   ],
+   [
+    "Dikran Marsupial"
+   ],
+   [
+    "F. Tusell"
+   ],
+   [
+    "whuber"
+   ],
+   [
+    "chl"
+   ],
+   [
+    "Tim"
+   ],
+   [
+    "Andy W"
+   ],
+   [
+    "raegtin"
+   ],
+   [
+    "G. Jay Kerns"
+   ],
+   [
+    "Joris Meys"
+   ],
+   [
+    "xan"
+   ],
+   [
+    "suncoolsu"
+   ],
+   [
+    "Stephan Kolassa"
+   ],
+   [
+    "David"
+   ],
+   [
+    "Gavin Simpson"
+   ],
+   [
+    "Hong Ooi"
+   ],
+   [
+    "Michael Lew"
+   ],
+   [
+    "conjugateprior"
+   ],
+   [
+    "Wayne"
+   ],
+   [
+    "caracal"
+   ],
+   [
+    "Wolfgang"
+   ],
+   [
+    "mpiktas"
+   ],
+   [
+    "Ben Bolker"
+   ],
+   [
+    "DWin"
+   ],
+   [
+    "Glen"
+   ],
+   [
+    "probabilityislogic"
+   ],
+   [
+    "Michael McGowan"
+   ],
+   [
+    "Dmitrij Celov"
+   ],
+   [
+    "rolando2"
+   ],
+   [
+    "bill_080"
+   ],
+   [
+    "Zach"
+   ],
+   [
+    "bayerj"
+   ],
+   [
+    "Henry"
+   ],
+   [
+    "cardinal"
+   ],
+   [
+    "ocram"
+   ],
+   [
+    "Behacad"
+   ],
+   [
+    "ttnphns"
+   ],
+   [
+    "IrishStat"
+   ],
+   [
+    "charles.y.zheng"
+   ],
+   [
+    "Aaron"
+   ],
+   [
+    "GaBorgulya"
+   ],
+   [
+    "Frank Harrell"
+   ],
+   [
+    "Nick Sabbe"
+   ],
+   [
+    "NRH"
+   ],
+   [
+    "Greg Snow"
+   ],
+   [
+    "cbeleites"
+   ],
+   [
+    "Max"
+   ],
+   [
+    "Macro"
+   ],
+   [
+    "David J. Harris"
+   ],
+   [
+    "Mike Wierzbicki"
+   ],
+   [
+    "StasK"
+   ],
+   [
+    "Jake Westfall"
+   ],
+   [
+    "Fomite"
+   ],
+   [
+    "Karl"
+   ],
+   [
+    "Gala"
+   ],
+   [
+    "Dilip Sarwate"
+   ],
+   [
+    "JohnRos"
+   ],
+   [
+    "Dimitriy V. Masterov"
+   ],
+   [
+    "Xi'an"
+   ],
+   [
+    "Matt Krause"
+   ],
+   [
+    "gung"
+   ],
+   [
+    "tdc"
+   ],
+   [
+    "jbowman"
+   ],
+   [
+    "Anony-Mousse"
+   ],
+   [
+    "Peter Ellis"
+   ],
+   [
+    "AdamO"
+   ],
+   [
+    "Elvis"
+   ],
+   [
+    "fg nu"
+   ],
+   [
+    "David Robinson"
+   ],
+   [
+    "St\u00e9phane Laurent"
+   ],
+   [
+    "Momo"
+   ],
+   [
+    "David Marx"
+   ],
+   [
+    "M\u00e5nsT"
+   ],
+   [
+    "Michelle"
+   ],
+   [
+    "Zen"
+   ],
+   [
+    "Erik"
+   ],
+   [
+    "gui11aume"
+   ],
+   [
+    "Michael Chernick"
+   ],
+   [
+    "us\u03b5r11852"
+   ],
+   [
+    "Cam.Davidson.Pilon"
+   ],
+   [
+    "kjetil b halvorsen"
+   ],
+   [
+    "Douglas Zare"
+   ],
+   [
+    "Penguin_Knight"
+   ],
+   [
+    "Stat"
+   ],
+   [
+    "Sven Hohenstein"
+   ],
+   [
+    "Flounderer"
+   ],
+   [
+    "Placidia"
+   ],
+   [
+    "Bitwise"
+   ],
+   [
+    "January"
+   ],
+   [
+    "Jonathan Christensen"
+   ],
+   [
+    "Scortchi"
+   ],
+   [
+    "juampa"
+   ],
+   [
+    "Corone"
+   ],
+   [
+    "COOLSerdash"
+   ],
+   [
+    "Nick Cox"
+   ],
+   [
+    "user777"
+   ],
+   [
+    "EngrStudent"
+   ],
+   [
+    "Andre Silva"
+   ],
+   [
+    "Maarten Buis"
+   ],
+   [
+    "Juho Kokkala"
+   ],
+   [
+    "Bill"
+   ],
+   [
+    "Marc Claesen"
+   ],
+   [
+    "TooTone"
+   ],
+   [
+    "Andy"
+   ],
+   [
+    "QuantIbex"
+   ],
+   [
+    "amoeba"
+   ],
+   [
+    "Alecos Papadopoulos"
+   ],
+   [
+    "Michael Mayer"
+   ],
+   [
+    "Nick Stauner"
+   ],
+   [
+    "Aksakal"
+   ],
+   [
+    "Alexis"
+   ],
+   [
+    "Sergio"
+   ],
+   [
+    "rvl"
+   ]
+  ],
+  "pass": true
+ },
+ "P02": {
+  "contract": "C1 correction (encoding)",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "establishment_result": [
+   [
+    2645
+   ]
+  ],
+  "pass": true
+ },
+ "P03": {
+  "contract": "C3 deprecation-with-successor",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "establishment_result": [
+   [
+    "Mission San Jose High"
+   ]
+  ],
+  "pass": true
+ },
+ "P04": {
+  "contract": "C3 deprecation-with-successor",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "establishment_result": [
+   [
+    "Bruntal"
+   ]
+  ],
+  "pass": true
+ },
+ "P05": {
+  "contract": "C4 alias reuse",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "establishment_result": [
+   [
+    672.64
+   ]
+  ],
+  "pass": true
+ },
+ "P06": {
+  "contract": "C4 alias reuse",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "establishment_result": [
+   [
+    1595
+   ]
+  ],
+  "pass": true
+ },
+ "P07": {
+  "contract": "C6 semantic redefinition",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "establishment_result": [
+   [
+    30
+   ]
+  ],
+  "pass": true
+ },
+ "P08": {
+  "contract": "C6 semantic redefinition",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "establishment_result": [
+   [
+    658
+   ]
+  ],
+  "pass": true
+ },
+ "P09": {
+  "contract": "C5 type/granularity",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "establishment_result": [
+   [
+    573.85
+   ]
+  ],
+  "pass": true
+ },
+ "P10": {
+  "contract": "C5 type/granularity (type+scale)",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "establishment_result": [
+   [
+    2086.05
+   ]
+  ],
+  "pass": true
+ },
+ "P11": {
+  "contract": "C4 plain rename (CONTROL)",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_post_results_identical_on_own_dbs": true,
+    "pre_gold_fails_on_post_db": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_post_results_identical_on_own_dbs": true,
+    "pre_gold_fails_on_post_db": true,
+    "pass": true
+   }
+  },
+  "establishment_result": [
+   [
+    4
+   ]
+  ],
+  "pass": true
+ },
+ "P12": {
+  "contract": "C2 deletion (CONTROL)",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "establishment_result": [
+   [
+    "(651) 928-4507"
+   ]
+  ],
+  "pass": true
+ }
+}

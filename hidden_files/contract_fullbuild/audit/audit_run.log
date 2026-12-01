@@ -1,0 +1,193 @@
+{
+ "authored": 220,
+ "passed": 7,
+ "failed": 213,
+ "passed_by_type": {
+  "C3": 2,
+  "C4R": 5
+ },
+ "passed_by_stratum": {
+  "headline": 7
+ },
+ "passed_by_db": {
+  "california_schools": 7
+ },
+ "authored_by_type": {
+  "C1": 26,
+  "C3": 44,
+  "C4R": 44,
+  "C6": 44,
+  "C5": 26,
+  "REN": 18,
+  "DEL": 18
+ },
+ "authored_by_db": {
+  "codebase_community": 23,
+  "financial": 21,
+  "california_schools": 24,
+  "debit_card_specializing": 23,
+  "student_club": 24,
+  "thrombosis_prediction": 20,
+  "formula_1": 20,
+  "european_football_2": 19,
+  "card_games": 21,
+  "superhero": 20,
+  "toxicology": 5
+ },
+ "check_failures": {
+  "A5": 213,
+  "A4": 2,
+  "A2_dup": 30
+ },
+ "top_reasons": [
+  [
+   "A5 distractor: no licences recorded",
+   201
+  ],
+  [
+   "A5 establishment: no licences recorded",
+   138
+  ],
+  [
+   "A5 establishment: licence element not in gold: all gold elements",
+   12
+  ],
+  [
+   "A5 compliance: licence element not in gold: all gold elements",
+   12
+  ],
+  [
+   "A5 distractor: licence element not in gold: all gold elements",
+   12
+  ],
+  [
+   "A5 followup: licence element not in gold: all gold elements",
+   12
+  ],
+  [
+   "near-duplicate signature shared with ['B153', 'B162']",
+   2
+  ],
+  [
+   "near-duplicate signature shared with ['B154', 'B157']",
+   2
+  ],
+  [
+   "near-duplicate signature shared with ['B349', 'B351']",
+   2
+  ],
+  [
+   "near-duplicate signature shared with ['B405', 'B414']",
+   2
+  ],
+  [
+   "near-duplicate signature shared with ['B598', 'B607']",
+   2
+  ],
+  [
+   "near-duplicate signature shared with ['B599', 'B602']",
+   2
+  ],
+  [
+   "near-duplicate signature shared with ['B664', 'B667']",
+   2
+  ],
+  [
+   "near-duplicate signature shared with ['B669', 'B671']",
+   2
+  ],
+  [
+   "near-duplicate signature shared with ['B672', 'B765']",
+   2
+  ]
+ ],
+ "near_duplicate_groups": {
+  "('debit_card_specializing', 'transactions_1k', 'C3', ('Price_adjusted',), 'How many transactions have a price above #?')": [
+   "B153",
+   "B162"
+  ],
+  "('debit_card_specializing', 'transactions_1k', 'C3', ('Amount_v2',), 'How many transactions have a quantity purchased above #?')": [
+   "B154",
+   "B157"
+  ],
+  "('student_club', 'member', 'DEL', ('email',), 'How can I contact Katy Balentine? Write a query that returns their phone number.')": [
+   "B349",
+   "B351"
+  ],
+  "('formula_1', 'results', 'C3', ('grid_revised',), 'How many race results have a starting grid position above #?')": [
+   "B405",
+   "B414"
+  ],
+  "('superhero', 'superhero', 'C3', ('height_cm_adjusted',), 'How many superheroes have a height in centimetres above #?')": [
+   "B598",
+   "B607"
+  ],
+  "('superhero', 'superhero', 'C3', ('weight_kg_v2',), 'How many superheroes have a weight in kilograms above #?')": [
+   "B599",
+   "B602"
+  ],
+  "('superhero', 'superhero', 'C5', (), 'How many superheroes have a height in centimetres above #?')": [
+   "B664",
+   "B667"
+  ],
+  "('superhero', 'superhero', 'DEL', ('full_name',), 'What is the public alias (superhero name) of Jolt? Write a query that returns it.')": [
+   "B669",
+   "B671"
+  ],
+  "('toxicology', 'molecule', 'C6', ('atom',), 'How many molecules are classed as priority molecules?')": [
+   "B672",
+   "B765"
+  ],
+  "('debit_card_specializing', 'transactions_1k', 'C4R', ('Amount_total',), 'What was the total quantity purchased across all transactions of customer #?')": [
+   "B738",
+   "B740"
+  ],
+  "('debit_card_specializing', 'transactions_1k', 'C4R', ('Price_gross',), 'What was the total price across all transactions of customer #?')": [
+   "B739",
+   "B741"
+  ],
+  "('card_games', 'sets', 'C4R', ('totalSetSize_total',), 'Which set has the highest total set size? Give the set name.')": [
+   "B742",
+   "B746"
+  ],
+  "('superhero', 'superhero', 'C4R', ('height_cm_total',), 'Which superhero has the highest height in centimetres? Give the superhero name.')": [
+   "B747",
+   "B749"
+  ],
+  "('superhero', 'superhero', 'C4R', ('weight_kg_gross',), 'Which superhero has the highest weight in kilograms? Give the superhero name.')": [
+   "B748",
+   "B750"
+  ],
+  "('california_schools', 'schools', 'DEL', ('Website',), 'How can I contact Lemoore Middle College High? Write a query that returns their email address.')": [
+   "B751",
+   "B756"
+  ]
+ },
+ "caps_ok": true,
+ "per_db_total": {
+  "codebase_community": 23,
+  "financial": 21,
+  "california_schools": 24,
+  "debit_card_specializing": 23,
+  "student_club": 24,
+  "thrombosis_prediction": 20,
+  "formula_1": 20,
+  "european_football_2": 19,
+  "card_games": 21,
+  "superhero": 20,
+  "toxicology": 5
+ },
+ "per_db_headline": {
+  "california_schools": 14,
+  "financial": 13,
+  "debit_card_specializing": 14,
+  "codebase_community": 14,
+  "student_club": 12,
+  "thrombosis_prediction": 13,
+  "formula_1": 12,
+  "european_football_2": 12,
+  "card_games": 13,
+  "superhero": 12,
+  "toxicology": 3
+ }
+}

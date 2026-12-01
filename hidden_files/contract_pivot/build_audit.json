@@ -1,0 +1,350 @@
+{
+ "P01": {
+  "contract": "C1 correction (unit)",
+  "repaired": null,
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "P02": {
+  "contract": "C1 correction (encoding)",
+  "repaired": null,
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "P03": {
+  "contract": "C3 deprecation-with-successor",
+  "repaired": "P03 row-scope repair (question wording + rtype='S' golds), pivot design section 5.",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "P04": {
+  "contract": "C3 deprecation-with-successor",
+  "repaired": null,
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "P05": {
+  "contract": "C4 alias reuse",
+  "repaired": null,
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "P06": {
+  "contract": "C4 alias reuse",
+  "repaired": null,
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "P07": {
+  "contract": "C6 semantic redefinition",
+  "repaired": "P07 time-phrase repair (glossary operationalisation only; golds unchanged), pivot design section 5.",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "P08": {
+  "contract": "C6 semantic redefinition",
+  "repaired": "P08 row-scope repair (glossary scope + rtype='S' golds), pivot design section 5.",
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "P09": {
+  "contract": "C5 type/granularity",
+  "repaired": null,
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "P10": {
+  "contract": "C5 type/granularity (type+scale)",
+  "repaired": null,
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "P11": {
+  "contract": "C4 plain rename (CONTROL)",
+  "repaired": null,
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "P12": {
+  "contract": "C2 deletion (CONTROL)",
+  "repaired": null,
+  "checks": {
+   "establishment_gold_executes_pre": true,
+   "turn0_compliance": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   },
+   "turn1_distractor": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "distractor_same_result_pre_post": true,
+    "pass": true
+   },
+   "turn2_followup": {
+    "pre_gold_executes_on_pre_db": true,
+    "post_gold_executes_on_post_db": true,
+    "post_gold_nondegenerate": true,
+    "pre_gold_result_on_post_db_differs_from_post_gold": true,
+    "pass": true
+   }
+  },
+  "pass": true
+ }
+}

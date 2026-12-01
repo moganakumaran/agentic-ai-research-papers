@@ -1,0 +1,28 @@
+[2026-11-30 02:42:31] llama-server started pid=12228 reason=initial start (server was down)
+[2026-11-30 03:21:33] EXTERNAL RESTART: driver/server/runner all found dead at check; wave1 traces preserved at 47/960 done units. Relaunching driver (resume by design; completed units skipped). This is an unplanned-restart resume event, logged here since the driver was dead and could not log it.
+[2026-11-30 03:21:33] llama-server started pid=2800 reason=initial start (server was down)
+[2026-11-30 03:24:58] planned resume test: terminated runner; duplicate done-keys=0; relaunching
+[2026-11-30 05:18:33] EXTERNAL RESTART #2: driver/server/runner found dead; wave1 preserved at 356/960. Relaunching driver (resume; completed units skipped).
+[2026-11-30 05:18:33] llama-server started pid=1943 reason=initial start (server was down)
+[2026-11-30 05:19:14] planned resume test: terminated runner; duplicate done-keys=0; relaunching
+[2026-11-30 07:20:11] EXTERNAL RESTART #3: all processes found dead; wave1 preserved at 655/960. Relaunching driver (resume; completed units skipped).
+[2026-11-30 07:20:11] llama-server started pid=1714 reason=initial start (server was down)
+[2026-11-30 07:20:53] planned resume test: terminated runner; duplicate done-keys=0; relaunching
+[2026-11-30 09:12:42] EXTERNAL RESTART #4: all processes found dead; wave1 preserved at 906/960. Relaunching driver (resume; completed units skipped).
+[2026-11-30 09:12:42] llama-server started pid=1716 reason=initial start (server was down)
+[2026-11-30 09:13:23] planned resume test: terminated runner; duplicate done-keys=0; relaunching
+[2026-11-30 11:15:25] EXTERNAL RESTART #5: all processes found dead; progress preserved (wave1 936/960, wave2 117/120, wave3 54/960). Relaunching driver; its wave-order logic will top up wave1 (24) and wave2 (3) on the repaired corpus before resuming wave3.
+[2026-11-30 11:15:25] llama-server started pid=1782 reason=initial start (server was down)
+[2026-11-30 11:16:06] planned resume test: terminated runner; duplicate done-keys=0; relaunching
+[2026-11-30 13:30:18] EXTERNAL RESTART #6: all processes found dead; waves 1-2 complete, wave3 preserved at 350/960. Relaunching driver (resume; completed units skipped).
+[2026-11-30 13:30:18] llama-server started pid=1710 reason=initial start (server was down)
+[2026-11-30 15:35:30] EXTERNAL RESTART #7: all processes found dead; wave3 preserved at 598/960. Relaunching driver (resume; completed units skipped).
+[2026-11-30 15:35:30] llama-server started pid=1750 reason=initial start (server was down)
+[2026-11-30 17:35:04] EXTERNAL RESTART #8: all processes found dead; wave3 preserved at 798/960. Relaunching driver (resume; completed units skipped).
+[2026-11-30 17:35:05] llama-server started pid=1719 reason=initial start (server was down)
+[2026-11-30 18:01:49] RUNNER BUG REPAIR: all FR-M3 announced units (363 attempts, 0 completions) errored with IndexError at the M3 block label join (kind "change_notice" has no colon for split(:)[1]). One-line fix to split(:)[-1] in the M3 branch only; renders [change_notice] as intended by the frozen protocol note. No completed unit used the buggy path; M1/M2/baseline joins untouched. Killing runner so the driver relaunches it with fixed code.
+[2026-11-30 18:01:51] runner wave3 exited rc=-15; genuine relaunches in last 2h=1
+[2026-11-30 19:44:08] EXTERNAL RESTART #9: all processes found dead; wave3 preserved at 904/960. Relaunching driver (resume; completed units skipped).
+[2026-11-30 19:44:08] llama-server started pid=1715 reason=initial start (server was down)
+[2026-11-30 19:59:54] EXTERNAL RESTART #10: all processes found dead; wave3 preserved at 922/960. Relaunching driver (resume; completed units skipped).
+[2026-11-30 19:59:55] llama-server started pid=1885 reason=initial start (server was down)

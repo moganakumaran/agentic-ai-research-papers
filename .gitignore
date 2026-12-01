@@ -8,3 +8,9 @@ hidden_files/datasets/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Contract paper: generated slim SQLite DBs (2.7 GB, regenerable from corpus.jsonl + gen scripts)
+hidden_files/contract_fullbuild/dbs/
+hidden_files/contract_pilot/dbs/
+hidden_files/contract_pivot/dbs/
+*.pre_schema_repair_bak

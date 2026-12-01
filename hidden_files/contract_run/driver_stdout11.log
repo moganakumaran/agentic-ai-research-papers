@@ -1,0 +1,6 @@
+[2026-11-30 19:59:55] RESTART: llama-server started pid=1885 reason=initial start (server was down)
+[2026-11-30 20:00:32] server healthy
+[2026-11-30 20:00:32] wave1 complete: 960 units
+[2026-11-30 20:00:32] wave2 complete: 120 units
+[2026-11-30 20:26:12] wave3 runner exited 0; completed=960
+[2026-11-30 20:26:12] ALL WAVES COMPLETE

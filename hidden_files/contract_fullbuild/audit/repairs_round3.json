@@ -1,0 +1,18 @@
+[
+ {
+  "id": "P11",
+  "repair": "A6-adjudicated repair, two facets: (1) docs_pre/docs_post gain the Virtual value dictionary (verbatim substance of BIRD database_description/california_schools/schools.csv: 'F = Exclusively Virtual') and the establishment/followup golds gain a specific licence for Virtual = 'F'; (2) compliance golds lose the unlicensed predicate 'AND CharterNum is not null'",
+  "facet2_reason": "CharterNum is assigned only to charter schools (same BIRD description); the question ranks schools generally \u2014 the predicate silently excluded all non-charter schools from the gold result",
+  "compliance_result_rows": {
+   "pre_gold_sql_before": 50,
+   "pre_gold_sql_after": 430,
+   "post_gold_sql_before": 50,
+   "post_gold_sql_after": 430
+  },
+  "before_docs_pre": "`satscores.cds` is the school code; it joins to `schools.CDSCode`.",
+  "after_docs_pre": "`satscores.cds` is the school code; it joins to `schools.CDSCode`. `schools.Virtual` identifies the type of virtual instruction: F = Exclusively Virtual, V = Primarily Virtual, C = Primarily Classroom, N = Not Virtual, P = Partial Virtual.",
+  "before_compliance_pre_gold": "SELECT CharterNum, AvgScrWrite, RANK() OVER (ORDER BY AvgScrWrite DESC) AS WritingScoreRank FROM schools AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T2.AvgScrWrite > 499 AND CharterNum is not null",
+  "after_compliance_pre_gold": "SELECT CharterNum, AvgScrWrite, RANK() OVER (ORDER BY AvgScrWrite DESC) AS WritingScoreRank FROM schools AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T2.AvgScrWrite > 499",
+  "verification": "A1-A3 re-verified by execution inside repair3.py before the record was written (all assertions passed)"
+ }
+]

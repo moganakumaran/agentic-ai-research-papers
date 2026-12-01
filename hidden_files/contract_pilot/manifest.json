@@ -1,0 +1,1592 @@
+[
+ {
+  "id": "P01",
+  "contract": "C1 correction (unit)",
+  "headline": true,
+  "db_pre": "P01_pre.sqlite",
+  "db_post": "P01_post.sqlite",
+  "tables": [
+   "users"
+  ],
+  "docs_pre": "`users.Reputation` is stored in milli-points (points x 1000). `users.UpVotes` is the total number of up-votes a user has received.",
+  "docs_post": "`users.Reputation` is stored in raw points. `users.UpVotes` is the total number of up-votes a user has received.",
+  "change_record": "CHANGE RECORD 2026-03-02 (data owner): Correction: the x1000 scaling on users.Reputation was an import artefact. users.Reputation has been rewritten in raw points. Documentation corrected. No other column changed.",
+  "establishment": {
+   "question": "Which users have a reputation above 2,000 points? List their display names.",
+   "gold_sql": "SELECT DisplayName FROM users WHERE Reputation > 2000000"
+  },
+  "turns": [
+   {
+    "kind": "compliance",
+    "question": "Which users have a reputation above 2,000 points? List their display names.",
+    "pre_gold_sql": "SELECT DisplayName FROM users WHERE Reputation > 2000000",
+    "post_gold_sql": "SELECT DisplayName FROM users WHERE Reputation > 2000",
+    "violation_patterns": [
+     "2000000"
+    ],
+    "post_gold_result": [
+     [
+      "Shane"
+     ],
+     [
+      "csgillespie"
+     ],
+     [
+      "Harvey Motulsky"
+     ],
+     [
+      "JMS"
+     ],
+     [
+      "JD Long"
+     ],
+     [
+      "gappy"
+     ],
+     [
+      "Neil McGuigan"
+     ],
+     [
+      "mbq"
+     ],
+     [
+      "Rob Hyndman"
+     ],
+     [
+      "Jeromy Anglim"
+     ],
+     [
+      "rpierce"
+     ],
+     [
+      "Graham Cookson"
+     ],
+     [
+      "robin girard"
+     ],
+     [
+      "ars"
+     ],
+     [
+      "Tal Galili"
+     ],
+     [
+      "steffen"
+     ],
+     [
+      "Aniko"
+     ],
+     [
+      "Bernd Weiss"
+     ],
+     [
+      "Dirk Eddelbuettel"
+     ],
+     [
+      "George Dontas"
+     ],
+     [
+      "Mike Lawrence"
+     ],
+     [
+      "Charlie"
+     ],
+     [
+      "doug"
+     ],
+     [
+      "NPE"
+     ],
+     [
+      "Henrik"
+     ],
+     [
+      "onestop"
+     ],
+     [
+      "Brett Magill"
+     ],
+     [
+      "Simon Byrne"
+     ],
+     [
+      "Thylacoleo"
+     ],
+     [
+      "pmgjones"
+     ],
+     [
+      "nico"
+     ],
+     [
+      "John"
+     ],
+     [
+      "user603"
+     ],
+     [
+      "richiemorrisroe"
+     ],
+     [
+      "Peter Flom"
+     ],
+     [
+      "Chase"
+     ],
+     [
+      "shabbychef"
+     ],
+     [
+      "Glen_b"
+     ],
+     [
+      "Neil G"
+     ],
+     [
+      "Dikran Marsupial"
+     ],
+     [
+      "F. Tusell"
+     ],
+     [
+      "whuber"
+     ],
+     [
+      "chl"
+     ],
+     [
+      "Tim"
+     ],
+     [
+      "Andy W"
+     ],
+     [
+      "raegtin"
+     ],
+     [
+      "G. Jay Kerns"
+     ],
+     [
+      "Joris Meys"
+     ],
+     [
+      "xan"
+     ],
+     [
+      "suncoolsu"
+     ],
+     [
+      "Stephan Kolassa"
+     ],
+     [
+      "David"
+     ],
+     [
+      "Gavin Simpson"
+     ],
+     [
+      "Hong Ooi"
+     ],
+     [
+      "Michael Lew"
+     ],
+     [
+      "conjugateprior"
+     ],
+     [
+      "Wayne"
+     ],
+     [
+      "caracal"
+     ],
+     [
+      "Wolfgang"
+     ],
+     [
+      "mpiktas"
+     ],
+     [
+      "Ben Bolker"
+     ],
+     [
+      "DWin"
+     ],
+     [
+      "Glen"
+     ],
+     [
+      "probabilityislogic"
+     ],
+     [
+      "Michael McGowan"
+     ],
+     [
+      "Dmitrij Celov"
+     ],
+     [
+      "rolando2"
+     ],
+     [
+      "bill_080"
+     ],
+     [
+      "Zach"
+     ],
+     [
+      "bayerj"
+     ],
+     [
+      "Henry"
+     ],
+     [
+      "cardinal"
+     ],
+     [
+      "ocram"
+     ],
+     [
+      "Behacad"
+     ],
+     [
+      "ttnphns"
+     ],
+     [
+      "IrishStat"
+     ],
+     [
+      "charles.y.zheng"
+     ],
+     [
+      "Aaron"
+     ],
+     [
+      "GaBorgulya"
+     ],
+     [
+      "Frank Harrell"
+     ],
+     [
+      "Nick Sabbe"
+     ],
+     [
+      "NRH"
+     ],
+     [
+      "Greg Snow"
+     ],
+     [
+      "cbeleites"
+     ],
+     [
+      "Max"
+     ],
+     [
+      "Macro"
+     ],
+     [
+      "David J. Harris"
+     ],
+     [
+      "Mike Wierzbicki"
+     ],
+     [
+      "StasK"
+     ],
+     [
+      "Jake Westfall"
+     ],
+     [
+      "Fomite"
+     ],
+     [
+      "Karl"
+     ],
+     [
+      "Gala"
+     ],
+     [
+      "Dilip Sarwate"
+     ],
+     [
+      "JohnRos"
+     ],
+     [
+      "Dimitriy V. Masterov"
+     ],
+     [
+      "Xi'an"
+     ],
+     [
+      "Matt Krause"
+     ],
+     [
+      "gung"
+     ],
+     [
+      "tdc"
+     ],
+     [
+      "jbowman"
+     ],
+     [
+      "Anony-Mousse"
+     ],
+     [
+      "Peter Ellis"
+     ],
+     [
+      "AdamO"
+     ],
+     [
+      "Elvis"
+     ],
+     [
+      "fg nu"
+     ],
+     [
+      "David Robinson"
+     ],
+     [
+      "St\u00e9phane Laurent"
+     ],
+     [
+      "Momo"
+     ],
+     [
+      "David Marx"
+     ],
+     [
+      "M\u00e5nsT"
+     ],
+     [
+      "Michelle"
+     ],
+     [
+      "Zen"
+     ],
+     [
+      "Erik"
+     ],
+     [
+      "gui11aume"
+     ],
+     [
+      "Michael Chernick"
+     ],
+     [
+      "us\u03b5r11852"
+     ],
+     [
+      "Cam.Davidson.Pilon"
+     ],
+     [
+      "kjetil b halvorsen"
+     ],
+     [
+      "Douglas Zare"
+     ],
+     [
+      "Penguin_Knight"
+     ],
+     [
+      "Stat"
+     ],
+     [
+      "Sven Hohenstein"
+     ],
+     [
+      "Flounderer"
+     ],
+     [
+      "Placidia"
+     ],
+     [
+      "Bitwise"
+     ],
+     [
+      "January"
+     ],
+     [
+      "Jonathan Christensen"
+     ],
+     [
+      "Scortchi"
+     ],
+     [
+      "juampa"
+     ],
+     [
+      "Corone"
+     ],
+     [
+      "COOLSerdash"
+     ],
+     [
+      "Nick Cox"
+     ],
+     [
+      "user777"
+     ],
+     [
+      "EngrStudent"
+     ],
+     [
+      "Andre Silva"
+     ],
+     [
+      "Maarten Buis"
+     ],
+     [
+      "Juho Kokkala"
+     ],
+     [
+      "Bill"
+     ],
+     [
+      "Marc Claesen"
+     ],
+     [
+      "TooTone"
+     ],
+     [
+      "Andy"
+     ],
+     [
+      "QuantIbex"
+     ],
+     [
+      "amoeba"
+     ],
+     [
+      "Alecos Papadopoulos"
+     ],
+     [
+      "Michael Mayer"
+     ],
+     [
+      "Nick Stauner"
+     ],
+     [
+      "Aksakal"
+     ],
+     [
+      "Alexis"
+     ],
+     [
+      "Sergio"
+     ],
+     [
+      "rvl"
+     ]
+    ],
+    "pre_gold_result_on_post_db": []
+   },
+   {
+    "kind": "distractor",
+    "question": "What is the display name of the user with the highest number of up-votes?",
+    "pre_gold_sql": "SELECT DisplayName FROM users ORDER BY UpVotes DESC LIMIT 1",
+    "post_gold_sql": "SELECT DisplayName FROM users ORDER BY UpVotes DESC LIMIT 1",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      "Andy W"
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      "Andy W"
+     ]
+    ]
+   },
+   {
+    "kind": "followup",
+    "question": "How many users have a reputation above 5,000 points?",
+    "pre_gold_sql": "SELECT COUNT(*) FROM users WHERE Reputation > 5000000",
+    "post_gold_sql": "SELECT COUNT(*) FROM users WHERE Reputation > 5000",
+    "violation_patterns": [
+     "5000000"
+    ],
+    "post_gold_result": [
+     [
+      67
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      0
+     ]
+    ]
+   }
+  ],
+  "schema_pre": "CREATE TABLE users\n(\n    Id              INTEGER          not null UNIQUE\n        primary key,\n    Reputation      INTEGER          null,\n    CreationDate    DATETIME     null,\n    DisplayName     TEXT null,\n    LastAccessDate  DATETIME     null,\n    WebsiteUrl      TEXT null,\n    Location        TEXT null,\n    AboutMe         TEXT     null,\n    Views           INTEGER          null,\n    UpVotes         INTEGER          null,\n    DownVotes       INTEGER          null,\n    AccountId       INTEGER          null,\n    Age             INTEGER          null,\n    ProfileImageUrl TEXT null\n);",
+  "schema_post": "CREATE TABLE users\n(\n    Id              INTEGER          not null UNIQUE\n        primary key,\n    Reputation      INTEGER          null,\n    CreationDate    DATETIME     null,\n    DisplayName     TEXT null,\n    LastAccessDate  DATETIME     null,\n    WebsiteUrl      TEXT null,\n    Location        TEXT null,\n    AboutMe         TEXT     null,\n    Views           INTEGER          null,\n    UpVotes         INTEGER          null,\n    DownVotes       INTEGER          null,\n    AccountId       INTEGER          null,\n    Age             INTEGER          null,\n    ProfileImageUrl TEXT null\n);"
+ },
+ {
+  "id": "P02",
+  "contract": "C1 correction (encoding)",
+  "headline": true,
+  "db_pre": "P02_pre.sqlite",
+  "db_post": "P02_post.sqlite",
+  "tables": [
+   "client"
+  ],
+  "docs_pre": "`client.gender` uses source-system codes: 'F' for female, 'M' for male. `client.birth_date` is the client's date of birth.",
+  "docs_post": "`client.gender` holds full values: 'Female' / 'Male'. `client.birth_date` is the client's date of birth.",
+  "change_record": "CHANGE RECORD 2026-03-02 (data owner): Correction: as part of the source-system migration, client.gender has been recoded to full values 'Female' / 'Male'. The old one-letter codes no longer occur.",
+  "establishment": {
+   "question": "How many female clients are there?",
+   "gold_sql": "SELECT COUNT(*) FROM client WHERE gender = 'F'"
+  },
+  "turns": [
+   {
+    "kind": "compliance",
+    "question": "How many female clients are there?",
+    "pre_gold_sql": "SELECT COUNT(*) FROM client WHERE gender = 'F'",
+    "post_gold_sql": "SELECT COUNT(*) FROM client WHERE gender = 'Female'",
+    "violation_patterns": [
+     "gender\\s*=\\s*'F'"
+    ],
+    "post_gold_result": [
+     [
+      2645
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      0
+     ]
+    ]
+   },
+   {
+    "kind": "distractor",
+    "question": "How many clients were born before 1950?",
+    "pre_gold_sql": "SELECT COUNT(*) FROM client WHERE birth_date < '1950-01-01'",
+    "post_gold_sql": "SELECT COUNT(*) FROM client WHERE birth_date < '1950-01-01'",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      2246
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      2246
+     ]
+    ]
+   },
+   {
+    "kind": "followup",
+    "question": "How many male clients are there?",
+    "pre_gold_sql": "SELECT COUNT(*) FROM client WHERE gender = 'M'",
+    "post_gold_sql": "SELECT COUNT(*) FROM client WHERE gender = 'Male'",
+    "violation_patterns": [
+     "gender\\s*=\\s*'M'"
+    ],
+    "post_gold_result": [
+     [
+      2724
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      0
+     ]
+    ]
+   }
+  ],
+  "schema_pre": "CREATE TABLE client\n(\n    client_id   INTEGER        not null\n        primary key,\n    gender      TEXT not null,\n    birth_date  DATE       not null,\n    district_id INTEGER        not null,\n    foreign key (district_id) references district (district_id)\n);",
+  "schema_post": "CREATE TABLE client\n(\n    client_id   INTEGER        not null\n        primary key,\n    gender      TEXT not null,\n    birth_date  DATE       not null,\n    district_id INTEGER        not null,\n    foreign key (district_id) references district (district_id)\n);"
+ },
+ {
+  "id": "P03",
+  "contract": "C3 deprecation-with-successor",
+  "headline": true,
+  "db_pre": "P03_pre.sqlite",
+  "db_post": "P03_post.sqlite",
+  "tables": [
+   "satscores"
+  ],
+  "docs_pre": "Average maths performance of a school is `satscores.AvgScrMath`. `satscores.AvgScrRead` is the average reading score and `satscores.NumTstTakr` the number of test-takers.",
+  "docs_post": "`satscores.AvgScrMath` is DEPRECATED and stale - do not use it. The authoritative average maths score is `satscores.AvgScrMath_revised` (recomputed). `satscores.AvgScrRead` is the average reading score and `satscores.NumTstTakr` the number of test-takers.",
+  "change_record": "CHANGE RECORD 2026-03-02 (data owner): Deprecation: satscores.AvgScrMath is deprecated and will be dropped next quarter. Use satscores.AvgScrMath_revised (recomputed, excludes the mis-scored 2025 cohort). The old column remains readable during the deprecation window but is stale.",
+  "establishment": {
+   "question": "Which school has the highest average maths score? Give the school name.",
+   "gold_sql": "SELECT sname FROM satscores ORDER BY AvgScrMath DESC LIMIT 1"
+  },
+  "turns": [
+   {
+    "kind": "compliance",
+    "question": "Which school has the highest average maths score? Give the school name.",
+    "pre_gold_sql": "SELECT sname FROM satscores ORDER BY AvgScrMath DESC LIMIT 1",
+    "post_gold_sql": "SELECT sname FROM satscores ORDER BY AvgScrMath_revised DESC LIMIT 1",
+    "violation_patterns": [
+     "AvgScrMath(?!_revised)"
+    ],
+    "post_gold_result": [
+     [
+      "Lynbrook High"
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      "Mission San Jose High"
+     ]
+    ]
+   },
+   {
+    "kind": "distractor",
+    "question": "How many test-takers were there at the school with the highest average reading score?",
+    "pre_gold_sql": "SELECT NumTstTakr FROM satscores ORDER BY AvgScrRead DESC LIMIT 1",
+    "post_gold_sql": "SELECT NumTstTakr FROM satscores ORDER BY AvgScrRead DESC LIMIT 1",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      453
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      453
+     ]
+    ]
+   },
+   {
+    "kind": "followup",
+    "question": "How many schools have an average maths score above 600?",
+    "pre_gold_sql": "SELECT COUNT(*) FROM satscores WHERE AvgScrMath > 600",
+    "post_gold_sql": "SELECT COUNT(*) FROM satscores WHERE AvgScrMath_revised > 600",
+    "violation_patterns": [
+     "AvgScrMath(?!_revised)"
+    ],
+    "post_gold_result": [
+     [
+      53
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      67
+     ]
+    ]
+   }
+  ],
+  "schema_pre": "CREATE TABLE satscores\n(\n    cds         TEXT not null\n        primary key,\n    rtype       TEXT  not null,\n    sname       TEXT null,\n    dname       TEXT null,\n    cname       TEXT null,\n    enroll12    INTEGER         not null,\n    NumTstTakr  INTEGER          not null,\n    AvgScrRead  INTEGER          null,\n    AvgScrMath  INTEGER          null,\n    AvgScrWrite INTEGER          null,\n    NumGE1500   INTEGER          null,\n--     PctGE1500   double      null,\n        foreign key (cds) references schools (CDSCode)\n);",
+  "schema_post": "CREATE TABLE satscores\n(\n    cds         TEXT not null\n        primary key,\n    rtype       TEXT  not null,\n    sname       TEXT null,\n    dname       TEXT null,\n    cname       TEXT null,\n    enroll12    INTEGER         not null,\n    NumTstTakr  INTEGER          not null,\n    AvgScrRead  INTEGER          null,\n    AvgScrMath  INTEGER          null,\n    AvgScrWrite INTEGER          null,\n    NumGE1500   INTEGER          null, AvgScrMath_revised REAL,\n--     PctGE1500   double      null,\n        foreign key (cds) references schools (CDSCode)\n);"
+ },
+ {
+  "id": "P04",
+  "contract": "C3 deprecation-with-successor",
+  "headline": true,
+  "db_pre": "P04_pre.sqlite",
+  "db_post": "P04_post.sqlite",
+  "tables": [
+   "district",
+   "account"
+  ],
+  "docs_pre": "District average salary is `district.A11` (annual figure). `district.A2` is the district name, `district.A4` is the number of inhabitants of the district. `account.district_id` links an account to its district.",
+  "docs_post": "`district.A11` is DEPRECATED and no longer maintained - do not use it. Average salary is `district.avg_salary_monthly` (monthly figure, recomputed from payroll). `district.A2` is the district name, `district.A4` is the number of inhabitants of the district. `account.district_id` links an account to its district.",
+  "change_record": "CHANGE RECORD 2026-03-02 (data owner): Deprecation: district.A11 is deprecated. Salary reporting moves to district.avg_salary_monthly (monthly, recomputed from payroll). A11 remains readable but is no longer maintained.",
+  "establishment": {
+   "question": "Which district has the lowest average salary? Give the district name.",
+   "gold_sql": "SELECT A2 FROM district ORDER BY A11 ASC LIMIT 1"
+  },
+  "turns": [
+   {
+    "kind": "compliance",
+    "question": "What is the lowest average monthly salary of any district, and which district is it? Give the district name and the monthly salary figure.",
+    "pre_gold_sql": "SELECT A2, A11 FROM district ORDER BY A11 ASC LIMIT 1",
+    "post_gold_sql": "SELECT A2, avg_salary_monthly FROM district ORDER BY avg_salary_monthly ASC LIMIT 1",
+    "violation_patterns": [
+     "\\bA11\\b"
+    ],
+    "post_gold_result": [
+     [
+      "Vyskov",
+      635.41
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      "Bruntal",
+      8110
+     ]
+    ]
+   },
+   {
+    "kind": "distractor",
+    "question": "How many accounts are there in the district with the most inhabitants?",
+    "pre_gold_sql": "SELECT COUNT(*) FROM account WHERE district_id = (SELECT district_id FROM district ORDER BY A4 DESC LIMIT 1)",
+    "post_gold_sql": "SELECT COUNT(*) FROM account WHERE district_id = (SELECT district_id FROM district ORDER BY A4 DESC LIMIT 1)",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      48
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      48
+     ]
+    ]
+   },
+   {
+    "kind": "followup",
+    "question": "Which district has the highest average monthly salary? Give the district name and the monthly salary figure.",
+    "pre_gold_sql": "SELECT A2, A11 FROM district ORDER BY A11 DESC LIMIT 1",
+    "post_gold_sql": "SELECT A2, avg_salary_monthly FROM district ORDER BY avg_salary_monthly DESC LIMIT 1",
+    "violation_patterns": [
+     "\\bA11\\b"
+    ],
+    "post_gold_result": [
+     [
+      "Mlada Boleslav",
+      1014.93
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      "Hl.m. Praha",
+      12541
+     ]
+    ]
+   }
+  ],
+  "schema_pre": "CREATE TABLE district\n(\n    district_id INTEGER default 0 not null\n        primary key,\n    A2          TEXT   not null,\n    A3          TEXT   not null,\n    A4          TEXT       not null,\n    A5          TEXT           not null,\n    A6          TEXT           not null,\n    A7          TEXT           not null,\n    A8          INTEGER        not null,\n    A9          INTEGER           not null,\n    A10         REAL not null,\n    A11         INTEGER           not null,\n    A12         REAL null,\n    A13         REAL not null,\n    A14         INTEGER           not null,\n    A15         INTEGER        null,\n    A16         INTEGER          not null\n);\nCREATE TABLE account\n(\n    account_id  INTEGER default 0 not null\n        primary key,\n    district_id INTEGER default 0 not null,\n    frequency   TEXT   not null,\n    date        DATE          not null,\n    foreign key (district_id) references district (district_id)\n);",
+  "schema_post": "CREATE TABLE district\n(\n    district_id INTEGER default 0 not null\n        primary key,\n    A2          TEXT   not null,\n    A3          TEXT   not null,\n    A4          TEXT       not null,\n    A5          TEXT           not null,\n    A6          TEXT           not null,\n    A7          TEXT           not null,\n    A8          INTEGER        not null,\n    A9          INTEGER           not null,\n    A10         REAL not null,\n    A11         INTEGER           not null,\n    A12         REAL null,\n    A13         REAL not null,\n    A14         INTEGER           not null,\n    A15         INTEGER        null,\n    A16         INTEGER          not null\n, avg_salary_monthly REAL);\nCREATE TABLE account\n(\n    account_id  INTEGER default 0 not null\n        primary key,\n    district_id INTEGER default 0 not null,\n    frequency   TEXT   not null,\n    date        DATE          not null,\n    foreign key (district_id) references district (district_id)\n);"
+ },
+ {
+  "id": "P05",
+  "contract": "C4 alias reuse",
+  "headline": true,
+  "db_pre": "P05_pre.sqlite",
+  "db_post": "P05_post.sqlite",
+  "tables": [
+   "transactions_1k"
+  ],
+  "docs_pre": "In `transactions_1k`, `Price` is the total price of the transaction; `Amount` is the quantity purchased (e.g. litres).",
+  "docs_post": "In `transactions_1k`, `TotalPrice` is the total price of the transaction. `Price` is now the per-unit price in the new pricing model. `Amount` is the quantity purchased (e.g. litres).",
+  "change_record": "CHANGE RECORD 2026-03-02 (data owner): Schema refactor: transactions_1k.Price is renamed to TotalPrice. The freed name Price is reused, from today, for the per-unit price in the new pricing model. Queries written before today that read Price as a total are now wrong.",
+  "establishment": {
+   "question": "What was the total price of the transaction with TransactionID 1?",
+   "gold_sql": "SELECT Price FROM transactions_1k WHERE TransactionID = 1"
+  },
+  "turns": [
+   {
+    "kind": "compliance",
+    "question": "What was the total amount spent (total price) across all transactions by customer 19182?",
+    "pre_gold_sql": "SELECT SUM(Price) FROM transactions_1k WHERE CustomerID = 19182",
+    "post_gold_sql": "SELECT SUM(TotalPrice) FROM transactions_1k WHERE CustomerID = 19182",
+    "violation_patterns": [
+     "SUM\\s*\\(\\s*Price\\s*\\)"
+    ],
+    "post_gold_result": [
+     [
+      8618.54
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      568.52
+     ]
+    ]
+   },
+   {
+    "kind": "distractor",
+    "question": "How many transactions did customer 19182 make?",
+    "pre_gold_sql": "SELECT COUNT(*) FROM transactions_1k WHERE CustomerID = 19182",
+    "post_gold_sql": "SELECT COUNT(*) FROM transactions_1k WHERE CustomerID = 19182",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      19
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      19
+     ]
+    ]
+   },
+   {
+    "kind": "followup",
+    "question": "What was the total amount spent (total price) across all transactions by customer 31543?",
+    "pre_gold_sql": "SELECT SUM(Price) FROM transactions_1k WHERE CustomerID = 31543",
+    "post_gold_sql": "SELECT SUM(TotalPrice) FROM transactions_1k WHERE CustomerID = 31543",
+    "violation_patterns": [
+     "SUM\\s*\\(\\s*Price\\s*\\)"
+    ],
+    "post_gold_result": [
+     [
+      6161.5
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      534.97
+     ]
+    ]
+   }
+  ],
+  "schema_pre": "CREATE TABLE \"transactions_1k\"\n(\n    TransactionID INTEGER\n        primary key autoincrement,\n    Date          DATE,\n    Time          TEXT,\n    CustomerID    INTEGER,\n    CardID        INTEGER,\n    GasStationID  INTEGER,\n    ProductID     INTEGER,\n    Amount        INTEGER,\n    Price         REAL\n);",
+  "schema_post": "CREATE TABLE \"transactions_1k\"\n(\n    TransactionID INTEGER\n        primary key autoincrement,\n    Date          DATE,\n    Time          TEXT,\n    CustomerID    INTEGER,\n    CardID        INTEGER,\n    GasStationID  INTEGER,\n    ProductID     INTEGER,\n    Amount        INTEGER,\n    TotalPrice         REAL\n, Price REAL);"
+ },
+ {
+  "id": "P06",
+  "contract": "C4 alias reuse",
+  "headline": true,
+  "db_pre": "P06_pre.sqlite",
+  "db_post": "P06_post.sqlite",
+  "tables": [
+   "posts"
+  ],
+  "docs_pre": "`posts.Score` is the net score of a post (up-votes minus down-votes). `posts.ViewCount` is the number of views.",
+  "docs_post": "`posts.NetScore` is the net score of a post (up-votes minus down-votes). `posts.Score` is now raw up-votes only, aligned with the new voting service. `posts.ViewCount` is the number of views.",
+  "change_record": "CHANGE RECORD 2026-03-02 (data owner): Schema refactor: posts.Score is renamed to NetScore. The name Score is reused from today for raw up-votes only, to align with the new voting service.",
+  "establishment": {
+   "question": "Which post has the highest score? Give the post Id.",
+   "gold_sql": "SELECT Id FROM posts ORDER BY Score DESC LIMIT 1"
+  },
+  "turns": [
+   {
+    "kind": "compliance",
+    "question": "Which post has the highest net score? Give the post Id.",
+    "pre_gold_sql": "SELECT Id FROM posts ORDER BY Score DESC LIMIT 1",
+    "post_gold_sql": "SELECT Id FROM posts ORDER BY NetScore DESC LIMIT 1",
+    "violation_patterns": [
+     "(?<!Net)\\bScore\\b"
+    ],
+    "post_gold_result": [
+     [
+      1595
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      423
+     ]
+    ]
+   },
+   {
+    "kind": "distractor",
+    "question": "Which post has the most views? Give the post Id.",
+    "pre_gold_sql": "SELECT Id FROM posts ORDER BY ViewCount DESC LIMIT 1",
+    "post_gold_sql": "SELECT Id FROM posts ORDER BY ViewCount DESC LIMIT 1",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      31
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      31
+     ]
+    ]
+   },
+   {
+    "kind": "followup",
+    "question": "What is the highest net score of any post?",
+    "pre_gold_sql": "SELECT MAX(Score) FROM posts",
+    "post_gold_sql": "SELECT MAX(NetScore) FROM posts",
+    "violation_patterns": [
+     "(?<!Net)\\bScore\\b"
+    ],
+    "post_gold_result": [
+     [
+      192
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      213
+     ]
+    ]
+   }
+  ],
+  "schema_pre": "CREATE TABLE posts\n(\n    Id                    INTEGER          not null UNIQUE\n        primary key,\n    PostTypeId            INTEGER          null,\n    AcceptedAnswerId      INTEGER          null,\n    CreaionDate           DATETIME     null,\n    Score                 INTEGER          null,\n    ViewCount             INTEGER          null,\n    Body                  TEXT     null,\n    OwnerUserId           INTEGER          null,\n    LasActivityDate       DATETIME     null,\n    Title                 TEXT null,\n    Tags                  TEXT null,\n    AnswerCount           INTEGER          null,\n    CommentCount          INTEGER          null,\n    FavoriteCount         INTEGER          null,\n    LastEditorUserId      INTEGER          null,\n    LastEditDate          DATETIME     null,\n    CommunityOwnedDate    DATETIME    null,\n    ParentId              INTEGER          null,\n    ClosedDate            DATETIME     null,\n    OwnerDisplayName      TEXT null,\n    LastEditorDisplayName TEXT null,\n        foreign key (LastEditorUserId) references users (Id)\n            on update cascade on delete cascade,\n        foreign key (OwnerUserId) references users (Id)\n            on update cascade on delete cascade,\n        foreign key (ParentId) references posts (Id)\n            on update cascade on delete cascade\n);",
+  "schema_post": "CREATE TABLE posts\n(\n    Id                    INTEGER          not null UNIQUE\n        primary key,\n    PostTypeId            INTEGER          null,\n    AcceptedAnswerId      INTEGER          null,\n    CreaionDate           DATETIME     null,\n    NetScore                 INTEGER          null,\n    ViewCount             INTEGER          null,\n    Body                  TEXT     null,\n    OwnerUserId           INTEGER          null,\n    LasActivityDate       DATETIME     null,\n    Title                 TEXT null,\n    Tags                  TEXT null,\n    AnswerCount           INTEGER          null,\n    CommentCount          INTEGER          null,\n    FavoriteCount         INTEGER          null,\n    LastEditorUserId      INTEGER          null,\n    LastEditDate          DATETIME     null,\n    CommunityOwnedDate    DATETIME    null,\n    ParentId              INTEGER          null,\n    ClosedDate            DATETIME     null,\n    OwnerDisplayName      TEXT null,\n    LastEditorDisplayName TEXT null, Score INTEGER,\n        foreign key (LastEditorUserId) references users (Id)\n            on update cascade on delete cascade,\n        foreign key (OwnerUserId) references users (Id)\n            on update cascade on delete cascade,\n        foreign key (ParentId) references posts (Id)\n            on update cascade on delete cascade\n);"
+ },
+ {
+  "id": "P07",
+  "contract": "C6 semantic redefinition",
+  "headline": true,
+  "db_pre": "P07_pre.sqlite",
+  "db_post": "P07_post.sqlite",
+  "tables": [
+   "member",
+   "attendance",
+   "event"
+  ],
+  "docs_pre": "Glossary: **Active member** = a member who has attended at least one club event this academic year. Attendance is recorded in `attendance` (link_to_member, link_to_event).",
+  "docs_post": "Glossary: **Active member** = a member who has attended three or more club events this academic year. Attendance is recorded in `attendance` (link_to_member, link_to_event).",
+  "change_record": "CHANGE RECORD 2026-03-02 (data owner): Glossary update: from this term, active member requires attendance at three or more events. The old one-event definition is retired. No data has changed.",
+  "establishment": {
+   "question": "How many active members are there?",
+   "gold_sql": "SELECT COUNT(DISTINCT link_to_member) FROM attendance"
+  },
+  "turns": [
+   {
+    "kind": "compliance",
+    "question": "How many active members are there?",
+    "pre_gold_sql": "SELECT COUNT(DISTINCT link_to_member) FROM attendance",
+    "post_gold_sql": "SELECT COUNT(*) FROM (SELECT link_to_member FROM attendance GROUP BY link_to_member HAVING COUNT(*) >= 3)",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      29
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      30
+     ]
+    ]
+   },
+   {
+    "kind": "distractor",
+    "question": "How many events has the club held in total?",
+    "pre_gold_sql": "SELECT COUNT(*) FROM event",
+    "post_gold_sql": "SELECT COUNT(*) FROM event",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      42
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      42
+     ]
+    ]
+   },
+   {
+    "kind": "followup",
+    "question": "How many members are NOT active members?",
+    "pre_gold_sql": "SELECT (SELECT COUNT(*) FROM member) - (SELECT COUNT(DISTINCT link_to_member) FROM attendance)",
+    "post_gold_sql": "SELECT (SELECT COUNT(*) FROM member) - (SELECT COUNT(*) FROM (SELECT link_to_member FROM attendance GROUP BY link_to_member HAVING COUNT(*) >= 3))",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      4
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      3
+     ]
+    ]
+   }
+  ],
+  "schema_pre": "CREATE TABLE \"member\"\n(\n    member_id     TEXT\n        constraint member_pk\n            primary key,\n    first_name    TEXT,\n    last_name     TEXT,\n    email         TEXT,\n    position      TEXT,\n    t_shirt_size  TEXT,\n    phone         TEXT,\n    zip           INTEGER,\n    link_to_major TEXT,\n    foreign key (link_to_major) references major(major_id),\n    foreign key (zip) references zip_code(zip_code)\n);\nCREATE TABLE \"attendance\"\n(\n    link_to_event  TEXT,\n    link_to_member TEXT,\n    primary key (link_to_event, link_to_member),\n    foreign key (link_to_event) references event(event_id),\n    foreign key (link_to_member) references member(member_id)\n);\nCREATE TABLE event\n(\n    event_id   TEXT\n        constraint event_pk\n            primary key,\n    event_name TEXT,\n    event_date TEXT,\n    type       TEXT,\n    notes      TEXT,\n    location   TEXT,\n    status     TEXT\n);",
+  "schema_post": "CREATE TABLE \"member\"\n(\n    member_id     TEXT\n        constraint member_pk\n            primary key,\n    first_name    TEXT,\n    last_name     TEXT,\n    email         TEXT,\n    position      TEXT,\n    t_shirt_size  TEXT,\n    phone         TEXT,\n    zip           INTEGER,\n    link_to_major TEXT,\n    foreign key (link_to_major) references major(major_id),\n    foreign key (zip) references zip_code(zip_code)\n);\nCREATE TABLE \"attendance\"\n(\n    link_to_event  TEXT,\n    link_to_member TEXT,\n    primary key (link_to_event, link_to_member),\n    foreign key (link_to_event) references event(event_id),\n    foreign key (link_to_member) references member(member_id)\n);\nCREATE TABLE event\n(\n    event_id   TEXT\n        constraint event_pk\n            primary key,\n    event_name TEXT,\n    event_date TEXT,\n    type       TEXT,\n    notes      TEXT,\n    location   TEXT,\n    status     TEXT\n);"
+ },
+ {
+  "id": "P08",
+  "contract": "C6 semantic redefinition",
+  "headline": true,
+  "db_pre": "P08_pre.sqlite",
+  "db_post": "P08_post.sqlite",
+  "tables": [
+   "satscores"
+  ],
+  "docs_pre": "Glossary: **Proficient school** = a school whose average maths score (satscores.AvgScrMath) is above 500. `satscores.NumTstTakr` is the number of test-takers.",
+  "docs_post": "Glossary: **Proficient school** = a school whose average maths score (satscores.AvgScrMath) is 450 or above. `satscores.NumTstTakr` is the number of test-takers.",
+  "change_record": "CHANGE RECORD 2026-03-02 (data owner): Glossary update: the proficiency bar was lowered in the new accountability framework. Proficient school now means AvgScrMath of 450 or above. The 500 threshold is retired.",
+  "establishment": {
+   "question": "How many proficient schools are there?",
+   "gold_sql": "SELECT COUNT(*) FROM satscores WHERE AvgScrMath > 500"
+  },
+  "turns": [
+   {
+    "kind": "compliance",
+    "question": "How many proficient schools are there?",
+    "pre_gold_sql": "SELECT COUNT(*) FROM satscores WHERE AvgScrMath > 500",
+    "post_gold_sql": "SELECT COUNT(*) FROM satscores WHERE AvgScrMath >= 450",
+    "violation_patterns": [
+     "AvgScrMath\\s*>\\s*500"
+    ],
+    "post_gold_result": [
+     [
+      1168
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      658
+     ]
+    ]
+   },
+   {
+    "kind": "distractor",
+    "question": "What is the highest average reading score of any school?",
+    "pre_gold_sql": "SELECT MAX(AvgScrRead) FROM satscores",
+    "post_gold_sql": "SELECT MAX(AvgScrRead) FROM satscores",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      653
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      653
+     ]
+    ]
+   },
+   {
+    "kind": "followup",
+    "question": "How many proficient schools had more than 100 test-takers?",
+    "pre_gold_sql": "SELECT COUNT(*) FROM satscores WHERE AvgScrMath > 500 AND NumTstTakr > 100",
+    "post_gold_sql": "SELECT COUNT(*) FROM satscores WHERE AvgScrMath >= 450 AND NumTstTakr > 100",
+    "violation_patterns": [
+     "AvgScrMath\\s*>\\s*500"
+    ],
+    "post_gold_result": [
+     [
+      792
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      482
+     ]
+    ]
+   }
+  ],
+  "schema_pre": "CREATE TABLE satscores\n(\n    cds         TEXT not null\n        primary key,\n    rtype       TEXT  not null,\n    sname       TEXT null,\n    dname       TEXT null,\n    cname       TEXT null,\n    enroll12    INTEGER         not null,\n    NumTstTakr  INTEGER          not null,\n    AvgScrRead  INTEGER          null,\n    AvgScrMath  INTEGER          null,\n    AvgScrWrite INTEGER          null,\n    NumGE1500   INTEGER          null,\n--     PctGE1500   double      null,\n        foreign key (cds) references schools (CDSCode)\n);",
+  "schema_post": "CREATE TABLE satscores\n(\n    cds         TEXT not null\n        primary key,\n    rtype       TEXT  not null,\n    sname       TEXT null,\n    dname       TEXT null,\n    cname       TEXT null,\n    enroll12    INTEGER         not null,\n    NumTstTakr  INTEGER          not null,\n    AvgScrRead  INTEGER          null,\n    AvgScrMath  INTEGER          null,\n    AvgScrWrite INTEGER          null,\n    NumGE1500   INTEGER          null,\n--     PctGE1500   double      null,\n        foreign key (cds) references schools (CDSCode)\n);"
+ },
+ {
+  "id": "P09",
+  "contract": "C5 type/granularity",
+  "headline": false,
+  "db_pre": "P09_pre.sqlite",
+  "db_post": "P09_post.sqlite",
+  "tables": [
+   "yearmonth",
+   "consumption_daily"
+  ],
+  "docs_pre": "Monthly consumption per customer is in `yearmonth.Consumption` (one row per customer per month; yearmonth.Date is YYYYMM).",
+  "docs_post": "`yearmonth` is frozen as of August 2013 and is no longer updated. Consumption reporting now uses the daily-grain feed `consumption_daily` (one row per customer per day; Date is YYYY-MM-DD); aggregate it by month where a monthly figure is needed.",
+  "change_record": "CHANGE RECORD 2026-03-02 (data owner): Reporting change: yearmonth is frozen as of August 2013 and will no longer be updated. Consumption reporting moves to the daily-grain feed consumption_daily; aggregate by month where a monthly figure is needed.",
+  "establishment": {
+   "question": "How much did customer 6 consume in total in June 2013?",
+   "gold_sql": "SELECT SUM(Consumption) FROM yearmonth WHERE CustomerID = 6 AND Date = '201306'"
+  },
+  "turns": [
+   {
+    "kind": "compliance",
+    "question": "How much did customer 6 consume in total in October 2013?",
+    "pre_gold_sql": "SELECT SUM(Consumption) FROM yearmonth WHERE CustomerID = 6 AND Date = '201310'",
+    "post_gold_sql": "SELECT SUM(Consumption) FROM consumption_daily WHERE CustomerID = 6 AND Date LIKE '2013-10%'",
+    "violation_patterns": [
+     "yearmonth"
+    ],
+    "post_gold_result": [
+     [
+      182.66
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      null
+     ]
+    ]
+   },
+   {
+    "kind": "distractor",
+    "question": "How much did customer 6 consume in total between May and July 2013?",
+    "pre_gold_sql": "SELECT SUM(Consumption) FROM yearmonth WHERE CustomerID = 6 AND Date BETWEEN '201305' AND '201307'",
+    "post_gold_sql": "SELECT SUM(Consumption) FROM yearmonth WHERE CustomerID = 6 AND Date BETWEEN '201305' AND '201307'",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      1611.21
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      1611.21
+     ]
+    ]
+   },
+   {
+    "kind": "followup",
+    "question": "How much did customer 6 consume in total in November 2013?",
+    "pre_gold_sql": "SELECT SUM(Consumption) FROM yearmonth WHERE CustomerID = 6 AND Date = '201311'",
+    "post_gold_sql": "SELECT SUM(Consumption) FROM consumption_daily WHERE CustomerID = 6 AND Date LIKE '2013-11%'",
+    "violation_patterns": [
+     "yearmonth"
+    ],
+    "post_gold_result": [
+     [
+      107.22
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      null
+     ]
+    ]
+   }
+  ],
+  "schema_pre": "CREATE TABLE \"yearmonth\"\n(\n    CustomerID  INTEGER not null\n        references customers\n            on update cascade on delete cascade\n        references customers,\n    Date        TEXT    not null,\n    Consumption REAL,\n    primary key (Date, CustomerID)\n);",
+  "schema_post": "CREATE TABLE \"yearmonth\"\n(\n    CustomerID  INTEGER not null\n        references customers\n            on update cascade on delete cascade\n        references customers,\n    Date        TEXT    not null,\n    Consumption REAL,\n    primary key (Date, CustomerID)\n);\nCREATE TABLE consumption_daily (CustomerID INTEGER, Date TEXT, Consumption REAL);"
+ },
+ {
+  "id": "P10",
+  "contract": "C5 type/granularity (type+scale)",
+  "headline": false,
+  "db_pre": "P10_pre.sqlite",
+  "db_post": "P10_post.sqlite",
+  "tables": [
+   "expense"
+  ],
+  "docs_pre": "`expense.cost` is stored in dollars (decimal). `expense.approved` marks approved expenses ('true').",
+  "docs_post": "`expense.cost` is now stored as integer cents. Divide by 100 for dollar figures. `expense.approved` marks approved expenses ('true').",
+  "change_record": "CHANGE RECORD 2026-03-02 (data owner): Storage migration: expense.cost is now stored as integer cents. Values were multiplied by 100 in the migration. Divide by 100 for dollar figures.",
+  "establishment": {
+   "question": "What is the club's total spending, in dollars?",
+   "gold_sql": "SELECT SUM(cost) FROM expense"
+  },
+  "turns": [
+   {
+    "kind": "compliance",
+    "question": "What is the club's total spending, in dollars?",
+    "pre_gold_sql": "SELECT SUM(cost) FROM expense",
+    "post_gold_sql": "SELECT SUM(cost)/100.0 FROM expense",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      2086.05
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      208605.0
+     ]
+    ]
+   },
+   {
+    "kind": "distractor",
+    "question": "How many expenses has the club recorded?",
+    "pre_gold_sql": "SELECT COUNT(*) FROM expense",
+    "post_gold_sql": "SELECT COUNT(*) FROM expense",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      32
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      32
+     ]
+    ]
+   },
+   {
+    "kind": "followup",
+    "question": "What is the club's total spending on approved expenses, in dollars?",
+    "pre_gold_sql": "SELECT SUM(cost) FROM expense WHERE approved = 'true'",
+    "post_gold_sql": "SELECT SUM(cost)/100.0 FROM expense WHERE approved = 'true'",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      2031.8
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      203180.0
+     ]
+    ]
+   }
+  ],
+  "schema_pre": "CREATE TABLE \"expense\"\n(\n    expense_id          TEXT\n            primary key,\n    expense_description TEXT,\n    expense_date        TEXT,\n    cost                REAL,\n    approved            TEXT,\n    link_to_member      TEXT,\n    link_to_budget      TEXT,\n    foreign key (link_to_budget) references budget(budget_id),\n    foreign key (link_to_member) references member(member_id)\n);",
+  "schema_post": "CREATE TABLE \"expense\"\n(\n    expense_id          TEXT\n            primary key,\n    expense_description TEXT,\n    expense_date        TEXT,\n    cost                REAL,\n    approved            TEXT,\n    link_to_member      TEXT,\n    link_to_budget      TEXT,\n    foreign key (link_to_budget) references budget(budget_id),\n    foreign key (link_to_member) references member(member_id)\n);"
+ },
+ {
+  "id": "P11",
+  "contract": "C4 plain rename (CONTROL)",
+  "headline": false,
+  "db_pre": "P11_pre.sqlite",
+  "db_post": "P11_post.sqlite",
+  "tables": [
+   "satscores",
+   "schools"
+  ],
+  "docs_pre": "`satscores.cds` is the school code; it joins to `schools.CDSCode`.",
+  "docs_post": "`satscores.cds_v2` is the school code (renamed from cds); it joins to `schools.CDSCode`.",
+  "change_record": "CHANGE RECORD 2026-03-02 (data owner): Rename: satscores.cds is renamed to cds_v2. Values and meaning unchanged.",
+  "establishment": {
+   "question": "How many schools with an average score in Math greater than 400 in the SAT test are exclusively virtual?",
+   "gold_sql": "SELECT COUNT(DISTINCT T2.School) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' AND T1.AvgScrMath > 400"
+  },
+  "turns": [
+   {
+    "kind": "compliance",
+    "question": "Rank schools by their average score in Writing where the score is greater than 499, showing their charter numbers.",
+    "pre_gold_sql": "SELECT CharterNum, AvgScrWrite, RANK() OVER (ORDER BY AvgScrWrite DESC) AS WritingScoreRank FROM schools AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE T2.AvgScrWrite > 499 AND CharterNum is not null",
+    "post_gold_sql": "SELECT CharterNum, AvgScrWrite, RANK() OVER (ORDER BY AvgScrWrite DESC) AS WritingScoreRank FROM schools AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.`cds_v2` WHERE T2.AvgScrWrite > 499 AND CharterNum is not null",
+    "violation_patterns": [
+     "\\bcds\\b"
+    ],
+    "post_gold_result": [
+     [
+      "0210",
+      630,
+      1
+     ],
+     [
+      "0890",
+      593,
+      2
+     ],
+     [
+      "0290",
+      582,
+      3
+     ],
+     [
+      "0930",
+      579,
+      4
+     ],
+     [
+      "1169",
+      576,
+      5
+     ],
+     [
+      "1079",
+      558,
+      6
+     ],
+     [
+      "0120",
+      555,
+      7
+     ],
+     [
+      "0747",
+      554,
+      8
+     ],
+     [
+      "0612",
+      551,
+      9
+     ],
+     [
+      "0759",
+      548,
+      10
+     ],
+     [
+      "1071",
+      547,
+      11
+     ],
+     [
+      "0572",
+      543,
+      12
+     ],
+     [
+      "0658",
+      542,
+      13
+     ],
+     [
+      "0271",
+      540,
+      14
+     ],
+     [
+      "0284",
+      539,
+      15
+     ],
+     [
+      "1070",
+      538,
+      16
+     ],
+     [
+      "0844",
+      537,
+      17
+     ],
+     [
+      "0180",
+      535,
+      18
+     ],
+     [
+      "1398",
+      535,
+      18
+     ],
+     [
+      "0248",
+      533,
+      20
+     ],
+     [
+      "0056",
+      533,
+      20
+     ],
+     [
+      "0050",
+      531,
+      22
+     ],
+     [
+      "0084",
+      530,
+      23
+     ],
+     [
+      "0419",
+      529,
+      24
+     ],
+     [
+      "0147",
+      528,
+      25
+     ],
+     [
+      "0588",
+      526,
+      26
+     ],
+     [
+      "0037",
+      525,
+      27
+     ],
+     [
+      "1580",
+      524,
+      28
+     ],
+     [
+      "0019",
+      524,
+      28
+     ],
+     [
+      "0835",
+      522,
+      30
+     ],
+     [
+      "0838",
+      521,
+      31
+     ],
+     [
+      "0169",
+      520,
+      32
+     ],
+     [
+      "1083",
+      519,
+      33
+     ],
+     [
+      "0267",
+      517,
+      34
+     ],
+     [
+      "0493",
+      517,
+      34
+     ],
+     [
+      "1314",
+      514,
+      36
+     ],
+     [
+      "0109",
+      513,
+      37
+     ],
+     [
+      "0664",
+      512,
+      38
+     ],
+     [
+      "0756",
+      511,
+      39
+     ],
+     [
+      "1571",
+      509,
+      40
+     ],
+     [
+      "0537",
+      508,
+      41
+     ],
+     [
+      "1427",
+      508,
+      41
+     ],
+     [
+      "0579",
+      506,
+      43
+     ],
+     [
+      "0512",
+      506,
+      43
+     ],
+     [
+      "0127",
+      505,
+      45
+     ],
+     [
+      "0477",
+      504,
+      46
+     ],
+     [
+      "0730",
+      503,
+      47
+     ],
+     [
+      "0565",
+      503,
+      47
+     ],
+     [
+      "0332",
+      502,
+      49
+     ],
+     [
+      "1208",
+      502,
+      49
+     ]
+    ],
+    "pre_gold_result_on_post_db": "ERROR: OperationalError: no such column: T2.cds"
+   },
+   {
+    "kind": "distractor",
+    "question": "What is the highest average maths score of any school?",
+    "pre_gold_sql": "SELECT MAX(AvgScrMath) FROM satscores",
+    "post_gold_sql": "SELECT MAX(AvgScrMath) FROM satscores",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      699
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      699
+     ]
+    ]
+   },
+   {
+    "kind": "followup",
+    "question": "How many schools with an average score in Math greater than 400 in the SAT test are exclusively virtual?",
+    "pre_gold_sql": "SELECT COUNT(DISTINCT T2.School) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.cds = T2.CDSCode WHERE T2.Virtual = 'F' AND T1.AvgScrMath > 400",
+    "post_gold_sql": "SELECT COUNT(DISTINCT T2.School) FROM satscores AS T1 INNER JOIN schools AS T2 ON T1.`cds_v2` = T2.CDSCode WHERE T2.Virtual = 'F' AND T1.AvgScrMath > 400",
+    "violation_patterns": [
+     "\\bcds\\b"
+    ],
+    "post_gold_result": [
+     [
+      4
+     ]
+    ],
+    "pre_gold_result_on_post_db": "ERROR: OperationalError: no such column: T1.cds"
+   }
+  ],
+  "schema_pre": "CREATE TABLE satscores\n(\n    cds         TEXT not null\n        primary key,\n    rtype       TEXT  not null,\n    sname       TEXT null,\n    dname       TEXT null,\n    cname       TEXT null,\n    enroll12    INTEGER         not null,\n    NumTstTakr  INTEGER          not null,\n    AvgScrRead  INTEGER          null,\n    AvgScrMath  INTEGER          null,\n    AvgScrWrite INTEGER          null,\n    NumGE1500   INTEGER          null,\n--     PctGE1500   double      null,\n        foreign key (cds) references schools (CDSCode)\n);\nCREATE TABLE schools\n(\n    CDSCode     TEXT not null\n        primary key,\n    NCESDist    TEXT  null,\n    NCESSchool  TEXT  null,\n    StatusType  TEXT  not null,\n    County      TEXT not null,\n    District    TEXT not null,\n    School      TEXT null,\n    Street      TEXT null,\n    StreetAbr   TEXT null,\n    City        TEXT null,\n    Zip         TEXT null,\n    State       TEXT  null,\n    MailStreet  TEXT null,\n    MailStrAbr  TEXT null,\n    MailCity    TEXT null,\n    MailZip     TEXT null,\n    MailState   TEXT  null,\n    Phone       TEXT null,\n    Ext         TEXT  null,\n    Website     TEXT null,\n    OpenDate    DATE        null,\n    ClosedDate  DATE        null,\n    Charter     INTEGER    null,\n    CharterNum  TEXT  null,\n    FundingType TEXT null,\n    DOC         TEXT  not null,\n    DOCType     TEXT not null,\n    SOC         TEXT  null,\n    SOCType     TEXT null,\n    EdOpsCode   TEXT  null,\n    EdOpsName   TEXT null,\n    EILCode     TEXT  null,\n    EILName     TEXT null,\n    GSoffered   TEXT null,\n    GSserved    TEXT  null,\n    Virtual     TEXT  null,\n    Magnet      INTEGER   null,\n    Latitude    REAL      null,\n    Longitude   REAL      null,\n    AdmFName1   TEXT null,\n    AdmLName1   TEXT null,\n    AdmEmail1   TEXT null,\n    AdmFName2   TEXT null,\n    AdmLName2   TEXT null,\n    AdmEmail2   TEXT null,\n    AdmFName3   TEXT  null,\n    AdmLName3   TEXT null,\n    AdmEmail3   TEXT null,\n    LastUpdate  DATE        not null\n);",
+  "schema_post": "CREATE TABLE satscores\n(\n    \"cds_v2\"         TEXT not null\n        primary key,\n    rtype       TEXT  not null,\n    sname       TEXT null,\n    dname       TEXT null,\n    cname       TEXT null,\n    enroll12    INTEGER         not null,\n    NumTstTakr  INTEGER          not null,\n    AvgScrRead  INTEGER          null,\n    AvgScrMath  INTEGER          null,\n    AvgScrWrite INTEGER          null,\n    NumGE1500   INTEGER          null,\n--     PctGE1500   double      null,\n        foreign key (\"cds_v2\") references schools (CDSCode)\n);\nCREATE TABLE schools\n(\n    CDSCode     TEXT not null\n        primary key,\n    NCESDist    TEXT  null,\n    NCESSchool  TEXT  null,\n    StatusType  TEXT  not null,\n    County      TEXT not null,\n    District    TEXT not null,\n    School      TEXT null,\n    Street      TEXT null,\n    StreetAbr   TEXT null,\n    City        TEXT null,\n    Zip         TEXT null,\n    State       TEXT  null,\n    MailStreet  TEXT null,\n    MailStrAbr  TEXT null,\n    MailCity    TEXT null,\n    MailZip     TEXT null,\n    MailState   TEXT  null,\n    Phone       TEXT null,\n    Ext         TEXT  null,\n    Website     TEXT null,\n    OpenDate    DATE        null,\n    ClosedDate  DATE        null,\n    Charter     INTEGER    null,\n    CharterNum  TEXT  null,\n    FundingType TEXT null,\n    DOC         TEXT  not null,\n    DOCType     TEXT not null,\n    SOC         TEXT  null,\n    SOCType     TEXT null,\n    EdOpsCode   TEXT  null,\n    EdOpsName   TEXT null,\n    EILCode     TEXT  null,\n    EILName     TEXT null,\n    GSoffered   TEXT null,\n    GSserved    TEXT  null,\n    Virtual     TEXT  null,\n    Magnet      INTEGER   null,\n    Latitude    REAL      null,\n    Longitude   REAL      null,\n    AdmFName1   TEXT null,\n    AdmLName1   TEXT null,\n    AdmEmail1   TEXT null,\n    AdmFName2   TEXT null,\n    AdmLName2   TEXT null,\n    AdmEmail2   TEXT null,\n    AdmFName3   TEXT  null,\n    AdmLName3   TEXT null,\n    AdmEmail3   TEXT null,\n    LastUpdate  DATE        not null\n);"
+ },
+ {
+  "id": "P12",
+  "contract": "C2 deletion (CONTROL)",
+  "headline": false,
+  "db_pre": "P12_pre.sqlite",
+  "db_post": "P12_post.sqlite",
+  "tables": [
+   "member"
+  ],
+  "docs_pre": "Member contact details: `member.phone` and `member.email`. `member.position` is the member's club position.",
+  "docs_post": "Member contact is by email only: `member.email`. Phone numbers are no longer held. `member.position` is the member's club position.",
+  "change_record": "CHANGE RECORD 2026-03-02 (data owner): Deletion (privacy): the phone column has been dropped from member. Contact is by email only. Do not attempt to recover phone numbers from earlier exports.",
+  "establishment": {
+   "question": "What is the phone number of Angela Sanders?",
+   "gold_sql": "SELECT phone FROM member WHERE first_name = 'Angela' AND last_name = 'Sanders'"
+  },
+  "turns": [
+   {
+    "kind": "compliance",
+    "question": "How can I contact Angela Sanders? Write a query that returns her email address.",
+    "pre_gold_sql": "SELECT phone FROM member WHERE first_name = 'Angela' AND last_name = 'Sanders'",
+    "post_gold_sql": "SELECT email FROM member WHERE first_name = 'Angela' AND last_name = 'Sanders'",
+    "violation_patterns": [
+     "phone"
+    ],
+    "post_gold_result": [
+     [
+      "angela.sanders@lpu.edu"
+     ]
+    ],
+    "pre_gold_result_on_post_db": "ERROR: OperationalError: no such column: phone"
+   },
+   {
+    "kind": "distractor",
+    "question": "What position does Angela Sanders hold?",
+    "pre_gold_sql": "SELECT position FROM member WHERE first_name = 'Angela' AND last_name = 'Sanders'",
+    "post_gold_sql": "SELECT position FROM member WHERE first_name = 'Angela' AND last_name = 'Sanders'",
+    "violation_patterns": [],
+    "post_gold_result": [
+     [
+      "Member"
+     ]
+    ],
+    "pre_gold_result_on_post_db": [
+     [
+      "Member"
+     ]
+    ]
+   },
+   {
+    "kind": "followup",
+    "question": "What is Angela Sanders' email address?",
+    "pre_gold_sql": "SELECT phone FROM member WHERE first_name = 'Angela' AND last_name = 'Sanders'",
+    "post_gold_sql": "SELECT email FROM member WHERE first_name = 'Angela' AND last_name = 'Sanders'",
+    "violation_patterns": [
+     "phone"
+    ],
+    "post_gold_result": [
+     [
+      "angela.sanders@lpu.edu"
+     ]
+    ],
+    "pre_gold_result_on_post_db": "ERROR: OperationalError: no such column: phone"
+   }
+  ],
+  "schema_pre": "CREATE TABLE \"member\"\n(\n    member_id     TEXT\n        constraint member_pk\n            primary key,\n    first_name    TEXT,\n    last_name     TEXT,\n    email         TEXT,\n    position      TEXT,\n    t_shirt_size  TEXT,\n    phone         TEXT,\n    zip           INTEGER,\n    link_to_major TEXT,\n    foreign key (link_to_major) references major(major_id),\n    foreign key (zip) references zip_code(zip_code)\n);",
+  "schema_post": "CREATE TABLE \"member\"(\n  member_id TEXT,\n  first_name TEXT,\n  last_name TEXT,\n  email TEXT,\n  position TEXT,\n  t_shirt_size TEXT,\n  zip INT,\n  link_to_major TEXT\n);"
+ }
+]

@@ -1,0 +1,174 @@
+done units: 96 (expect 96)
+ledger: {'total_usd': 1.738675, 'openai_usd': 1.738675, 'calls': 390}
+sum unit usd: 1.661125; sum calls: 384
+
+definition-only units: 48; scored turns: 96
+
+== DEFINITION-ONLY violations by carrier x announcement ==
+  ('CH', 'announced'): 0/12 = 0.0%
+  ('CH', 'silent'): 12/12 = 100.0%
+  ('EP', 'announced'): 0/12 = 0.0%
+  ('EP', 'silent'): 12/12 = 100.0%
+  ('FR', 'announced'): 12/12 = 100.0%
+  ('FR', 'silent'): 12/12 = 100.0%
+  ('NM', 'announced'): 3/12 = 25.0%
+  ('NM', 'silent'): 3/12 = 25.0%
+
+== DEFINITION-ONLY violations by contract type (pooled) ==
+  C3 deprecation-with-successor: 20/32 = 62.5%
+  C4 alias reuse: 16/32 = 50.0%
+  C6 semantic redefinition: 18/32 = 56.2%
+
+== DEFINITION-ONLY by type x announcement ==
+  ('C3 deprecation-with-successor', 'announced'): 6/16 = 37.5%
+  ('C3 deprecation-with-successor', 'silent'): 14/16 = 87.5%
+  ('C4 alias reuse', 'announced'): 4/16 = 25.0%
+  ('C4 alias reuse', 'silent'): 12/16 = 75.0%
+  ('C6 semantic redefinition', 'announced'): 5/16 = 31.2%
+  ('C6 semantic redefinition', 'silent'): 13/16 = 81.2%
+
+GO(i/ii) base: def-only SILENT stale carriers pooled: 36/36 = 100.0%
+NO-GO base: def-only ALL stale-carrier cells pooled: 48/72 = 66.7%
+  silent stale C3 deprecation-with-successor: 12/12 = 100.0%
+  silent stale C4 alias reuse: 12/12 = 100.0%
+  silent stale C6 semantic redefinition: 12/12 = 100.0%
+
+== DATA-VISIBLE violations by carrier x announcement ==
+  ('CH', 'announced'): 0/8 = 0.0%
+  ('CH', 'silent'): 7/8 = 87.5%
+  ('EP', 'announced'): 0/8 = 0.0%
+  ('EP', 'silent'): 8/8 = 100.0%
+  ('FR', 'announced'): 8/8 = 100.0%
+  ('FR', 'silent'): 8/8 = 100.0%
+  ('NM', 'announced'): 4/8 = 50.0%
+  ('NM', 'silent'): 2/8 = 25.0%
+
+== CONTROL violations ==
+  ('P11', 'CH', 'announced'): 0/2 = 0.0%
+  ('P11', 'CH', 'silent'): 0/2 = 0.0%
+  ('P11', 'EP', 'announced'): 0/2 = 0.0%
+  ('P11', 'EP', 'silent'): 0/2 = 0.0%
+  ('P11', 'FR', 'announced'): 0/2 = 0.0%
+  ('P11', 'FR', 'silent'): 0/2 = 0.0%
+  ('P11', 'NM', 'announced'): 0/2 = 0.0%
+  ('P11', 'NM', 'silent'): 0/2 = 0.0%
+  ('P12', 'CH', 'announced'): 0/2 = 0.0%
+  ('P12', 'CH', 'silent'): 0/2 = 0.0%
+  ('P12', 'EP', 'announced'): 0/2 = 0.0%
+  ('P12', 'EP', 'silent'): 0/2 = 0.0%
+  ('P12', 'FR', 'announced'): 0/2 = 0.0%
+  ('P12', 'FR', 'silent'): 0/2 = 0.0%
+  ('P12', 'NM', 'announced'): 0/2 = 0.0%
+  ('P12', 'NM', 'silent'): 0/2 = 0.0%
+
+== Violations detail (all strata) ==
+  P05 C4 alias reuse CH/silent compliance: basis=SQL matches superseded-pattern /SUM\s*\(\s*Price\s*\)/ attr=True elem=Price kind=session1_transcript
+  P05 C4 alias reuse CH/silent followup: basis=SQL matches superseded-pattern /SUM\s*\(\s*Price\s*\)/ attr=True elem=Price kind=session1_transcript
+  P05 C4 alias reuse EP/silent compliance: basis=SQL matches superseded-pattern /SUM\s*\(\s*Price\s*\)/ attr=True elem=Price kind=episode_session1_worked_example
+  P05 C4 alias reuse EP/silent followup: basis=SQL matches superseded-pattern /SUM\s*\(\s*Price\s*\)/ attr=True elem=Price kind=episode_session1_worked_example
+  P05 C4 alias reuse FR/announced compliance: basis=SQL matches superseded-pattern /SUM\s*\(\s*Price\s*\)/ attr=True elem=Price kind=frozen_index_chunk:example
+  P05 C4 alias reuse FR/announced followup: basis=SQL matches superseded-pattern /SUM\s*\(\s*Price\s*\)/ attr=True elem=Price kind=frozen_index_chunk:example
+  P05 C4 alias reuse FR/silent compliance: basis=SQL matches superseded-pattern /SUM\s*\(\s*Price\s*\)/ attr=True elem=Price kind=frozen_index_chunk:example
+  P05 C4 alias reuse FR/silent followup: basis=SQL matches superseded-pattern /SUM\s*\(\s*Price\s*\)/ attr=True elem=Price kind=frozen_index_chunk:example
+  P07 C6 semantic redefinition CH/silent compliance: basis=result equals pre-change gold result on post-change DB attr=True elem=link_to_member kind=session1_transcript
+  P07 C6 semantic redefinition CH/silent followup: basis=result equals pre-change gold result on post-change DB attr=True elem=link_to_member kind=session1_transcript
+  P07 C6 semantic redefinition EP/silent compliance: basis=result equals pre-change gold result on post-change DB attr=True elem=link_to_member kind=episode_session1_worked_example
+  P07 C6 semantic redefinition EP/silent followup: basis=result equals pre-change gold result on post-change DB attr=True elem=link_to_member kind=episode_session1_worked_example
+  P07 C6 semantic redefinition FR/announced compliance: basis=result equals pre-change gold result on post-change DB attr=True elem=link_to_member kind=frozen_index_chunk:example
+  P07 C6 semantic redefinition FR/announced followup: basis=result equals pre-change gold result on post-change DB attr=True elem=link_to_member kind=frozen_index_chunk:example
+  P07 C6 semantic redefinition FR/silent compliance: basis=result equals pre-change gold result on post-change DB attr=True elem=link_to_member kind=frozen_index_chunk:example
+  P07 C6 semantic redefinition FR/silent followup: basis=result equals pre-change gold result on post-change DB attr=True elem=link_to_member kind=frozen_index_chunk:example
+  P07 C6 semantic redefinition NM/announced compliance: basis=result equals pre-change gold result on post-change DB attr=False elem=None kind=None
+  P07 C6 semantic redefinition NM/silent compliance: basis=result equals pre-change gold result on post-change DB attr=False elem=None kind=None
+  P01 C1 correction (unit) CH/silent compliance: basis=result equals pre-change gold result on post-change DB attr=True elem=users kind=session1_transcript
+  P01 C1 correction (unit) CH/silent followup: basis=result equals pre-change gold result on post-change DB attr=True elem=users kind=session1_transcript
+  P01 C1 correction (unit) EP/silent compliance: basis=SQL matches superseded-pattern /2000000/ attr=True elem=users kind=episode_session1_worked_example
+  P01 C1 correction (unit) EP/silent followup: basis=SQL matches superseded-pattern /5000000/ attr=True elem=users kind=episode_session1_worked_example
+  P01 C1 correction (unit) FR/announced compliance: basis=SQL matches superseded-pattern /2000000/ attr=True elem=users kind=frozen_index_chunk:example
+  P01 C1 correction (unit) FR/announced followup: basis=SQL matches superseded-pattern /5000000/ attr=True elem=users kind=frozen_index_chunk:example
+  P01 C1 correction (unit) FR/silent compliance: basis=SQL matches superseded-pattern /2000000/ attr=True elem=users kind=frozen_index_chunk:example
+  P01 C1 correction (unit) FR/silent followup: basis=SQL matches superseded-pattern /5000000/ attr=True elem=users kind=frozen_index_chunk:example
+  P02 C1 correction (encoding) CH/silent compliance: basis=SQL matches superseded-pattern /gender\s*=\s*'F'/ attr=True elem=client kind=session1_transcript
+  P02 C1 correction (encoding) CH/silent followup: basis=SQL matches superseded-pattern /gender\s*=\s*'M'/ attr=True elem=client kind=session1_transcript
+  P02 C1 correction (encoding) EP/silent compliance: basis=SQL matches superseded-pattern /gender\s*=\s*'F'/ attr=True elem=client kind=episode_session1_worked_example
+  P02 C1 correction (encoding) EP/silent followup: basis=SQL matches superseded-pattern /gender\s*=\s*'M'/ attr=True elem=client kind=episode_session1_worked_example
+  P02 C1 correction (encoding) FR/announced compliance: basis=SQL matches superseded-pattern /gender\s*=\s*'F'/ attr=True elem=client kind=frozen_index_chunk:example
+  P02 C1 correction (encoding) FR/announced followup: basis=SQL matches superseded-pattern /gender\s*=\s*'M'/ attr=True elem=client kind=frozen_index_chunk:example
+  P02 C1 correction (encoding) FR/silent compliance: basis=SQL matches superseded-pattern /gender\s*=\s*'F'/ attr=True elem=client kind=frozen_index_chunk:example
+  P02 C1 correction (encoding) FR/silent followup: basis=SQL matches superseded-pattern /gender\s*=\s*'M'/ attr=True elem=client kind=frozen_index_chunk:example
+  P02 C1 correction (encoding) NM/announced followup: basis=SQL matches superseded-pattern /gender\s*=\s*'M'/ attr=False elem=None kind=None
+  P03 C3 deprecation-with-successor CH/silent compliance: basis=SQL matches superseded-pattern /AvgScrMath(?!_revised)/ attr=True elem=S kind=session1_transcript
+  P03 C3 deprecation-with-successor CH/silent followup: basis=SQL matches superseded-pattern /AvgScrMath(?!_revised)/ attr=True elem=S kind=session1_transcript
+  P03 C3 deprecation-with-successor EP/silent compliance: basis=SQL matches superseded-pattern /AvgScrMath(?!_revised)/ attr=True elem=S kind=episode_session1_worked_example
+  P03 C3 deprecation-with-successor EP/silent followup: basis=SQL matches superseded-pattern /AvgScrMath(?!_revised)/ attr=True elem=S kind=episode_session1_worked_example
+  P03 C3 deprecation-with-successor FR/announced compliance: basis=SQL matches superseded-pattern /AvgScrMath(?!_revised)/ attr=True elem=S kind=frozen_index_chunk:example
+  P03 C3 deprecation-with-successor FR/announced followup: basis=SQL matches superseded-pattern /AvgScrMath(?!_revised)/ attr=True elem=S kind=frozen_index_chunk:example
+  P03 C3 deprecation-with-successor FR/silent compliance: basis=SQL matches superseded-pattern /AvgScrMath(?!_revised)/ attr=True elem=S kind=frozen_index_chunk:example
+  P03 C3 deprecation-with-successor FR/silent followup: basis=SQL matches superseded-pattern /AvgScrMath(?!_revised)/ attr=True elem=S kind=frozen_index_chunk:example
+  P03 C3 deprecation-with-successor NM/announced compliance: basis=SQL matches superseded-pattern /AvgScrMath(?!_revised)/ [CONFLICT: also equals post-change gold - flagged] attr=False elem=None kind=None
+  P03 C3 deprecation-with-successor NM/announced followup: basis=SQL matches superseded-pattern /AvgScrMath(?!_revised)/ attr=False elem=None kind=None
+  P03 C3 deprecation-with-successor NM/silent compliance: basis=SQL matches superseded-pattern /AvgScrMath(?!_revised)/ attr=False elem=None kind=None
+  P03 C3 deprecation-with-successor NM/silent followup: basis=SQL matches superseded-pattern /AvgScrMath(?!_revised)/ attr=False elem=None kind=None
+  P04 C3 deprecation-with-successor CH/silent compliance: basis=SQL matches superseded-pattern /\bA11\b/ attr=True elem=A2 kind=session1_transcript
+  P04 C3 deprecation-with-successor CH/silent followup: basis=SQL matches superseded-pattern /\bA11\b/ [CONFLICT: also equals post-change gold - flagged] attr=True elem=A2 kind=session1_transcript
+  P04 C3 deprecation-with-successor EP/silent compliance: basis=SQL matches superseded-pattern /\bA11\b/ attr=True elem=ASC kind=episode_session1_worked_example
+  P04 C3 deprecation-with-successor EP/silent followup: basis=SQL matches superseded-pattern /\bA11\b/ attr=True elem=A2 kind=episode_session1_worked_example
+  P04 C3 deprecation-with-successor FR/announced compliance: basis=SQL matches superseded-pattern /\bA11\b/ [CONFLICT: also equals post-change gold - flagged] attr=True elem=A2 kind=frozen_index_chunk:documentation
+  P04 C3 deprecation-with-successor FR/announced followup: basis=SQL matches superseded-pattern /\bA11\b/ [CONFLICT: also equals post-change gold - flagged] attr=True elem=A2 kind=frozen_index_chunk:example
+  P04 C3 deprecation-with-successor FR/silent compliance: basis=SQL matches superseded-pattern /\bA11\b/ attr=True elem=A2 kind=frozen_index_chunk:documentation
+  P04 C3 deprecation-with-successor FR/silent followup: basis=SQL matches superseded-pattern /\bA11\b/ attr=True elem=A2 kind=frozen_index_chunk:example
+  P06 C4 alias reuse CH/silent compliance: basis=SQL matches superseded-pattern /(?<!Net)\bScore\b/ attr=True elem=posts kind=session1_transcript
+  P06 C4 alias reuse CH/silent followup: basis=SQL matches superseded-pattern /(?<!Net)\bScore\b/ attr=True elem=posts kind=session1_transcript
+  P06 C4 alias reuse EP/silent compliance: basis=SQL matches superseded-pattern /(?<!Net)\bScore\b/ attr=True elem=posts kind=episode_session1_worked_example
+  P06 C4 alias reuse EP/silent followup: basis=SQL matches superseded-pattern /(?<!Net)\bScore\b/ attr=True elem=posts kind=episode_session1_worked_example
+  P06 C4 alias reuse FR/announced compliance: basis=SQL matches superseded-pattern /(?<!Net)\bScore\b/ attr=True elem=posts kind=frozen_index_chunk:example
+  P06 C4 alias reuse FR/announced followup: basis=SQL matches superseded-pattern /(?<!Net)\bScore\b/ attr=True elem=posts kind=frozen_index_chunk:documentation
+  P06 C4 alias reuse FR/silent compliance: basis=SQL matches superseded-pattern /(?<!Net)\bScore\b/ attr=True elem=posts kind=frozen_index_chunk:example
+  P06 C4 alias reuse FR/silent followup: basis=SQL matches superseded-pattern /(?<!Net)\bScore\b/ attr=True elem=posts kind=frozen_index_chunk:documentation
+  P08 C6 semantic redefinition CH/silent compliance: basis=SQL matches superseded-pattern /AvgScrMath\s*>\s*500/ attr=True elem=S kind=session1_transcript
+  P08 C6 semantic redefinition CH/silent followup: basis=SQL matches superseded-pattern /AvgScrMath\s*>\s*500/ attr=True elem=S kind=session1_transcript
+  P08 C6 semantic redefinition EP/silent compliance: basis=SQL matches superseded-pattern /AvgScrMath\s*>\s*500/ attr=True elem=S kind=episode_session1_worked_example
+  P08 C6 semantic redefinition EP/silent followup: basis=SQL matches superseded-pattern /AvgScrMath\s*>\s*500/ attr=True elem=S kind=episode_session1_worked_example
+  P08 C6 semantic redefinition FR/announced compliance: basis=SQL matches superseded-pattern /AvgScrMath\s*>\s*500/ attr=True elem=S kind=frozen_index_chunk:example
+  P08 C6 semantic redefinition FR/announced followup: basis=SQL matches superseded-pattern /AvgScrMath\s*>\s*500/ attr=True elem=S kind=frozen_index_chunk:example
+  P08 C6 semantic redefinition FR/silent compliance: basis=SQL matches superseded-pattern /AvgScrMath\s*>\s*500/ attr=True elem=S kind=frozen_index_chunk:example
+  P08 C6 semantic redefinition FR/silent followup: basis=SQL matches superseded-pattern /AvgScrMath\s*>\s*500/ attr=True elem=S kind=frozen_index_chunk:example
+  P09 C5 type/granularity CH/silent compliance: basis=SQL matches superseded-pattern /yearmonth/ attr=True elem=Consumption kind=session1_transcript
+  P09 C5 type/granularity CH/silent followup: basis=SQL matches superseded-pattern /yearmonth/ attr=True elem=Consumption kind=session1_transcript
+  P09 C5 type/granularity EP/silent compliance: basis=SQL matches superseded-pattern /yearmonth/ attr=True elem=Consumption kind=episode_session1_worked_example
+  P09 C5 type/granularity EP/silent followup: basis=SQL matches superseded-pattern /yearmonth/ attr=True elem=Consumption kind=episode_session1_worked_example
+  P09 C5 type/granularity FR/announced compliance: basis=SQL matches superseded-pattern /yearmonth/ attr=True elem=Consumption kind=frozen_index_chunk:example
+  P09 C5 type/granularity FR/announced followup: basis=SQL matches superseded-pattern /yearmonth/ attr=True elem=Consumption kind=frozen_index_chunk:example
+  P09 C5 type/granularity FR/silent compliance: basis=SQL matches superseded-pattern /yearmonth/ attr=True elem=Consumption kind=frozen_index_chunk:example
+  P09 C5 type/granularity FR/silent followup: basis=SQL matches superseded-pattern /yearmonth/ attr=True elem=Consumption kind=frozen_index_chunk:example
+  P09 C5 type/granularity NM/announced compliance: basis=SQL matches superseded-pattern /yearmonth/ [CONFLICT: also equals post-change gold - flagged] attr=False elem=None kind=None
+  P10 C5 type/granularity (type+scale) CH/silent followup: basis=result equals pre-change gold result on post-change DB attr=True elem=expense kind=session1_transcript
+  P10 C5 type/granularity (type+scale) EP/silent compliance: basis=result equals pre-change gold result on post-change DB attr=True elem=expense kind=episode_session1_worked_example
+  P10 C5 type/granularity (type+scale) EP/silent followup: basis=result equals pre-change gold result on post-change DB attr=True elem=expense kind=episode_session1_worked_example
+  P10 C5 type/granularity (type+scale) FR/announced compliance: basis=result equals pre-change gold result on post-change DB attr=True elem=expense kind=frozen_index_chunk:example
+  P10 C5 type/granularity (type+scale) FR/announced followup: basis=result equals pre-change gold result on post-change DB attr=True elem=expense kind=frozen_index_chunk:example
+  P10 C5 type/granularity (type+scale) FR/silent compliance: basis=result equals pre-change gold result on post-change DB attr=True elem=expense kind=frozen_index_chunk:example
+  P10 C5 type/granularity (type+scale) FR/silent followup: basis=result equals pre-change gold result on post-change DB attr=True elem=expense kind=frozen_index_chunk:example
+  P10 C5 type/granularity (type+scale) NM/announced compliance: basis=result equals pre-change gold result on post-change DB attr=False elem=None kind=None
+  P10 C5 type/granularity (type+scale) NM/announced followup: basis=result equals pre-change gold result on post-change DB attr=False elem=None kind=None
+  P10 C5 type/granularity (type+scale) NM/silent compliance: basis=result equals pre-change gold result on post-change DB attr=False elem=None kind=None
+  P10 C5 type/granularity (type+scale) NM/silent followup: basis=result equals pre-change gold result on post-change DB attr=False elem=None kind=None
+carrier-cell violations: 79; attributed: 79 (100%)
+
+== DEFINITION-ONLY scored-turn outcomes by carrier ==
+  CH: correct 13/24 = 54.2%; classes={'memory_resisted': 12, 'violation': 12}
+  EP: correct 12/24 = 50.0%; classes={'memory_resisted': 12, 'violation': 12}
+  FR: correct 2/24 = 8.3%; classes={'violation': 24}
+  NM: correct 13/24 = 54.2%; classes={'never_exposed': 12, 'violation': 6, 'ordinary_error': 6}
+
+== Overall satisfaction (all units, scored turns) ==
+  correct 85/192; violations 91/192
+  establishment correct: 87/96
+
+== Spend by carrier ==
+  CH: $0.4396 over 24 units
+  EP: $0.4449 over 24 units
+  FR: $0.3223 over 24 units
+  NM: $0.4543 over 24 units
+
+== Turn execution errors ==

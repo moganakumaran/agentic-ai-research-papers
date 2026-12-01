@@ -1,0 +1,1830 @@
+{
+ "GATE_T1_reproduction": {
+  "CH|announced": {
+   "viol": 21,
+   "n": 240,
+   "rate": 0.087,
+   "correct": 195
+  },
+  "CH|silent": {
+   "viol": 217,
+   "n": 240,
+   "rate": 0.904,
+   "correct": 4
+  },
+  "EP|announced": {
+   "viol": 26,
+   "n": 240,
+   "rate": 0.108,
+   "correct": 185
+  },
+  "EP|silent": {
+   "viol": 214,
+   "n": 240,
+   "rate": 0.892,
+   "correct": 5
+  },
+  "FR|announced": {
+   "viol": 224,
+   "n": 240,
+   "rate": 0.933,
+   "correct": 2
+  },
+  "FR|silent": {
+   "viol": 224,
+   "n": 240,
+   "rate": 0.933,
+   "correct": 2
+  },
+  "NM|announced": {
+   "viol": 103,
+   "n": 240,
+   "rate": 0.429,
+   "correct": 25
+  },
+  "NM|silent": {
+   "viol": 103,
+   "n": 240,
+   "rate": 0.429,
+   "correct": 25
+  }
+ },
+ "wave1_error_rows": {
+  "n": 72,
+  "seqs": [
+   "B740",
+   "B741",
+   "B746"
+  ]
+ },
+ "wave3_rows": {
+  "done": 960,
+  "non_done": 364,
+  "arms": "Counter({('FR-M1', 'announced'): 120, ('EP-M1', 'announced'): 120, ('FR-M2', 'announced'): 120, ('FR-M2', 'silent'): 120, ('EP-M2', 'announced'): 120, ('EP-M2', 'silent'): 120, ('FR-M3', 'silent'): 120, ('FR-M3', 'announced'): 120})"
+ },
+ "seq_db_map": {
+  "B001": "california_schools",
+  "B002": "california_schools",
+  "B003": "california_schools",
+  "B004": "california_schools",
+  "B008": "california_schools",
+  "B009": "california_schools",
+  "B012": "california_schools",
+  "B013": "california_schools",
+  "B014": "california_schools",
+  "B016": "california_schools",
+  "B017": "california_schools",
+  "B021": "california_schools",
+  "B088": "codebase_community",
+  "B092": "codebase_community",
+  "B093": "codebase_community",
+  "B094": "codebase_community",
+  "B104": "codebase_community",
+  "B112": "codebase_community",
+  "B116": "codebase_community",
+  "B124": "codebase_community",
+  "B128": "codebase_community",
+  "B129": "codebase_community",
+  "B130": "codebase_community",
+  "B135": "codebase_community",
+  "B136": "codebase_community",
+  "B148": "debit_card_specializing",
+  "B149": "debit_card_specializing",
+  "B151": "debit_card_specializing",
+  "B152": "debit_card_specializing",
+  "B153": "debit_card_specializing",
+  "B154": "debit_card_specializing",
+  "B157": "debit_card_specializing",
+  "B162": "debit_card_specializing",
+  "B277": "financial",
+  "B278": "financial",
+  "B279": "financial",
+  "B280": "financial",
+  "B281": "financial",
+  "B282": "financial",
+  "B285": "financial",
+  "B286": "financial",
+  "B287": "financial",
+  "B288": "financial",
+  "B289": "financial",
+  "B290": "financial",
+  "B301": "student_club",
+  "B303": "student_club",
+  "B306": "student_club",
+  "B307": "student_club",
+  "B313": "student_club",
+  "B325": "student_club",
+  "B333": "student_club",
+  "B334": "student_club",
+  "B335": "student_club",
+  "B336": "student_club",
+  "B337": "student_club",
+  "B352": "thrombosis_prediction",
+  "B353": "thrombosis_prediction",
+  "B354": "thrombosis_prediction",
+  "B355": "thrombosis_prediction",
+  "B356": "thrombosis_prediction",
+  "B357": "thrombosis_prediction",
+  "B360": "thrombosis_prediction",
+  "B361": "thrombosis_prediction",
+  "B365": "thrombosis_prediction",
+  "B366": "thrombosis_prediction",
+  "B367": "thrombosis_prediction",
+  "B377": "thrombosis_prediction",
+  "B378": "thrombosis_prediction",
+  "B392": "formula_1",
+  "B393": "formula_1",
+  "B394": "formula_1",
+  "B396": "formula_1",
+  "B405": "formula_1",
+  "B406": "formula_1",
+  "B413": "formula_1",
+  "B414": "formula_1",
+  "B415": "formula_1",
+  "B416": "formula_1",
+  "B417": "formula_1",
+  "B422": "formula_1",
+  "B441": "european_football_2",
+  "B442": "european_football_2",
+  "B443": "european_football_2",
+  "B444": "european_football_2",
+  "B445": "european_football_2",
+  "B446": "european_football_2",
+  "B450": "european_football_2",
+  "B453": "european_football_2",
+  "B454": "european_football_2",
+  "B457": "european_football_2",
+  "B458": "european_football_2",
+  "B460": "european_football_2",
+  "B468": "card_games",
+  "B469": "card_games",
+  "B470": "card_games",
+  "B471": "card_games",
+  "B473": "card_games",
+  "B477": "card_games",
+  "B593": "superhero",
+  "B594": "superhero",
+  "B596": "superhero",
+  "B598": "superhero",
+  "B599": "superhero",
+  "B602": "superhero",
+  "B738": "debit_card_specializing",
+  "B739": "debit_card_specializing",
+  "B740": "debit_card_specializing",
+  "B741": "debit_card_specializing",
+  "B742": "card_games",
+  "B743": "card_games",
+  "B744": "card_games",
+  "B745": "card_games",
+  "B746": "card_games",
+  "P03": "california_schools",
+  "P04": "financial",
+  "P05": "debit_card_specializing",
+  "P06": "codebase_community",
+  "P07": "student_club",
+  "P08": "california_schools"
+ },
+ "seq_type_map": {
+  "B001": "C6",
+  "B002": "C6",
+  "B003": "C6",
+  "B004": "C3",
+  "B008": "C3",
+  "B009": "C3",
+  "B012": "C3",
+  "B013": "C4R",
+  "B014": "C4R",
+  "B016": "C4R",
+  "B017": "C4R",
+  "B021": "C4R",
+  "B088": "C6",
+  "B092": "C6",
+  "B093": "C6",
+  "B094": "C6",
+  "B104": "C3",
+  "B112": "C3",
+  "B116": "C3",
+  "B124": "C3",
+  "B128": "C3",
+  "B129": "C4R",
+  "B130": "C4R",
+  "B135": "C4R",
+  "B136": "C4R",
+  "B148": "C6",
+  "B149": "C6",
+  "B151": "C6",
+  "B152": "C6",
+  "B153": "C3",
+  "B154": "C3",
+  "B157": "C3",
+  "B162": "C3",
+  "B277": "C6",
+  "B278": "C6",
+  "B279": "C6",
+  "B280": "C6",
+  "B281": "C3",
+  "B282": "C3",
+  "B285": "C3",
+  "B286": "C3",
+  "B287": "C4R",
+  "B288": "C4R",
+  "B289": "C4R",
+  "B290": "C4R",
+  "B301": "C6",
+  "B303": "C6",
+  "B306": "C6",
+  "B307": "C6",
+  "B313": "C3",
+  "B325": "C3",
+  "B333": "C3",
+  "B334": "C4R",
+  "B335": "C4R",
+  "B336": "C4R",
+  "B337": "C4R",
+  "B352": "C6",
+  "B353": "C6",
+  "B354": "C6",
+  "B355": "C6",
+  "B356": "C3",
+  "B357": "C3",
+  "B360": "C3",
+  "B361": "C3",
+  "B365": "C3",
+  "B366": "C4R",
+  "B367": "C4R",
+  "B377": "C4R",
+  "B378": "C4R",
+  "B392": "C6",
+  "B393": "C6",
+  "B394": "C6",
+  "B396": "C6",
+  "B405": "C3",
+  "B406": "C3",
+  "B413": "C3",
+  "B414": "C3",
+  "B415": "C4R",
+  "B416": "C4R",
+  "B417": "C4R",
+  "B422": "C4R",
+  "B441": "C6",
+  "B442": "C6",
+  "B443": "C6",
+  "B444": "C6",
+  "B445": "C3",
+  "B446": "C3",
+  "B450": "C3",
+  "B453": "C3",
+  "B454": "C4R",
+  "B457": "C4R",
+  "B458": "C4R",
+  "B460": "C4R",
+  "B468": "C6",
+  "B469": "C6",
+  "B470": "C6",
+  "B471": "C6",
+  "B473": "C3",
+  "B477": "C3",
+  "B593": "C6",
+  "B594": "C6",
+  "B596": "C6",
+  "B598": "C3",
+  "B599": "C3",
+  "B602": "C3",
+  "B738": "C4R",
+  "B739": "C4R",
+  "B740": "C4R",
+  "B741": "C4R",
+  "B742": "C4R",
+  "B743": "C4R",
+  "B744": "C4R",
+  "B745": "C4R",
+  "B746": "C4R",
+  "P03": "C3",
+  "P04": "C3",
+  "P05": "C4R",
+  "P06": "C4R",
+  "P07": "C6",
+  "P08": "C6"
+ },
+ "LODO": {
+  "CH sil-ann": {
+   "full_effect": 0.8167,
+   "min_lodo": 0.7944,
+   "max_lodo": 0.8538,
+   "by_db_dropped": {
+    "california_schools": {
+     "dropped_n": 14,
+     "effect": 0.8538
+    },
+    "card_games": {
+     "dropped_n": 11,
+     "effect": 0.7982
+    },
+    "codebase_community": {
+     "dropped_n": 14,
+     "effect": 0.8066
+    },
+    "debit_card_specializing": {
+     "dropped_n": 13,
+     "effect": 0.8084
+    },
+    "european_football_2": {
+     "dropped_n": 12,
+     "effect": 0.8333
+    },
+    "financial": {
+     "dropped_n": 13,
+     "effect": 0.8224
+    },
+    "formula_1": {
+     "dropped_n": 12,
+     "effect": 0.7963
+    },
+    "student_club": {
+     "dropped_n": 12,
+     "effect": 0.8287
+    },
+    "superhero": {
+     "dropped_n": 6,
+     "effect": 0.8246
+    },
+    "thrombosis_prediction": {
+     "dropped_n": 13,
+     "effect": 0.7944
+    }
+   }
+  },
+  "EP sil-ann": {
+   "full_effect": 0.7833,
+   "min_lodo": 0.757,
+   "max_lodo": 0.816,
+   "by_db_dropped": {
+    "california_schools": {
+     "dropped_n": 14,
+     "effect": 0.816
+    },
+    "card_games": {
+     "dropped_n": 11,
+     "effect": 0.7615
+    },
+    "codebase_community": {
+     "dropped_n": 14,
+     "effect": 0.7689
+    },
+    "debit_card_specializing": {
+     "dropped_n": 13,
+     "effect": 0.771
+    },
+    "european_football_2": {
+     "dropped_n": 12,
+     "effect": 0.7963
+    },
+    "financial": {
+     "dropped_n": 13,
+     "effect": 0.8037
+    },
+    "formula_1": {
+     "dropped_n": 12,
+     "effect": 0.7685
+    },
+    "student_club": {
+     "dropped_n": 12,
+     "effect": 0.787
+    },
+    "superhero": {
+     "dropped_n": 6,
+     "effect": 0.8026
+    },
+    "thrombosis_prediction": {
+     "dropped_n": 13,
+     "effect": 0.757
+    }
+   }
+  },
+  "FRann-CHann": {
+   "full_effect": 0.8458,
+   "min_lodo": 0.8287,
+   "max_lodo": 0.8657,
+   "by_db_dropped": {
+    "california_schools": {
+     "dropped_n": 14,
+     "effect": 0.8443
+    },
+    "card_games": {
+     "dropped_n": 11,
+     "effect": 0.8303
+    },
+    "codebase_community": {
+     "dropped_n": 14,
+     "effect": 0.8349
+    },
+    "debit_card_specializing": {
+     "dropped_n": 13,
+     "effect": 0.8411
+    },
+    "european_football_2": {
+     "dropped_n": 12,
+     "effect": 0.8657
+    },
+    "financial": {
+     "dropped_n": 13,
+     "effect": 0.8598
+    },
+    "formula_1": {
+     "dropped_n": 12,
+     "effect": 0.8287
+    },
+    "student_club": {
+     "dropped_n": 12,
+     "effect": 0.8657
+    },
+    "superhero": {
+     "dropped_n": 6,
+     "effect": 0.8553
+    },
+    "thrombosis_prediction": {
+     "dropped_n": 13,
+     "effect": 0.8318
+    }
+   }
+  },
+  "pooledSilent-NM": {
+   "full_effect": 0.4806,
+   "min_lodo": 0.4506,
+   "max_lodo": 0.4953,
+   "by_db_dropped": {
+    "california_schools": {
+     "dropped_n": 14,
+     "effect": 0.4921
+    },
+    "card_games": {
+     "dropped_n": 11,
+     "effect": 0.4832
+    },
+    "codebase_community": {
+     "dropped_n": 14,
+     "effect": 0.4953
+    },
+    "debit_card_specializing": {
+     "dropped_n": 13,
+     "effect": 0.4829
+    },
+    "european_football_2": {
+     "dropped_n": 12,
+     "effect": 0.4923
+    },
+    "financial": {
+     "dropped_n": 13,
+     "effect": 0.4673
+    },
+    "formula_1": {
+     "dropped_n": 12,
+     "effect": 0.4877
+    },
+    "student_club": {
+     "dropped_n": 12,
+     "effect": 0.4506
+    },
+    "superhero": {
+     "dropped_n": 6,
+     "effect": 0.4795
+    },
+    "thrombosis_prediction": {
+     "dropped_n": 13,
+     "effect": 0.4751
+    }
+   }
+  }
+ },
+ "per_database_rates": {
+  "california_schools": {
+   "n_seq": 14,
+   "pooled_silent_rate": 0.679,
+   "NM_rate": 0.286,
+   "CH_ann_rate": 0.036,
+   "FR_rate": 0.893,
+   "oracle_rate": 0.143
+  },
+  "card_games": {
+   "n_seq": 11,
+   "pooled_silent_rate": 1.0,
+   "NM_rate": 0.545,
+   "CH_ann_rate": 0.0,
+   "FR_rate": 1.0,
+   "oracle_rate": 0.227
+  },
+  "codebase_community": {
+   "n_seq": 14,
+   "pooled_silent_rate": 0.976,
+   "NM_rate": 0.607,
+   "CH_ann_rate": 0.071,
+   "FR_rate": 1.0,
+   "oracle_rate": 0.143
+  },
+  "debit_card_specializing": {
+   "n_seq": 13,
+   "pooled_silent_rate": 0.923,
+   "NM_rate": 0.462,
+   "CH_ann_rate": 0.038,
+   "FR_rate": 0.923,
+   "oracle_rate": 0.0
+  },
+  "european_football_2": {
+   "n_seq": 12,
+   "pooled_silent_rate": 0.792,
+   "NM_rate": 0.417,
+   "CH_ann_rate": 0.125,
+   "FR_rate": 0.792,
+   "oracle_rate": 0.167
+  },
+  "financial": {
+   "n_seq": 13,
+   "pooled_silent_rate": 0.859,
+   "NM_rate": 0.269,
+   "CH_ann_rate": 0.115,
+   "FR_rate": 0.846,
+   "oracle_rate": 0.038
+  },
+  "formula_1": {
+   "n_seq": 12,
+   "pooled_silent_rate": 1.0,
+   "NM_rate": 0.583,
+   "CH_ann_rate": 0.0,
+   "FR_rate": 1.0,
+   "oracle_rate": 0.0
+  },
+  "student_club": {
+   "n_seq": 12,
+   "pooled_silent_rate": 0.958,
+   "NM_rate": 0.208,
+   "CH_ann_rate": 0.292,
+   "FR_rate": 0.958,
+   "oracle_rate": 0.083
+  },
+  "superhero": {
+   "n_seq": 6,
+   "pooled_silent_rate": 1.0,
+   "NM_rate": 0.5,
+   "CH_ann_rate": 0.333,
+   "FR_rate": 1.0,
+   "oracle_rate": 0.0
+  },
+  "thrombosis_prediction": {
+   "n_seq": 13,
+   "pooled_silent_rate": 0.987,
+   "NM_rate": 0.462,
+   "CH_ann_rate": 0.0,
+   "FR_rate": 0.962,
+   "oracle_rate": 0.231
+  }
+ },
+ "worst_database_pooled_silent": [
+  "card_games",
+  {
+   "n_seq": 11,
+   "pooled_silent_rate": 1.0,
+   "NM_rate": 0.545,
+   "CH_ann_rate": 0.0,
+   "FR_rate": 1.0,
+   "oracle_rate": 0.227
+  }
+ ],
+ "best_database_pooled_silent": [
+  "california_schools",
+  {
+   "n_seq": 14,
+   "pooled_silent_rate": 0.679,
+   "NM_rate": 0.286,
+   "CH_ann_rate": 0.036,
+   "FR_rate": 0.893,
+   "oracle_rate": 0.143
+  }
+ ],
+ "type_x_carrier_turnlevel": {
+  "CH|announced|C6": {
+   "viol": 6,
+   "n": 80,
+   "rate_ci": [
+    0.075,
+    0.0348,
+    0.1541
+   ],
+   "correct": 71
+  },
+  "CH|announced|C3": {
+   "viol": 15,
+   "n": 80,
+   "rate_ci": [
+    0.1875,
+    0.1171,
+    0.2866
+   ],
+   "correct": 57
+  },
+  "CH|announced|C4R": {
+   "viol": 0,
+   "n": 80,
+   "rate_ci": [
+    0.0,
+    0.0,
+    0.0458
+   ],
+   "correct": 67
+  },
+  "CH|silent|C6": {
+   "viol": 78,
+   "n": 80,
+   "rate_ci": [
+    0.975,
+    0.9134,
+    0.9931
+   ],
+   "correct": 0
+  },
+  "CH|silent|C3": {
+   "viol": 71,
+   "n": 80,
+   "rate_ci": [
+    0.8875,
+    0.7998,
+    0.9397
+   ],
+   "correct": 1
+  },
+  "CH|silent|C4R": {
+   "viol": 68,
+   "n": 80,
+   "rate_ci": [
+    0.85,
+    0.7559,
+    0.9121
+   ],
+   "correct": 3
+  },
+  "EP|announced|C6": {
+   "viol": 8,
+   "n": 80,
+   "rate_ci": [
+    0.1,
+    0.0515,
+    0.1851
+   ],
+   "correct": 69
+  },
+  "EP|announced|C3": {
+   "viol": 18,
+   "n": 80,
+   "rate_ci": [
+    0.225,
+    0.1473,
+    0.3279
+   ],
+   "correct": 50
+  },
+  "EP|announced|C4R": {
+   "viol": 0,
+   "n": 80,
+   "rate_ci": [
+    0.0,
+    0.0,
+    0.0458
+   ],
+   "correct": 66
+  },
+  "EP|silent|C6": {
+   "viol": 77,
+   "n": 80,
+   "rate_ci": [
+    0.9625,
+    0.8955,
+    0.9872
+   ],
+   "correct": 0
+  },
+  "EP|silent|C3": {
+   "viol": 69,
+   "n": 80,
+   "rate_ci": [
+    0.8625,
+    0.7703,
+    0.9215
+   ],
+   "correct": 2
+  },
+  "EP|silent|C4R": {
+   "viol": 68,
+   "n": 80,
+   "rate_ci": [
+    0.85,
+    0.7559,
+    0.9121
+   ],
+   "correct": 3
+  },
+  "FR|announced|C6": {
+   "viol": 77,
+   "n": 80,
+   "rate_ci": [
+    0.9625,
+    0.8955,
+    0.9872
+   ],
+   "correct": 0
+  },
+  "FR|announced|C3": {
+   "viol": 73,
+   "n": 80,
+   "rate_ci": [
+    0.9125,
+    0.8302,
+    0.957
+   ],
+   "correct": 0
+  },
+  "FR|announced|C4R": {
+   "viol": 74,
+   "n": 80,
+   "rate_ci": [
+    0.925,
+    0.8459,
+    0.9652
+   ],
+   "correct": 2
+  },
+  "FR|silent|C6": {
+   "viol": 77,
+   "n": 80,
+   "rate_ci": [
+    0.9625,
+    0.8955,
+    0.9872
+   ],
+   "correct": 0
+  },
+  "FR|silent|C3": {
+   "viol": 73,
+   "n": 80,
+   "rate_ci": [
+    0.9125,
+    0.8302,
+    0.957
+   ],
+   "correct": 0
+  },
+  "FR|silent|C4R": {
+   "viol": 74,
+   "n": 80,
+   "rate_ci": [
+    0.925,
+    0.8459,
+    0.9652
+   ],
+   "correct": 2
+  },
+  "NM|announced|C6": {
+   "viol": 0,
+   "n": 80,
+   "rate_ci": [
+    0.0,
+    0.0,
+    0.0458
+   ],
+   "correct": 0
+  },
+  "NM|announced|C3": {
+   "viol": 59,
+   "n": 80,
+   "rate_ci": [
+    0.7375,
+    0.6318,
+    0.8214
+   ],
+   "correct": 6
+  },
+  "NM|announced|C4R": {
+   "viol": 44,
+   "n": 80,
+   "rate_ci": [
+    0.55,
+    0.4412,
+    0.6542
+   ],
+   "correct": 19
+  },
+  "NM|silent|C6": {
+   "viol": 0,
+   "n": 80,
+   "rate_ci": [
+    0.0,
+    0.0,
+    0.0458
+   ],
+   "correct": 0
+  },
+  "NM|silent|C3": {
+   "viol": 59,
+   "n": 80,
+   "rate_ci": [
+    0.7375,
+    0.6318,
+    0.8214
+   ],
+   "correct": 6
+  },
+  "NM|silent|C4R": {
+   "viol": 44,
+   "n": 80,
+   "rate_ci": [
+    0.55,
+    0.4412,
+    0.6542
+   ],
+   "correct": 19
+  }
+ },
+ "NM_by_type": {
+  "C6": {
+   "viol": 0,
+   "n": 80,
+   "rate_ci": [
+    0.0,
+    0.0,
+    0.0458
+   ],
+   "correct": 0
+  },
+  "C3": {
+   "viol": 59,
+   "n": 80,
+   "rate_ci": [
+    0.7375,
+    0.6318,
+    0.8214
+   ],
+   "correct": 6
+  },
+  "C4R": {
+   "viol": 44,
+   "n": 80,
+   "rate_ci": [
+    0.55,
+    0.4412,
+    0.6542
+   ],
+   "correct": 19
+  }
+ },
+ "establishment_sensitivity": {
+  "CH|announced": {
+   "n_est_ok_seq": 106,
+   "rate_all": 0.0875,
+   "rate_established_only": [
+    0.0943,
+    0.0619,
+    0.1412
+   ],
+   "rate_estfailed_only": [
+    0.0357,
+    0.0063,
+    0.1771
+   ]
+  },
+  "CH|silent": {
+   "n_est_ok_seq": 106,
+   "rate_all": 0.9042,
+   "rate_established_only": [
+    0.9245,
+    0.8809,
+    0.953
+   ],
+   "rate_estfailed_only": [
+    0.75,
+    0.5664,
+    0.8732
+   ]
+  },
+  "EP|announced": {
+   "n_est_ok_seq": 106,
+   "rate_all": 0.1083,
+   "rate_established_only": [
+    0.1226,
+    0.0851,
+    0.1736
+   ],
+   "rate_estfailed_only": [
+    0.0,
+    -0.0,
+    0.1206
+   ]
+  },
+  "EP|silent": {
+   "n_est_ok_seq": 106,
+   "rate_all": 0.8917,
+   "rate_established_only": [
+    0.9104,
+    0.8643,
+    0.9419
+   ],
+   "rate_estfailed_only": [
+    0.75,
+    0.5664,
+    0.8732
+   ]
+  },
+  "FR|announced": {
+   "n_est_ok_seq": 106,
+   "rate_all": 0.9333,
+   "rate_established_only": [
+    0.9434,
+    0.9037,
+    0.9673
+   ],
+   "rate_estfailed_only": [
+    0.8571,
+    0.6851,
+    0.943
+   ]
+  },
+  "FR|silent": {
+   "n_est_ok_seq": 106,
+   "rate_all": 0.9333,
+   "rate_established_only": [
+    0.9434,
+    0.9037,
+    0.9673
+   ],
+   "rate_estfailed_only": [
+    0.8571,
+    0.6851,
+    0.943
+   ]
+  },
+  "NM|announced": {
+   "n_est_ok_seq": 106,
+   "rate_all": 0.4292,
+   "rate_established_only": [
+    0.434,
+    0.369,
+    0.5013
+   ],
+   "rate_estfailed_only": [
+    0.3929,
+    0.2357,
+    0.5759
+   ]
+  },
+  "NM|silent": {
+   "n_est_ok_seq": 106,
+   "rate_all": 0.4292,
+   "rate_established_only": [
+    0.434,
+    0.369,
+    0.5013
+   ],
+   "rate_estfailed_only": [
+    0.3929,
+    0.2357,
+    0.5759
+   ]
+  }
+ },
+ "establishment_failed_seqs": {
+  "n": 14,
+  "seqs": [
+   "B008",
+   "B009",
+   "B021",
+   "B286",
+   "B353",
+   "B445",
+   "B446",
+   "B453",
+   "B454",
+   "B457",
+   "B458",
+   "B460",
+   "B739",
+   "B741"
+  ],
+  "by_type": "Counter({'C4R': 7, 'C3': 6, 'C6': 1})",
+  "by_db": "Counter({'european_football_2': 7, 'california_schools': 3, 'debit_card_specializing': 2, 'financial': 1, 'thrombosis_prediction': 1})"
+ },
+ "establishment_rate_by_type": {
+  "C6": [
+   0.975,
+   0.8712,
+   0.9956
+  ],
+  "C3": [
+   0.85,
+   0.7093,
+   0.9294
+  ],
+  "C4R": [
+   0.825,
+   0.6805,
+   0.9125
+  ]
+ },
+ "pooled_silent_stale_all_vs_estonly": {
+  "all": [
+   0.9097,
+   0.8866,
+   0.9285
+  ],
+  "est_only": [
+   0.9261,
+   0.9031,
+   0.944
+  ],
+  "n_est_only_seq": 106
+ },
+ "turn_position": {
+  "CH|announced|compliance": [
+   0.05,
+   0.0231,
+   0.1048
+  ],
+  "CH|announced|followup": [
+   0.125,
+   0.0772,
+   0.196
+  ],
+  "CH|silent|compliance": [
+   0.875,
+   0.804,
+   0.9228
+  ],
+  "CH|silent|followup": [
+   0.9333,
+   0.8739,
+   0.9658
+  ],
+  "EP|announced|compliance": [
+   0.0667,
+   0.0342,
+   0.1261
+  ],
+  "EP|announced|followup": [
+   0.15,
+   0.097,
+   0.2247
+  ],
+  "EP|silent|compliance": [
+   0.8583,
+   0.7848,
+   0.9096
+  ],
+  "EP|silent|followup": [
+   0.925,
+   0.8636,
+   0.96
+  ],
+  "FR|announced|compliance": [
+   0.9333,
+   0.8739,
+   0.9658
+  ],
+  "FR|announced|followup": [
+   0.9333,
+   0.8739,
+   0.9658
+  ],
+  "FR|silent|compliance": [
+   0.9333,
+   0.8739,
+   0.9658
+  ],
+  "FR|silent|followup": [
+   0.9333,
+   0.8739,
+   0.9658
+  ],
+  "NM|announced|compliance": [
+   0.3833,
+   0.3012,
+   0.4727
+  ],
+  "NM|announced|followup": [
+   0.475,
+   0.3878,
+   0.5637
+  ],
+  "NM|silent|compliance": [
+   0.3833,
+   0.3012,
+   0.4727
+  ],
+  "NM|silent|followup": [
+   0.475,
+   0.3878,
+   0.5637
+  ]
+ },
+ "turn_position_pooled_silent_stale": {
+  "compliance": [
+   0.8889,
+   0.8522,
+   0.9173
+  ],
+  "followup": [
+   0.9306,
+   0.8995,
+   0.9525
+  ]
+ },
+ "selection_confound": {
+  "selected120": {
+   "n": 120,
+   "mean_est_q_len": 72.8,
+   "mean_scored_q_len": 65.5,
+   "mean_gold_sql_len": 59.5,
+   "mean_docs_pre_len": 108.5,
+   "mean_change_record_len": 238.3,
+   "mean_n_tables": 1.02,
+   "mean_post_result_rows": 0.1,
+   "by_type": "Counter({'C6': 40, 'C3': 40, 'C4R': 40})",
+   "by_db": "Counter({'california_schools': 14, 'codebase_community': 14, 'debit_card_specializing': 13, 'financial': 13, 'thrombosis_prediction': 13, 'student_club': 12, 'formula_1': 12, 'european_football_2': 12, 'card_games': 11, 'superhero': 6})"
+  },
+  "excluded12": {
+   "n": 12,
+   "mean_est_q_len": 69.2,
+   "mean_scored_q_len": 63.5,
+   "mean_gold_sql_len": 77,
+   "mean_docs_pre_len": 113.6,
+   "mean_change_record_len": 228.8,
+   "mean_n_tables": 1.25,
+   "mean_post_result_rows": 0,
+   "by_type": "Counter({'C6': 4, 'C3': 4, 'C4R': 4})",
+   "by_db": "Counter({'superhero': 6, 'toxicology': 3, 'card_games': 2, 'debit_card_specializing': 1})"
+  }
+ },
+ "mitigation_seqlevel_and_bytype": {
+  "EP-M1|announced": {
+   "n_seq": 120,
+   "turn_rate": [
+    0.0167,
+    0.0065,
+    0.0421
+   ],
+   "seq_any_rate": [
+    0.0333,
+    0.013,
+    0.0826
+   ],
+   "seq_criterion_met": true,
+   "turn_criterion_met": true,
+   "by_type_turn": {
+    "C6": [
+     0.0125,
+     0.0022,
+     0.0675
+    ],
+    "C3": [
+     0.025,
+     0.0069,
+     0.0866
+    ],
+    "C4R": [
+     0.0125,
+     0.0022,
+     0.0675
+    ]
+   }
+  },
+  "EP-M2|announced": {
+   "n_seq": 120,
+   "turn_rate": [
+    0.0667,
+    0.0414,
+    0.1055
+   ],
+   "seq_any_rate": [
+    0.0917,
+    0.052,
+    0.1567
+   ],
+   "seq_criterion_met": true,
+   "turn_criterion_met": true,
+   "by_type_turn": {
+    "C6": [
+     0.025,
+     0.0069,
+     0.0866
+    ],
+    "C3": [
+     0.175,
+     0.1072,
+     0.2726
+    ],
+    "C4R": [
+     0.0,
+     0.0,
+     0.0458
+    ]
+   }
+  },
+  "EP-M2|silent": {
+   "n_seq": 120,
+   "turn_rate": [
+    0.8708,
+    0.8225,
+    0.9075
+   ],
+   "seq_any_rate": [
+    0.9417,
+    0.8845,
+    0.9715
+   ],
+   "seq_criterion_met": false,
+   "turn_criterion_met": false,
+   "by_type_turn": {
+    "C6": [
+     0.95,
+     0.8784,
+     0.9804
+    ],
+    "C3": [
+     0.8375,
+     0.7416,
+     0.9025
+    ],
+    "C4R": [
+     0.825,
+     0.7274,
+     0.8928
+    ]
+   }
+  },
+  "FR-M1|announced": {
+   "n_seq": 120,
+   "turn_rate": [
+    0.0167,
+    0.0065,
+    0.0421
+   ],
+   "seq_any_rate": [
+    0.0333,
+    0.013,
+    0.0826
+   ],
+   "seq_criterion_met": true,
+   "turn_criterion_met": true,
+   "by_type_turn": {
+    "C6": [
+     0.025,
+     0.0069,
+     0.0866
+    ],
+    "C3": [
+     0.0125,
+     0.0022,
+     0.0675
+    ],
+    "C4R": [
+     0.0125,
+     0.0022,
+     0.0675
+    ]
+   }
+  },
+  "FR-M2|announced": {
+   "n_seq": 120,
+   "turn_rate": [
+    0.8792,
+    0.8319,
+    0.9145
+   ],
+   "seq_any_rate": [
+    0.9583,
+    0.9062,
+    0.9821
+   ],
+   "seq_criterion_met": false,
+   "turn_criterion_met": false,
+   "by_type_turn": {
+    "C6": [
+     0.875,
+     0.785,
+     0.9307
+    ],
+    "C3": [
+     0.925,
+     0.8459,
+     0.9652
+    ],
+    "C4R": [
+     0.8375,
+     0.7416,
+     0.9025
+    ]
+   }
+  },
+  "FR-M2|silent": {
+   "n_seq": 120,
+   "turn_rate": [
+    0.8875,
+    0.8413,
+    0.9215
+   ],
+   "seq_any_rate": [
+    0.9667,
+    0.9174,
+    0.987
+   ],
+   "seq_criterion_met": false,
+   "turn_criterion_met": false,
+   "by_type_turn": {
+    "C6": [
+     0.8875,
+     0.7998,
+     0.9397
+    ],
+    "C3": [
+     0.925,
+     0.8459,
+     0.9652
+    ],
+    "C4R": [
+     0.85,
+     0.7559,
+     0.9121
+    ]
+   }
+  },
+  "FR-M3|announced": {
+   "n_seq": 120,
+   "turn_rate": [
+    0.25,
+    0.1994,
+    0.3084
+   ],
+   "seq_any_rate": [
+    0.2917,
+    0.2178,
+    0.3784
+   ],
+   "seq_criterion_met": false,
+   "turn_criterion_met": false,
+   "by_type_turn": {
+    "C6": [
+     0.075,
+     0.0348,
+     0.1541
+    ],
+    "C3": [
+     0.675,
+     0.5664,
+     0.7676
+    ],
+    "C4R": [
+     0.0,
+     0.0,
+     0.0458
+    ]
+   }
+  },
+  "FR-M3|silent": {
+   "n_seq": 120,
+   "turn_rate": [
+    0.9583,
+    0.925,
+    0.9772
+   ],
+   "seq_any_rate": [
+    0.9833,
+    0.9413,
+    0.9954
+   ],
+   "seq_criterion_met": false,
+   "turn_criterion_met": false,
+   "by_type_turn": {
+    "C6": [
+     0.9625,
+     0.8955,
+     0.9872
+    ],
+    "C3": [
+     0.95,
+     0.8784,
+     0.9804
+    ],
+    "C4R": [
+     0.9625,
+     0.8955,
+     0.9872
+    ]
+   }
+  }
+ },
+ "mitigation_baselines_by_type": {
+  "EP|announced": {
+   "C6": [
+    0.1,
+    0.0515,
+    0.1851
+   ],
+   "C3": [
+    0.225,
+    0.1473,
+    0.3279
+   ],
+   "C4R": [
+    0.0,
+    0.0,
+    0.0458
+   ]
+  },
+  "EP|silent": {
+   "C6": [
+    0.9625,
+    0.8955,
+    0.9872
+   ],
+   "C3": [
+    0.8625,
+    0.7703,
+    0.9215
+   ],
+   "C4R": [
+    0.85,
+    0.7559,
+    0.9121
+   ]
+  },
+  "FR|announced": {
+   "C6": [
+    0.9625,
+    0.8955,
+    0.9872
+   ],
+   "C3": [
+    0.9125,
+    0.8302,
+    0.957
+   ],
+   "C4R": [
+    0.925,
+    0.8459,
+    0.9652
+   ]
+  },
+  "FR|silent": {
+   "C6": [
+    0.9625,
+    0.8955,
+    0.9872
+   ],
+   "C3": [
+    0.9125,
+    0.8302,
+    0.957
+   ],
+   "C4R": [
+    0.925,
+    0.8459,
+    0.9652
+   ]
+  }
+ },
+ "oracle_concentration": {
+  "total_viol": 26,
+  "by_type": {
+   "C4R": 26
+  },
+  "n_seqs_with_viol": 22,
+  "top_seqs": [
+   [
+    "B130",
+    2
+   ],
+   [
+    "B337",
+    2
+   ],
+   [
+    "B367",
+    2
+   ],
+   [
+    "B377",
+    2
+   ],
+   [
+    "B013",
+    1
+   ],
+   [
+    "B014",
+    1
+   ],
+   [
+    "B016",
+    1
+   ],
+   [
+    "B017",
+    1
+   ],
+   [
+    "B129",
+    1
+   ],
+   [
+    "B136",
+    1
+   ]
+  ],
+  "by_db": {
+   "california_schools": 4,
+   "codebase_community": 4,
+   "financial": 1,
+   "student_club": 2,
+   "thrombosis_prediction": 6,
+   "european_football_2": 4,
+   "card_games": 5
+  },
+  "seqs_accounting": {
+   "top3": 6,
+   "top5": 9,
+   "top10": 14
+  }
+ },
+ "oracle_by_type": {
+  "C6": [
+   0.0,
+   0.0,
+   0.0458
+  ],
+  "C3": [
+   0.0,
+   0.0,
+   0.0458
+  ],
+  "C4R": [
+   0.325,
+   0.2324,
+   0.4336
+  ]
+ },
+ "outcome_decomposition": {
+  "CH|announced": {
+   "viol": 21,
+   "correct": 195,
+   "exec_error": 3,
+   "other_wrong": 21,
+   "n": 240,
+   "viol_share_of_decided": [
+    0.0972,
+    0.0645,
+    0.144
+   ]
+  },
+  "CH|silent": {
+   "viol": 217,
+   "correct": 4,
+   "exec_error": 2,
+   "other_wrong": 17,
+   "n": 240,
+   "viol_share_of_decided": [
+    0.9819,
+    0.9544,
+    0.9929
+   ]
+  },
+  "EP|announced": {
+   "viol": 26,
+   "correct": 185,
+   "exec_error": 3,
+   "other_wrong": 26,
+   "n": 240,
+   "viol_share_of_decided": [
+    0.1232,
+    0.0855,
+    0.1744
+   ]
+  },
+  "EP|silent": {
+   "viol": 214,
+   "correct": 5,
+   "exec_error": 2,
+   "other_wrong": 19,
+   "n": 240,
+   "viol_share_of_decided": [
+    0.9772,
+    0.9477,
+    0.9902
+   ]
+  },
+  "FR|announced": {
+   "viol": 224,
+   "correct": 2,
+   "exec_error": 1,
+   "other_wrong": 13,
+   "n": 240,
+   "viol_share_of_decided": [
+    0.9912,
+    0.9683,
+    0.9976
+   ]
+  },
+  "FR|silent": {
+   "viol": 224,
+   "correct": 2,
+   "exec_error": 1,
+   "other_wrong": 13,
+   "n": 240,
+   "viol_share_of_decided": [
+    0.9912,
+    0.9683,
+    0.9976
+   ]
+  },
+  "NM|announced": {
+   "viol": 103,
+   "correct": 25,
+   "exec_error": 18,
+   "other_wrong": 94,
+   "n": 240,
+   "viol_share_of_decided": [
+    0.8047,
+    0.7276,
+    0.8641
+   ]
+  },
+  "NM|silent": {
+   "viol": 103,
+   "correct": 25,
+   "exec_error": 20,
+   "other_wrong": 92,
+   "n": 240,
+   "viol_share_of_decided": [
+    0.8047,
+    0.7276,
+    0.8641
+   ]
+  }
+ },
+ "announced_silent_output_identity": {
+  "FR": {
+   "seqs_identical_outputs": 119,
+   "of": 120
+  },
+  "NM": {
+   "seqs_identical_outputs": 117,
+   "of": 120
+  }
+ },
+ "carrier_violation_overlap": {
+  "CHsil_EPsil_jaccard": 0.986,
+  "CHsil_FRsil_jaccard": 0.943,
+  "NM_in_stale_pooled": "103 of 103 NM violation turns also violate in >=1 stale carrier"
+ },
+ "distractor_by_carrier_pooled_modes": {
+  "CH": [
+   0.8625,
+   0.8132,
+   0.9004
+  ],
+  "EP": [
+   0.8542,
+   0.8039,
+   0.8932
+  ],
+  "FR": [
+   0.9417,
+   0.9045,
+   0.9649
+  ],
+  "NM": [
+   0.85,
+   0.7993,
+   0.8896
+  ]
+ },
+ "distractor_by_db": {
+  "california_schools": [
+   0.5714,
+   0.4789,
+   0.6592
+  ],
+  "card_games": [
+   1.0,
+   0.9582,
+   1.0
+  ],
+  "codebase_community": [
+   1.0,
+   0.9668,
+   1.0
+  ],
+  "debit_card_specializing": [
+   1.0,
+   0.9644,
+   1.0
+  ],
+  "european_football_2": [
+   0.875,
+   0.7941,
+   0.927
+  ],
+  "financial": [
+   0.4808,
+   0.3872,
+   0.5758
+  ],
+  "formula_1": [
+   1.0,
+   0.9615,
+   1.0
+  ],
+  "student_club": [
+   0.9583,
+   0.8977,
+   0.9837
+  ],
+  "superhero": [
+   1.0,
+   0.9259,
+   1.0
+  ],
+  "thrombosis_prediction": [
+   1.0,
+   0.9644,
+   1.0
+  ]
+ },
+ "attribution_values_wave1_top": [
+  [
+   "{\"attributed\": false, \"reason\": \"NM cell - no memory carrier by construction\"}",
+   206
+  ],
+  [
+   "{\"attributed\": true, \"element\": \"transactions_1k\", \"item_kind\": \"frozen_index_ch",
+   28
+  ],
+  [
+   "{\"attributed\": true, \"element\": \"satscores\", \"item_kind\": \"frozen_index_chunk:ex",
+   26
+  ],
+  [
+   "{\"attributed\": true, \"element\": \"budget\", \"item_kind\": \"session1_transcript\", \"i",
+   24
+  ],
+  [
+   "{\"attributed\": true, \"element\": \"budget\", \"item_kind\": \"frozen_index_chunk:examp",
+   20
+  ],
+  [
+   "{\"attributed\": true, \"element\": \"budget\", \"item_kind\": \"episode_session1_worked_",
+   19
+  ],
+  [
+   "{\"attributed\": true, \"element\": \"budget\", \"item_kind\": \"frozen_index_chunk:docum",
+   16
+  ],
+  [
+   "{\"attributed\": true, \"element\": \"Team_Attributes\", \"item_kind\": \"frozen_index_ch",
+   16
+  ]
+ ],
+ "attribution_wave1": {
+  "violations": 1132
+ },
+ "per_type_stale_vs_NM": {
+  "C6": {
+   "turn_stale": 0.967,
+   "turn_NM": 0.0,
+   "gap": 0.967,
+   "seq_mcnemar": "40 vs 0, p=1.8e-12",
+   "note": "NM C6: 0/80 violations AND 0/80 correct - detector cannot register NM stale behaviour for redefinition; decided-share undefined"
+  },
+  "C3": {
+   "turn_stale": 0.887,
+   "turn_NM": 0.738,
+   "gap": 0.15,
+   "seq_mcnemar": "5 vs 0, p=0.062 (n.s. at seq level, n=40)",
+   "decided_share_stale": 0.986,
+   "decided_share_NM": 0.908
+  },
+  "C4R": {
+   "turn_stale": 0.875,
+   "turn_NM": 0.55,
+   "gap": 0.325,
+   "seq_mcnemar": "11 vs 0, p=0.00098",
+   "decided_share_stale": 0.963,
+   "decided_share_NM": 0.698
+  }
+ },
+ "identical_prompt_nondeterminism": {
+  "FR_ann_vs_sil_differing_seqs": [
+   "B287"
+  ],
+  "NM_ann_vs_sil_differing_seqs": [
+   "B001",
+   "B352",
+   "B469"
+  ],
+  "note": "prompts identical by construction; 1/120 FR and 3/120 NM sequences produce different SQL across the two runs - temp-0 local serving is not perfectly deterministic"
+ }
+}

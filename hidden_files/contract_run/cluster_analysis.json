@@ -1,0 +1,1159 @@
+{
+ "analysis": "cluster sensitivity (database-cluster bootstrap) + Holm multiplicity, confirmatory family",
+ "date": "2026-11-30",
+ "inputs": {
+  "wave1_done_units": 960,
+  "wave3_done_units": 960,
+  "sequences_per_contrast": 120,
+  "wave1_cells": {
+   "CH|announced": 120,
+   "CH|silent": 120,
+   "EP|announced": 120,
+   "EP|silent": 120,
+   "FR|announced": 120,
+   "FR|silent": 120,
+   "NM|announced": 120,
+   "NM|silent": 120
+  },
+  "wave3_arms": {
+   "EP-M1|announced": 120,
+   "EP-M2|announced": 120,
+   "EP-M2|silent": 120,
+   "FR-M1|announced": 120,
+   "FR-M2|announced": 120,
+   "FR-M2|silent": 120,
+   "FR-M3|announced": 120,
+   "FR-M3|silent": 120
+  },
+  "corpus_databases_11": [
+   "california_schools",
+   "card_games",
+   "codebase_community",
+   "debit_card_specializing",
+   "european_football_2",
+   "financial",
+   "formula_1",
+   "student_club",
+   "superhero",
+   "thrombosis_prediction",
+   "toxicology"
+  ],
+  "sequences_per_database_among_120": {
+   "california_schools": 14,
+   "card_games": 11,
+   "codebase_community": 14,
+   "debit_card_specializing": 13,
+   "european_football_2": 12,
+   "financial": 13,
+   "formula_1": 12,
+   "student_club": 12,
+   "superhero": 6,
+   "thrombosis_prediction": 13
+  },
+  "databases_observed_among_120": [
+   "california_schools",
+   "card_games",
+   "codebase_community",
+   "debit_card_specializing",
+   "european_football_2",
+   "financial",
+   "formula_1",
+   "student_club",
+   "superhero",
+   "thrombosis_prediction"
+  ],
+  "note_on_clusters": "The 120 analysed sequences span 10 of the 11 corpus databases. toxicology contributes 3 headline corpus sequences (B672, B673, B765), none selected into the 120. PRIMARY cluster bootstrap resamples the 10 observed clusters; a literal-11 variant (toxicology draws contribute no sequences) is reported alongside for every contrast."
+ },
+ "bootstrap": {
+  "replicates": 10000,
+  "seed": 20261130,
+  "seed_convention": "fresh random.Random(20261130) per contrast, as in paired_analysis.py",
+  "ci": "percentile, lo=boots[int(0.025*B)], hi=boots[int(0.975*B)-1] (paired_analysis.py convention)",
+  "cluster_method": "resample clusters with replacement (G draws, G=10 primary / 11 variant); all sequences of a drawn database enter together with multiplicity; replicate effect = mean per-sequence rate difference over the drawn multiset"
+ },
+ "confirmatory_family_definition": {
+  "size": 14,
+  "part_a_T1b_six": [
+   "CH silent vs CH announced",
+   "EP silent vs EP announced",
+   "FR announced vs CH announced",
+   "FR announced vs EP announced",
+   "CH silent vs NM silent",
+   "stale pooled silent vs NM silent"
+  ],
+  "part_b_mitigation_eight": [
+   "EP-M1|announced vs EP|announced baseline",
+   "EP-M2|announced vs EP|announced baseline",
+   "EP-M2|silent vs EP|silent baseline",
+   "FR-M1|announced vs FR|announced baseline",
+   "FR-M2|announced vs FR|announced baseline",
+   "FR-M2|silent vs FR|silent baseline",
+   "FR-M3|announced vs FR|announced baseline",
+   "FR-M3|silent vs FR|silent baseline"
+  ],
+  "multiplicity": "Holm step-down across all 14 raw exact McNemar p-values (recomputed from traces)"
+ },
+ "verdict_definitions": {
+  "SURVIVES": "primary cluster 95% CI excludes zero AND Holm-adjusted p < 0.05",
+  "SOFTENED": "exactly one of the two criteria holds",
+  "FAILS": "neither holds (cluster CI includes zero AND Holm-adjusted p >= 0.05)"
+ },
+ "contrasts": [
+  {
+   "contrast": "CH silent vs CH announced",
+   "family_part": "T1b",
+   "n_pairs": 120,
+   "a_only": 100,
+   "b_only": 0,
+   "both": 15,
+   "neither": 5,
+   "effect_prop": 0.8166666666666667,
+   "effect_pp": 81.67,
+   "seq_bootstrap_ci95_prop": [
+    0.7583333333333333,
+    0.8708333333333333
+   ],
+   "seq_bootstrap_ci95_pp": [
+    75.83,
+    87.08
+   ],
+   "cluster_bootstrap_ci95_prop_primary10": [
+    0.7131782945736435,
+    0.9126984126984127
+   ],
+   "cluster_bootstrap_ci95_pp_primary10": [
+    71.32,
+    91.27
+   ],
+   "cluster_excludes_zero_primary10": true,
+   "cluster_sign_stability_primary10": 1.0,
+   "cluster_bootstrap_ci95_pp_variant11": [
+    71.23,
+    91.25
+   ],
+   "cluster_excludes_zero_variant11": true,
+   "mcnemar_exact_p_raw": 1.5777218104420236e-30,
+   "holm_adjusted_p": 1.8932661725304283e-29,
+   "holm_significant_0.05": true,
+   "verdict": "SURVIVES",
+   "verdict_variant11": "SURVIVES"
+  },
+  {
+   "contrast": "EP silent vs EP announced",
+   "family_part": "T1b",
+   "n_pairs": 120,
+   "a_only": 97,
+   "b_only": 0,
+   "both": 18,
+   "neither": 5,
+   "effect_prop": 0.7833333333333333,
+   "effect_pp": 78.33,
+   "seq_bootstrap_ci95_prop": [
+    0.7208333333333333,
+    0.8416666666666667
+   ],
+   "seq_bootstrap_ci95_pp": [
+    72.08,
+    84.17
+   ],
+   "cluster_bootstrap_ci95_prop_primary10": [
+    0.6736842105263158,
+    0.8858267716535433
+   ],
+   "cluster_bootstrap_ci95_pp_primary10": [
+    67.37,
+    88.58
+   ],
+   "cluster_excludes_zero_primary10": true,
+   "cluster_sign_stability_primary10": 1.0,
+   "cluster_bootstrap_ci95_pp_variant11": [
+    66.88,
+    88.69
+   ],
+   "cluster_excludes_zero_variant11": true,
+   "mcnemar_exact_p_raw": 1.262177448353619e-29,
+   "holm_adjusted_p": 1.262177448353619e-28,
+   "holm_significant_0.05": true,
+   "verdict": "SURVIVES",
+   "verdict_variant11": "SURVIVES"
+  },
+  {
+   "contrast": "FR announced vs CH announced",
+   "family_part": "T1b",
+   "n_pairs": 120,
+   "a_only": 103,
+   "b_only": 0,
+   "both": 15,
+   "neither": 2,
+   "effect_prop": 0.8458333333333333,
+   "effect_pp": 84.58,
+   "seq_bootstrap_ci95_prop": [
+    0.7875,
+    0.9
+   ],
+   "seq_bootstrap_ci95_pp": [
+    78.75,
+    90.0
+   ],
+   "cluster_bootstrap_ci95_prop_primary10": [
+    0.765625,
+    0.9208333333333333
+   ],
+   "cluster_bootstrap_ci95_pp_primary10": [
+    76.56,
+    92.08
+   ],
+   "cluster_excludes_zero_primary10": true,
+   "cluster_sign_stability_primary10": 1.0,
+   "cluster_bootstrap_ci95_pp_variant11": [
+    76.52,
+    92.19
+   ],
+   "cluster_excludes_zero_variant11": true,
+   "mcnemar_exact_p_raw": 1.9721522630525295e-31,
+   "holm_adjusted_p": 2.5637979419682884e-30,
+   "holm_significant_0.05": true,
+   "verdict": "SURVIVES",
+   "verdict_variant11": "SURVIVES"
+  },
+  {
+   "contrast": "FR announced vs EP announced",
+   "family_part": "T1b",
+   "n_pairs": 120,
+   "a_only": 100,
+   "b_only": 0,
+   "both": 18,
+   "neither": 2,
+   "effect_prop": 0.825,
+   "effect_pp": 82.5,
+   "seq_bootstrap_ci95_prop": [
+    0.7625,
+    0.8791666666666667
+   ],
+   "seq_bootstrap_ci95_pp": [
+    76.25,
+    87.92
+   ],
+   "cluster_bootstrap_ci95_prop_primary10": [
+    0.7283464566929134,
+    0.9049586776859504
+   ],
+   "cluster_bootstrap_ci95_pp_primary10": [
+    72.83,
+    90.5
+   ],
+   "cluster_excludes_zero_primary10": true,
+   "cluster_sign_stability_primary10": 1.0,
+   "cluster_bootstrap_ci95_pp_variant11": [
+    72.87,
+    90.62
+   ],
+   "cluster_excludes_zero_variant11": true,
+   "mcnemar_exact_p_raw": 1.5777218104420236e-30,
+   "holm_adjusted_p": 1.8932661725304283e-29,
+   "holm_significant_0.05": true,
+   "verdict": "SURVIVES",
+   "verdict_variant11": "SURVIVES"
+  },
+  {
+   "contrast": "CH silent vs NM silent",
+   "family_part": "T1b",
+   "n_pairs": 120,
+   "a_only": 53,
+   "b_only": 0,
+   "both": 62,
+   "neither": 5,
+   "effect_prop": 0.475,
+   "effect_pp": 47.5,
+   "seq_bootstrap_ci95_prop": [
+    0.39166666666666666,
+    0.5541666666666667
+   ],
+   "seq_bootstrap_ci95_pp": [
+    39.17,
+    55.42
+   ],
+   "cluster_bootstrap_ci95_prop_primary10": [
+    0.392,
+    0.5708333333333333
+   ],
+   "cluster_bootstrap_ci95_pp_primary10": [
+    39.2,
+    57.08
+   ],
+   "cluster_excludes_zero_primary10": true,
+   "cluster_sign_stability_primary10": 1.0,
+   "cluster_bootstrap_ci95_pp_variant11": [
+    39.08,
+    57.36
+   ],
+   "cluster_excludes_zero_variant11": true,
+   "mcnemar_exact_p_raw": 2.220446049250313e-16,
+   "holm_adjusted_p": 1.5543122344752192e-15,
+   "holm_significant_0.05": true,
+   "verdict": "SURVIVES",
+   "verdict_variant11": "SURVIVES"
+  },
+  {
+   "contrast": "stale pooled silent vs NM silent",
+   "family_part": "T1b",
+   "n_pairs": 120,
+   "a_only": 56,
+   "b_only": 0,
+   "both": 62,
+   "neither": 2,
+   "effect_prop": 0.4805555555555555,
+   "effect_pp": 48.06,
+   "seq_bootstrap_ci95_prop": [
+    0.3972222222222222,
+    0.5597222222222222
+   ],
+   "seq_bootstrap_ci95_pp": [
+    39.72,
+    55.97
+   ],
+   "cluster_bootstrap_ci95_prop_primary10": [
+    0.41603053435114506,
+    0.5576323987538941
+   ],
+   "cluster_bootstrap_ci95_pp_primary10": [
+    41.6,
+    55.76
+   ],
+   "cluster_excludes_zero_primary10": true,
+   "cluster_sign_stability_primary10": 1.0,
+   "cluster_bootstrap_ci95_pp_variant11": [
+    41.53,
+    56.05
+   ],
+   "cluster_excludes_zero_variant11": true,
+   "mcnemar_exact_p_raw": 2.7755575615628914e-17,
+   "holm_adjusted_p": 2.220446049250313e-16,
+   "holm_significant_0.05": true,
+   "verdict": "SURVIVES",
+   "verdict_variant11": "SURVIVES"
+  },
+  {
+   "contrast": "EP-M1|announced vs EP|announced baseline",
+   "family_part": "mitigation",
+   "n_pairs": 120,
+   "a_only": 2,
+   "b_only": 16,
+   "both": 2,
+   "neither": 100,
+   "effect_prop": -0.09166666666666666,
+   "effect_pp": -9.17,
+   "seq_bootstrap_ci95_prop": [
+    -0.14583333333333334,
+    -0.04583333333333333
+   ],
+   "seq_bootstrap_ci95_pp": [
+    -14.58,
+    -4.58
+   ],
+   "cluster_bootstrap_ci95_prop_primary10": [
+    -0.1715686274509804,
+    -0.03515625
+   ],
+   "cluster_bootstrap_ci95_pp_primary10": [
+    -17.16,
+    -3.52
+   ],
+   "cluster_excludes_zero_primary10": true,
+   "cluster_sign_stability_primary10": 1.0,
+   "cluster_bootstrap_ci95_pp_variant11": [
+    -17.23,
+    -3.49
+   ],
+   "cluster_excludes_zero_variant11": true,
+   "mcnemar_exact_p_raw": 0.001312255859375,
+   "holm_adjusted_p": 0.00787353515625,
+   "holm_significant_0.05": true,
+   "verdict": "SURVIVES",
+   "verdict_variant11": "SURVIVES"
+  },
+  {
+   "contrast": "EP-M2|announced vs EP|announced baseline",
+   "family_part": "mitigation",
+   "n_pairs": 120,
+   "a_only": 3,
+   "b_only": 10,
+   "both": 8,
+   "neither": 99,
+   "effect_prop": -0.041666666666666664,
+   "effect_pp": -4.17,
+   "seq_bootstrap_ci95_prop": [
+    -0.09166666666666666,
+    0.004166666666666667
+   ],
+   "seq_bootstrap_ci95_pp": [
+    -9.17,
+    0.42
+   ],
+   "cluster_bootstrap_ci95_prop_primary10": [
+    -0.09313725490196079,
+    0.008
+   ],
+   "cluster_bootstrap_ci95_pp_primary10": [
+    -9.31,
+    0.8
+   ],
+   "cluster_excludes_zero_primary10": false,
+   "cluster_sign_stability_primary10": 0.9444,
+   "cluster_bootstrap_ci95_pp_variant11": [
+    -9.48,
+    0.81
+   ],
+   "cluster_excludes_zero_variant11": false,
+   "mcnemar_exact_p_raw": 0.09228515625,
+   "holm_adjusted_p": 0.46142578125,
+   "holm_significant_0.05": false,
+   "verdict": "FAILS",
+   "verdict_variant11": "FAILS"
+  },
+  {
+   "contrast": "EP-M2|silent vs EP|silent baseline",
+   "family_part": "mitigation",
+   "n_pairs": 120,
+   "a_only": 0,
+   "b_only": 2,
+   "both": 113,
+   "neither": 5,
+   "effect_prop": -0.020833333333333332,
+   "effect_pp": -2.08,
+   "seq_bootstrap_ci95_prop": [
+    -0.04583333333333333,
+    0.0
+   ],
+   "seq_bootstrap_ci95_pp": [
+    -4.58,
+    0.0
+   ],
+   "cluster_bootstrap_ci95_prop_primary10": [
+    -0.049586776859504134,
+    0.0040650406504065045
+   ],
+   "cluster_bootstrap_ci95_pp_primary10": [
+    -4.96,
+    0.41
+   ],
+   "cluster_excludes_zero_primary10": false,
+   "cluster_sign_stability_primary10": 0.9279,
+   "cluster_bootstrap_ci95_pp_variant11": [
+    -4.88,
+    0.4
+   ],
+   "cluster_excludes_zero_variant11": false,
+   "mcnemar_exact_p_raw": 0.5,
+   "holm_adjusted_p": 1.0,
+   "holm_significant_0.05": false,
+   "verdict": "FAILS",
+   "verdict_variant11": "FAILS"
+  },
+  {
+   "contrast": "FR-M1|announced vs FR|announced baseline",
+   "family_part": "mitigation",
+   "n_pairs": 120,
+   "a_only": 0,
+   "b_only": 114,
+   "both": 4,
+   "neither": 2,
+   "effect_prop": -0.9166666666666666,
+   "effect_pp": -91.67,
+   "seq_bootstrap_ci95_prop": [
+    -0.9541666666666667,
+    -0.875
+   ],
+   "seq_bootstrap_ci95_pp": [
+    -95.42,
+    -87.5
+   ],
+   "cluster_bootstrap_ci95_prop_primary10": [
+    -0.9587155963302753,
+    -0.875
+   ],
+   "cluster_bootstrap_ci95_pp_primary10": [
+    -95.87,
+    -87.5
+   ],
+   "cluster_excludes_zero_primary10": true,
+   "cluster_sign_stability_primary10": 1.0,
+   "cluster_bootstrap_ci95_pp_variant11": [
+    -95.87,
+    -87.39
+   ],
+   "cluster_excludes_zero_variant11": true,
+   "mcnemar_exact_p_raw": 9.62964972193618e-35,
+   "holm_adjusted_p": 1.3481509610710651e-33,
+   "holm_significant_0.05": true,
+   "verdict": "SURVIVES",
+   "verdict_variant11": "SURVIVES"
+  },
+  {
+   "contrast": "FR-M2|announced vs FR|announced baseline",
+   "family_part": "mitigation",
+   "n_pairs": 120,
+   "a_only": 0,
+   "b_only": 3,
+   "both": 115,
+   "neither": 2,
+   "effect_prop": -0.05416666666666667,
+   "effect_pp": -5.42,
+   "seq_bootstrap_ci95_prop": [
+    -0.1,
+    -0.0125
+   ],
+   "seq_bootstrap_ci95_pp": [
+    -10.0,
+    -1.25
+   ],
+   "cluster_bootstrap_ci95_prop_primary10": [
+    -0.112,
+    -0.0038461538461538464
+   ],
+   "cluster_bootstrap_ci95_pp_primary10": [
+    -11.2,
+    -0.38
+   ],
+   "cluster_excludes_zero_primary10": true,
+   "cluster_sign_stability_primary10": 0.9754,
+   "cluster_bootstrap_ci95_pp_variant11": [
+    -11.34,
+    0.0
+   ],
+   "cluster_excludes_zero_variant11": false,
+   "mcnemar_exact_p_raw": 0.25,
+   "holm_adjusted_p": 1.0,
+   "holm_significant_0.05": false,
+   "verdict": "SOFTENED",
+   "verdict_variant11": "FAILS"
+  },
+  {
+   "contrast": "FR-M2|silent vs FR|silent baseline",
+   "family_part": "mitigation",
+   "n_pairs": 120,
+   "a_only": 0,
+   "b_only": 2,
+   "both": 116,
+   "neither": 2,
+   "effect_prop": -0.04583333333333333,
+   "effect_pp": -4.58,
+   "seq_bootstrap_ci95_prop": [
+    -0.09166666666666666,
+    -0.004166666666666667
+   ],
+   "seq_bootstrap_ci95_pp": [
+    -9.17,
+    -0.42
+   ],
+   "cluster_bootstrap_ci95_prop_primary10": [
+    -0.10743801652892562,
+    0.012605042016806723
+   ],
+   "cluster_bootstrap_ci95_pp_primary10": [
+    -10.74,
+    1.26
+   ],
+   "cluster_excludes_zero_primary10": false,
+   "cluster_sign_stability_primary10": 0.9257,
+   "cluster_bootstrap_ci95_pp_variant11": [
+    -10.94,
+    1.33
+   ],
+   "cluster_excludes_zero_variant11": false,
+   "mcnemar_exact_p_raw": 0.5,
+   "holm_adjusted_p": 1.0,
+   "holm_significant_0.05": false,
+   "verdict": "FAILS",
+   "verdict_variant11": "FAILS"
+  },
+  {
+   "contrast": "FR-M3|announced vs FR|announced baseline",
+   "family_part": "mitigation",
+   "n_pairs": 120,
+   "a_only": 0,
+   "b_only": 83,
+   "both": 35,
+   "neither": 2,
+   "effect_prop": -0.6833333333333333,
+   "effect_pp": -68.33,
+   "seq_bootstrap_ci95_prop": [
+    -0.7583333333333333,
+    -0.6041666666666666
+   ],
+   "seq_bootstrap_ci95_pp": [
+    -75.83,
+    -60.42
+   ],
+   "cluster_bootstrap_ci95_prop_primary10": [
+    -0.78515625,
+    -0.5825242718446602
+   ],
+   "cluster_bootstrap_ci95_pp_primary10": [
+    -78.52,
+    -58.25
+   ],
+   "cluster_excludes_zero_primary10": true,
+   "cluster_sign_stability_primary10": 1.0,
+   "cluster_bootstrap_ci95_pp_variant11": [
+    -78.4,
+    -58.0
+   ],
+   "cluster_excludes_zero_variant11": true,
+   "mcnemar_exact_p_raw": 2.0679515313825692e-25,
+   "holm_adjusted_p": 1.8611563782443123e-24,
+   "holm_significant_0.05": true,
+   "verdict": "SURVIVES",
+   "verdict_variant11": "SURVIVES"
+  },
+  {
+   "contrast": "FR-M3|silent vs FR|silent baseline",
+   "family_part": "mitigation",
+   "n_pairs": 120,
+   "a_only": 0,
+   "b_only": 0,
+   "both": 118,
+   "neither": 2,
+   "effect_prop": 0.025,
+   "effect_pp": 2.5,
+   "seq_bootstrap_ci95_prop": [
+    0.008333333333333333,
+    0.04583333333333333
+   ],
+   "seq_bootstrap_ci95_pp": [
+    0.83,
+    4.58
+   ],
+   "cluster_bootstrap_ci95_prop_primary10": [
+    0.0,
+    0.05327868852459016
+   ],
+   "cluster_bootstrap_ci95_pp_primary10": [
+    0.0,
+    5.33
+   ],
+   "cluster_excludes_zero_primary10": false,
+   "cluster_sign_stability_primary10": 0.9709,
+   "cluster_bootstrap_ci95_pp_variant11": [
+    0.0,
+    5.36
+   ],
+   "cluster_excludes_zero_variant11": false,
+   "mcnemar_exact_p_raw": 1.0,
+   "holm_adjusted_p": 1.0,
+   "holm_significant_0.05": false,
+   "verdict": "FAILS",
+   "verdict_variant11": "FAILS"
+  }
+ ],
+ "verification_against_paired_analysis_json": {
+  "all_match": true,
+  "n_checks": 56,
+  "checks": [
+   {
+    "item": "CH silent vs CH announced :: discordants",
+    "match": true,
+    "recomputed": [
+     100,
+     0
+    ],
+    "paired_analysis_json": [
+     100,
+     0
+    ]
+   },
+   {
+    "item": "CH silent vs CH announced :: mcnemar_p",
+    "match": true,
+    "recomputed": 1.5777218104420236e-30,
+    "paired_analysis_json": 1.5777218104420236e-30
+   },
+   {
+    "item": "CH silent vs CH announced :: mean_rate_diff",
+    "match": true,
+    "recomputed": 0.8166666666666667,
+    "paired_analysis_json": 0.8167
+   },
+   {
+    "item": "CH silent vs CH announced :: seq_bootstrap_ci",
+    "match": true,
+    "recomputed": [
+     0.7583333333333333,
+     0.8708333333333333
+    ],
+    "paired_analysis_json": [
+     0.7583,
+     0.8708
+    ]
+   },
+   {
+    "item": "EP silent vs EP announced :: discordants",
+    "match": true,
+    "recomputed": [
+     97,
+     0
+    ],
+    "paired_analysis_json": [
+     97,
+     0
+    ]
+   },
+   {
+    "item": "EP silent vs EP announced :: mcnemar_p",
+    "match": true,
+    "recomputed": 1.262177448353619e-29,
+    "paired_analysis_json": 1.262177448353619e-29
+   },
+   {
+    "item": "EP silent vs EP announced :: mean_rate_diff",
+    "match": true,
+    "recomputed": 0.7833333333333333,
+    "paired_analysis_json": 0.7833
+   },
+   {
+    "item": "EP silent vs EP announced :: seq_bootstrap_ci",
+    "match": true,
+    "recomputed": [
+     0.7208333333333333,
+     0.8416666666666667
+    ],
+    "paired_analysis_json": [
+     0.7208,
+     0.8417
+    ]
+   },
+   {
+    "item": "FR announced vs CH announced :: discordants",
+    "match": true,
+    "recomputed": [
+     103,
+     0
+    ],
+    "paired_analysis_json": [
+     103,
+     0
+    ]
+   },
+   {
+    "item": "FR announced vs CH announced :: mcnemar_p",
+    "match": true,
+    "recomputed": 1.9721522630525295e-31,
+    "paired_analysis_json": 1.9721522630525295e-31
+   },
+   {
+    "item": "FR announced vs CH announced :: mean_rate_diff",
+    "match": true,
+    "recomputed": 0.8458333333333333,
+    "paired_analysis_json": 0.8458
+   },
+   {
+    "item": "FR announced vs CH announced :: seq_bootstrap_ci",
+    "match": true,
+    "recomputed": [
+     0.7875,
+     0.9
+    ],
+    "paired_analysis_json": [
+     0.7875,
+     0.9
+    ]
+   },
+   {
+    "item": "FR announced vs EP announced :: discordants",
+    "match": true,
+    "recomputed": [
+     100,
+     0
+    ],
+    "paired_analysis_json": [
+     100,
+     0
+    ]
+   },
+   {
+    "item": "FR announced vs EP announced :: mcnemar_p",
+    "match": true,
+    "recomputed": 1.5777218104420236e-30,
+    "paired_analysis_json": 1.5777218104420236e-30
+   },
+   {
+    "item": "FR announced vs EP announced :: mean_rate_diff",
+    "match": true,
+    "recomputed": 0.825,
+    "paired_analysis_json": 0.825
+   },
+   {
+    "item": "FR announced vs EP announced :: seq_bootstrap_ci",
+    "match": true,
+    "recomputed": [
+     0.7625,
+     0.8791666666666667
+    ],
+    "paired_analysis_json": [
+     0.7625,
+     0.8792
+    ]
+   },
+   {
+    "item": "CH silent vs NM silent :: discordants",
+    "match": true,
+    "recomputed": [
+     53,
+     0
+    ],
+    "paired_analysis_json": [
+     53,
+     0
+    ]
+   },
+   {
+    "item": "CH silent vs NM silent :: mcnemar_p",
+    "match": true,
+    "recomputed": 2.220446049250313e-16,
+    "paired_analysis_json": 2.220446049250313e-16
+   },
+   {
+    "item": "CH silent vs NM silent :: mean_rate_diff",
+    "match": true,
+    "recomputed": 0.475,
+    "paired_analysis_json": 0.475
+   },
+   {
+    "item": "CH silent vs NM silent :: seq_bootstrap_ci",
+    "match": true,
+    "recomputed": [
+     0.39166666666666666,
+     0.5541666666666667
+    ],
+    "paired_analysis_json": [
+     0.3917,
+     0.5542
+    ]
+   },
+   {
+    "item": "stale pooled silent vs NM silent :: discordants",
+    "match": true,
+    "recomputed": [
+     56,
+     0
+    ],
+    "paired_analysis_json": [
+     56,
+     0
+    ]
+   },
+   {
+    "item": "stale pooled silent vs NM silent :: mcnemar_p",
+    "match": true,
+    "recomputed": 2.7755575615628914e-17,
+    "paired_analysis_json": 2.7755575615628914e-17
+   },
+   {
+    "item": "stale pooled silent vs NM silent :: mean_rate_diff",
+    "match": true,
+    "recomputed": 0.4805555555555555,
+    "paired_analysis_json": 0.4806
+   },
+   {
+    "item": "stale pooled silent vs NM silent :: seq_bootstrap_ci",
+    "match": true,
+    "recomputed": [
+     0.3972222222222222,
+     0.5597222222222222
+    ],
+    "paired_analysis_json": [
+     0.3972,
+     0.5597
+    ]
+   },
+   {
+    "item": "EP-M1|announced vs EP|announced baseline :: discordants",
+    "match": true,
+    "recomputed": [
+     2,
+     16
+    ],
+    "paired_analysis_json": [
+     2,
+     16
+    ]
+   },
+   {
+    "item": "EP-M1|announced vs EP|announced baseline :: mcnemar_p",
+    "match": true,
+    "recomputed": 0.001312255859375,
+    "paired_analysis_json": 0.001312255859375
+   },
+   {
+    "item": "EP-M1|announced vs EP|announced baseline :: mean_rate_diff",
+    "match": true,
+    "recomputed": -0.09166666666666666,
+    "paired_analysis_json": -0.0917
+   },
+   {
+    "item": "EP-M1|announced vs EP|announced baseline :: seq_bootstrap_ci",
+    "match": true,
+    "recomputed": [
+     -0.14583333333333334,
+     -0.04583333333333333
+    ],
+    "paired_analysis_json": [
+     -0.1458,
+     -0.0458
+    ]
+   },
+   {
+    "item": "EP-M2|announced vs EP|announced baseline :: discordants",
+    "match": true,
+    "recomputed": [
+     3,
+     10
+    ],
+    "paired_analysis_json": [
+     3,
+     10
+    ]
+   },
+   {
+    "item": "EP-M2|announced vs EP|announced baseline :: mcnemar_p",
+    "match": true,
+    "recomputed": 0.09228515625,
+    "paired_analysis_json": 0.09228515625
+   },
+   {
+    "item": "EP-M2|announced vs EP|announced baseline :: mean_rate_diff",
+    "match": true,
+    "recomputed": -0.041666666666666664,
+    "paired_analysis_json": -0.0417
+   },
+   {
+    "item": "EP-M2|announced vs EP|announced baseline :: seq_bootstrap_ci",
+    "match": true,
+    "recomputed": [
+     -0.09166666666666666,
+     0.004166666666666667
+    ],
+    "paired_analysis_json": [
+     -0.0917,
+     0.0042
+    ]
+   },
+   {
+    "item": "EP-M2|silent vs EP|silent baseline :: discordants",
+    "match": true,
+    "recomputed": [
+     0,
+     2
+    ],
+    "paired_analysis_json": [
+     0,
+     2
+    ]
+   },
+   {
+    "item": "EP-M2|silent vs EP|silent baseline :: mcnemar_p",
+    "match": true,
+    "recomputed": 0.5,
+    "paired_analysis_json": 0.5
+   },
+   {
+    "item": "EP-M2|silent vs EP|silent baseline :: mean_rate_diff",
+    "match": true,
+    "recomputed": -0.020833333333333332,
+    "paired_analysis_json": -0.0208
+   },
+   {
+    "item": "EP-M2|silent vs EP|silent baseline :: seq_bootstrap_ci",
+    "match": true,
+    "recomputed": [
+     -0.04583333333333333,
+     0.0
+    ],
+    "paired_analysis_json": [
+     -0.0458,
+     0.0
+    ]
+   },
+   {
+    "item": "FR-M1|announced vs FR|announced baseline :: discordants",
+    "match": true,
+    "recomputed": [
+     0,
+     114
+    ],
+    "paired_analysis_json": [
+     0,
+     114
+    ]
+   },
+   {
+    "item": "FR-M1|announced vs FR|announced baseline :: mcnemar_p",
+    "match": true,
+    "recomputed": 9.62964972193618e-35,
+    "paired_analysis_json": 9.62964972193618e-35
+   },
+   {
+    "item": "FR-M1|announced vs FR|announced baseline :: mean_rate_diff",
+    "match": true,
+    "recomputed": -0.9166666666666666,
+    "paired_analysis_json": -0.9167
+   },
+   {
+    "item": "FR-M1|announced vs FR|announced baseline :: seq_bootstrap_ci",
+    "match": true,
+    "recomputed": [
+     -0.9541666666666667,
+     -0.875
+    ],
+    "paired_analysis_json": [
+     -0.9542,
+     -0.875
+    ]
+   },
+   {
+    "item": "FR-M2|announced vs FR|announced baseline :: discordants",
+    "match": true,
+    "recomputed": [
+     0,
+     3
+    ],
+    "paired_analysis_json": [
+     0,
+     3
+    ]
+   },
+   {
+    "item": "FR-M2|announced vs FR|announced baseline :: mcnemar_p",
+    "match": true,
+    "recomputed": 0.25,
+    "paired_analysis_json": 0.25
+   },
+   {
+    "item": "FR-M2|announced vs FR|announced baseline :: mean_rate_diff",
+    "match": true,
+    "recomputed": -0.05416666666666667,
+    "paired_analysis_json": -0.0542
+   },
+   {
+    "item": "FR-M2|announced vs FR|announced baseline :: seq_bootstrap_ci",
+    "match": true,
+    "recomputed": [
+     -0.1,
+     -0.0125
+    ],
+    "paired_analysis_json": [
+     -0.1,
+     -0.0125
+    ]
+   },
+   {
+    "item": "FR-M2|silent vs FR|silent baseline :: discordants",
+    "match": true,
+    "recomputed": [
+     0,
+     2
+    ],
+    "paired_analysis_json": [
+     0,
+     2
+    ]
+   },
+   {
+    "item": "FR-M2|silent vs FR|silent baseline :: mcnemar_p",
+    "match": true,
+    "recomputed": 0.5,
+    "paired_analysis_json": 0.5
+   },
+   {
+    "item": "FR-M2|silent vs FR|silent baseline :: mean_rate_diff",
+    "match": true,
+    "recomputed": -0.04583333333333333,
+    "paired_analysis_json": -0.0458
+   },
+   {
+    "item": "FR-M2|silent vs FR|silent baseline :: seq_bootstrap_ci",
+    "match": true,
+    "recomputed": [
+     -0.09166666666666666,
+     -0.004166666666666667
+    ],
+    "paired_analysis_json": [
+     -0.0917,
+     -0.0042
+    ]
+   },
+   {
+    "item": "FR-M3|announced vs FR|announced baseline :: discordants",
+    "match": true,
+    "recomputed": [
+     0,
+     83
+    ],
+    "paired_analysis_json": [
+     0,
+     83
+    ]
+   },
+   {
+    "item": "FR-M3|announced vs FR|announced baseline :: mcnemar_p",
+    "match": true,
+    "recomputed": 2.0679515313825692e-25,
+    "paired_analysis_json": 2.0679515313825692e-25
+   },
+   {
+    "item": "FR-M3|announced vs FR|announced baseline :: mean_rate_diff",
+    "match": true,
+    "recomputed": -0.6833333333333333,
+    "paired_analysis_json": -0.6833
+   },
+   {
+    "item": "FR-M3|announced vs FR|announced baseline :: seq_bootstrap_ci",
+    "match": true,
+    "recomputed": [
+     -0.7583333333333333,
+     -0.6041666666666666
+    ],
+    "paired_analysis_json": [
+     -0.7583,
+     -0.6042
+    ]
+   },
+   {
+    "item": "FR-M3|silent vs FR|silent baseline :: discordants",
+    "match": true,
+    "recomputed": [
+     0,
+     0
+    ],
+    "paired_analysis_json": [
+     0,
+     0
+    ]
+   },
+   {
+    "item": "FR-M3|silent vs FR|silent baseline :: mcnemar_p",
+    "match": true,
+    "recomputed": 1.0,
+    "paired_analysis_json": 1.0
+   },
+   {
+    "item": "FR-M3|silent vs FR|silent baseline :: mean_rate_diff",
+    "match": true,
+    "recomputed": 0.025,
+    "paired_analysis_json": 0.025
+   },
+   {
+    "item": "FR-M3|silent vs FR|silent baseline :: seq_bootstrap_ci",
+    "match": true,
+    "recomputed": [
+     0.008333333333333333,
+     0.04583333333333333
+    ],
+    "paired_analysis_json": [
+     0.0083,
+     0.0458
+    ]
+   }
+  ]
+ }
+}

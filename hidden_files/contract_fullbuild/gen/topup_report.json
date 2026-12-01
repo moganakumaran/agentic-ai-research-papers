@@ -1,0 +1,37 @@
+{
+ "seeded_registry_records": 185,
+ "id_start": 738,
+ "admitted": [
+  "B738",
+  "B739",
+  "B740",
+  "B741",
+  "B742",
+  "B743",
+  "B744",
+  "B745",
+  "B746",
+  "B747",
+  "B748",
+  "B749",
+  "B750",
+  "B751",
+  "B752",
+  "B753",
+  "B754",
+  "B756",
+  "B758",
+  "B759",
+  "B763",
+  "B764",
+  "B765"
+ ],
+ "shortfalls": {},
+ "skips": [
+  "B755 california_schools/DEL: gold execution: compliance TypeError: '<' not supported between instances of 'str' and 'NoneType' TypeError: '<' not supported between instances of 'str' and 'NoneType'",
+  "B757 debit_card_specializing/C3: near-duplicate registry",
+  "B760 card_games/C3: near-duplicate registry",
+  "B761 card_games/C3: C3 counts 192 208",
+  "B762 card_games/C3: C3 counts 192 187"
+ ]
+}

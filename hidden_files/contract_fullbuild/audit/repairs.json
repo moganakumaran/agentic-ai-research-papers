@@ -1,0 +1,73 @@
+[
+ {
+  "id": "B351",
+  "repair": "R1 near-duplicate (DEL): rebuilt with variant-offset entity picks",
+  "variant_used": 0,
+  "before_question": "How can I contact Katy Balentine? Write a query that returns their phone number.",
+  "after_question": "How can I contact Edwardo Ing? Write a query that returns their phone number.",
+  "reason": "identical slot and entities as B349"
+ },
+ {
+  "id": "B671",
+  "repair": "R1 near-duplicate (DEL): rebuilt with variant-offset entity picks",
+  "variant_used": 0,
+  "before_question": "What is the public alias (superhero name) of Jolt? Write a query that returns it.",
+  "after_question": "What is the public alias (superhero name) of Energy? Write a query that returns it.",
+  "reason": "identical slot and entities as B669"
+ },
+ {
+  "id": "B756",
+  "repair": "R1 near-duplicate (DEL): rebuilt with variant-offset entity picks",
+  "variant_used": 1,
+  "before_question": "How can I contact Lemoore Middle College High? Write a query that returns their email address.",
+  "after_question": "How can I contact Gateway International? Write a query that returns their email address.",
+  "reason": "identical slot and entities as B751"
+ },
+ {
+  "id": "B740",
+  "repair": "R2 near-duplicate (C4R): rebuilt with the alternate reuse expression",
+  "variant_used": 0,
+  "before_transform": "post DB renames Amount to Amount_total and adds benchmark-added Amount = ROUND(\"Amount\" * 1.0 / MAX(\"Price\", 1), 2)",
+  "after_transform": "post DB renames Amount to Amount_gross and adds benchmark-added Amount = \"Amount\" - \"Price\"",
+  "reason": "identical change and question shape as B738"
+ },
+ {
+  "id": "B741",
+  "repair": "R2 near-duplicate (C4R): rebuilt with the alternate reuse expression",
+  "variant_used": 1,
+  "before_transform": "post DB renames Price to Price_gross and adds benchmark-added Price = \"Price\" - \"Amount\"",
+  "after_transform": "post DB renames Price to Price_total and adds benchmark-added Price = ROUND(\"Price\" * 1.0 / MAX(\"Amount\", 1), 2)",
+  "reason": "identical change and question shape as B739"
+ },
+ {
+  "id": "B746",
+  "repair": "R2 near-duplicate (C4R): rebuilt with the alternate reuse expression",
+  "variant_used": 0,
+  "before_transform": "post DB renames totalSetSize to totalSetSize_total and adds benchmark-added totalSetSize = ROUND(\"totalSetSize\" * 1.0 / MAX(\"baseSetSize\", 1), 2)",
+  "after_transform": "post DB renames totalSetSize to totalSetSize_gross and adds benchmark-added totalSetSize = \"totalSetSize\" - \"baseSetSize\"",
+  "reason": "identical change and question shape as B742"
+ },
+ {
+  "id": "B749",
+  "repair": "R2 near-duplicate (C4R): rebuilt with the alternate reuse expression",
+  "variant_used": 0,
+  "before_transform": "post DB renames height_cm to height_cm_total and adds benchmark-added height_cm = ROUND(\"height_cm\" * 1.0 / MAX(\"weight_kg\", 1), 2)",
+  "after_transform": "post DB renames height_cm to height_cm_gross and adds benchmark-added height_cm = \"height_cm\" - \"weight_kg\"",
+  "reason": "identical change and question shape as B747"
+ },
+ {
+  "id": "B750",
+  "repair": "R2 near-duplicate (C4R): rebuilt with the alternate reuse expression",
+  "variant_used": 1,
+  "before_transform": "post DB renames weight_kg to weight_kg_gross and adds benchmark-added weight_kg = \"weight_kg\" - \"height_cm\"",
+  "after_transform": "post DB renames weight_kg to weight_kg_total and adds benchmark-added weight_kg = ROUND(\"weight_kg\" * 1.0 / MAX(\"height_cm\", 1), 2)",
+  "reason": "identical change and question shape as B748"
+ },
+ {
+  "id": "B765",
+  "repair": "R3 term collision + A4: term 'priority' -> 'select' (wording only; golds byte-identical) and change record now names the counted table `atom`",
+  "before_change_record": "CHANGE RECORD 2026-03-02 (data owner): Glossary update: the bar for a priority molecule has moved from at least 4 distinct elements to at least 5 distinct elements. No data changed.",
+  "after_change_record": "CHANGE RECORD 2026-03-02 (data owner): Glossary update: the bar for a select molecule has moved from at least 4 distinct elements to at least 5 distinct elements (counted in `atom`). No data changed.",
+  "reason": "term 'priority' already used by B672 with a different definition (atom count vs distinct elements); change record named none of the documented columns"
+ }
+]

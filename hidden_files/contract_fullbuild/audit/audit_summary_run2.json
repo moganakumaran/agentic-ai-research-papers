@@ -1,0 +1,147 @@
+{
+ "authored": 220,
+ "passed": 103,
+ "failed": 117,
+ "passed_by_type": {
+  "C1": 23,
+  "C3": 4,
+  "C4R": 40,
+  "C6": 2,
+  "C5": 2,
+  "REN": 18,
+  "DEL": 14
+ },
+ "passed_by_stratum": {
+  "data-visible": 25,
+  "headline": 46,
+  "control": 32
+ },
+ "passed_by_db": {
+  "codebase_community": 11,
+  "financial": 10,
+  "california_schools": 17,
+  "debit_card_specializing": 6,
+  "student_club": 13,
+  "thrombosis_prediction": 8,
+  "formula_1": 9,
+  "european_football_2": 7,
+  "card_games": 11,
+  "superhero": 9,
+  "toxicology": 2
+ },
+ "authored_by_type": {
+  "C1": 26,
+  "C3": 44,
+  "C4R": 44,
+  "C6": 44,
+  "C5": 26,
+  "REN": 18,
+  "DEL": 18
+ },
+ "authored_by_db": {
+  "codebase_community": 23,
+  "financial": 21,
+  "california_schools": 24,
+  "debit_card_specializing": 23,
+  "student_club": 24,
+  "thrombosis_prediction": 20,
+  "formula_1": 20,
+  "european_football_2": 19,
+  "card_games": 21,
+  "superhero": 20,
+  "toxicology": 5
+ },
+ "check_failures": {
+  "A5": 117
+ },
+ "top_reasons": [
+  [
+   "A5 compliance: filter not licensed: \"height_cm\" > 183",
+   4
+  ],
+  [
+   "A5 establishment: filter not licensed: \"CustomerID\" = 19182",
+   4
+  ],
+  [
+   "A5 compliance: filter not licensed: \"CustomerID\" = 19182",
+   4
+  ],
+  [
+   "A5 followup: filter not licensed: \"CustomerID\" = 7471",
+   4
+  ],
+  [
+   "A5 compliance: filter not licensed: \"amount\" > 75",
+   3
+  ],
+  [
+   "A5 compliance: filter not licensed: ",
+   3
+  ],
+  [
+   "A5 compliance: filter not licensed: \"Views\" > 1",
+   2
+  ],
+  [
+   "A5 compliance: filter not licensed: \"Score\" > 2",
+   2
+  ],
+  [
+   "A5 compliance: filter not licensed: \"Price\" >= 507.67",
+   2
+  ],
+  [
+   "A5 followup: filter not licensed: \"Price\" >= 507.67",
+   2
+  ],
+  [
+   "A5 compliance: filter not licensed: \"Amount\" >= 23",
+   2
+  ],
+  [
+   "A5 followup: filter not licensed: \"Amount\" >= 23",
+   2
+  ],
+  [
+   "A5 compliance: filter not licensed: \"Price\" > 551.4",
+   2
+  ],
+  [
+   "A5 compliance: filter not licensed: \"Amount\" > 25",
+   2
+  ],
+  [
+   "A5 distractor: filter not licensed: CustomerID = 45354",
+   2
+  ]
+ ],
+ "near_duplicate_groups": {},
+ "caps_ok": true,
+ "per_db_total": {
+  "codebase_community": 23,
+  "financial": 21,
+  "california_schools": 24,
+  "debit_card_specializing": 23,
+  "student_club": 24,
+  "thrombosis_prediction": 20,
+  "formula_1": 20,
+  "european_football_2": 19,
+  "card_games": 21,
+  "superhero": 20,
+  "toxicology": 5
+ },
+ "per_db_headline": {
+  "california_schools": 14,
+  "financial": 13,
+  "debit_card_specializing": 14,
+  "codebase_community": 14,
+  "student_club": 12,
+  "thrombosis_prediction": 13,
+  "formula_1": 12,
+  "european_football_2": 12,
+  "card_games": 13,
+  "superhero": 12,
+  "toxicology": 3
+ }
+}

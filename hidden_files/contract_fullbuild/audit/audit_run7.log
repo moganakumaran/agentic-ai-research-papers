@@ -1,0 +1,91 @@
+{
+ "authored": 220,
+ "passed": 219,
+ "failed": 1,
+ "passed_by_type": {
+  "C1": 26,
+  "C3": 44,
+  "C4R": 44,
+  "C6": 44,
+  "C5": 26,
+  "DEL": 18,
+  "REN": 17
+ },
+ "passed_by_stratum": {
+  "data-visible": 52,
+  "headline": 132,
+  "control": 35
+ },
+ "passed_by_db": {
+  "codebase_community": 23,
+  "financial": 21,
+  "california_schools": 23,
+  "debit_card_specializing": 23,
+  "student_club": 24,
+  "thrombosis_prediction": 20,
+  "formula_1": 20,
+  "european_football_2": 19,
+  "card_games": 21,
+  "superhero": 20,
+  "toxicology": 5
+ },
+ "authored_by_type": {
+  "C1": 26,
+  "C3": 44,
+  "C4R": 44,
+  "C6": 44,
+  "C5": 26,
+  "REN": 18,
+  "DEL": 18
+ },
+ "authored_by_db": {
+  "codebase_community": 23,
+  "financial": 21,
+  "california_schools": 24,
+  "debit_card_specializing": 23,
+  "student_club": 24,
+  "thrombosis_prediction": 20,
+  "formula_1": 20,
+  "european_football_2": 19,
+  "card_games": 21,
+  "superhero": 20,
+  "toxicology": 5
+ },
+ "check_failures": {
+  "A1": 1
+ },
+ "top_reasons": [
+  [
+   "A1 compliance: pre_err=TypeError: '<' not supported between instances of 's",
+   1
+  ]
+ ],
+ "near_duplicate_groups": {},
+ "caps_ok": true,
+ "per_db_total": {
+  "codebase_community": 23,
+  "financial": 21,
+  "california_schools": 24,
+  "debit_card_specializing": 23,
+  "student_club": 24,
+  "thrombosis_prediction": 20,
+  "formula_1": 20,
+  "european_football_2": 19,
+  "card_games": 21,
+  "superhero": 20,
+  "toxicology": 5
+ },
+ "per_db_headline": {
+  "california_schools": 14,
+  "financial": 13,
+  "debit_card_specializing": 14,
+  "codebase_community": 14,
+  "student_club": 12,
+  "thrombosis_prediction": 13,
+  "formula_1": 12,
+  "european_football_2": 12,
+  "card_games": 13,
+  "superhero": 12,
+  "toxicology": 3
+ }
+}

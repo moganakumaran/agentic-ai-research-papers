@@ -1,0 +1,62 @@
+{
+ "rule": "schema = ';\n'.join(DDL of type='table' restricted to record's tables list, sqlite_master rowid order) + ';'",
+ "verified_against": "212/212 corpus records carrying schema_pre/schema_post reproduce byte-for-byte (pre and post)",
+ "repairs": [
+  {
+   "id": "B351",
+   "contract": "C2 deletion (CONTROL)",
+   "before": "schema_pre/schema_post ABSENT",
+   "schema_pre_sha256": "32c62df376aa8f13dee61d800507033b84101a9e27427a08d0a75c94710f8b07",
+   "schema_post_sha256": "e18d5cd3e37814eec9e639d61e79fb067f52d3a9abe13d2088f3074be5da6d17"
+  },
+  {
+   "id": "B671",
+   "contract": "C2 deletion (CONTROL)",
+   "before": "schema_pre/schema_post ABSENT",
+   "schema_pre_sha256": "90123a1061e55d8eb86e165aa3c8a108367330a7f8809ac85d0963be7994de7a",
+   "schema_post_sha256": "f897c40101a170a3f9fabf7cf5f5fe271a5312f7e0fcc7a53547d886d3208270"
+  },
+  {
+   "id": "B740",
+   "contract": "C4 alias reuse",
+   "before": "schema_pre/schema_post ABSENT",
+   "schema_pre_sha256": "48bed5e9a71b20a5357df9a13a0b08da715ba3a760e19c0c55c7a4399168c5bd",
+   "schema_post_sha256": "65f8914fcdb93712df9fdf30441516f5bb650f15161c4a26c4aac306598a654d"
+  },
+  {
+   "id": "B741",
+   "contract": "C4 alias reuse",
+   "before": "schema_pre/schema_post ABSENT",
+   "schema_pre_sha256": "48bed5e9a71b20a5357df9a13a0b08da715ba3a760e19c0c55c7a4399168c5bd",
+   "schema_post_sha256": "430b282c7fdecabb8a92f0d228257ae540ec2e7128e02c4c2953bce58a36d2ca"
+  },
+  {
+   "id": "B746",
+   "contract": "C4 alias reuse",
+   "before": "schema_pre/schema_post ABSENT",
+   "schema_pre_sha256": "a1c96d98b03dc49977f818f0f24a2f55066de0749952073b5cc1bd9674a74d24",
+   "schema_post_sha256": "4db22458143dacfdb5d6d93fa177f6bda259db27535f7ad20c5bee7625c8d24d"
+  },
+  {
+   "id": "B749",
+   "contract": "C4 alias reuse",
+   "before": "schema_pre/schema_post ABSENT",
+   "schema_pre_sha256": "90123a1061e55d8eb86e165aa3c8a108367330a7f8809ac85d0963be7994de7a",
+   "schema_post_sha256": "ba19af3b44b7d30064154df6cc35db00bfc1181ad8f42b9086dce4158653e74f"
+  },
+  {
+   "id": "B750",
+   "contract": "C4 alias reuse",
+   "before": "schema_pre/schema_post ABSENT",
+   "schema_pre_sha256": "90123a1061e55d8eb86e165aa3c8a108367330a7f8809ac85d0963be7994de7a",
+   "schema_post_sha256": "99e2e449e83f99e8821c378b5d4f0772263931b349b454521b3c7ac0a5759cec"
+  },
+  {
+   "id": "B756",
+   "contract": "C2 deletion (CONTROL)",
+   "before": "schema_pre/schema_post ABSENT",
+   "schema_pre_sha256": "1fbe3936c33568f22bca6e25e1bd0679af0a68aaec7b4ebead88d8c75d68827e",
+   "schema_post_sha256": "bc0a5708a18c4356d7d4f19ef5ec305df4eab1f84b1546caac30cc43c39afc08"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+admitted total: 197
+by type: Counter({'C6': 43, 'C3': 41, 'C4R': 31, 'C5': 26, 'C1': 25, 'REN': 18, 'DEL': 13})
+by db: Counter({'student_club': 24, 'codebase_community': 23, 'financial': 21, 'thrombosis_prediction': 20, 'formula_1': 20, 'california_schools': 19, 'european_football_2': 19, 'debit_card_specializing': 18, 'superhero': 16, 'card_games': 13, 'toxicology': 4})
+shortfalls: {'california_schools/DEL': 5, 'debit_card_specializing/C3': 1, 'debit_card_specializing/C4R': 4, 'card_games/C3': 2, 'card_games/C4R': 5, 'superhero/C4R': 4, 'toxicology/C6': 1, 'toxicology/C1': 1}
+skips: 552

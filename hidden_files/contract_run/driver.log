@@ -1,0 +1,49 @@
+[2026-11-30 02:42:31] RESTART: llama-server started pid=12228 reason=initial start (server was down)
+[2026-11-30 02:43:09] server healthy
+[2026-11-30 03:21:33] RESTART: llama-server started pid=2800 reason=initial start (server was down)
+[2026-11-30 03:21:58] server healthy
+[2026-11-30 03:24:58] planned resume test: terminating runner at >=50 units
+[2026-11-30 03:24:58] RESTART: planned resume test: terminated runner; duplicate done-keys=0; relaunching
+[2026-11-30 05:18:33] RESTART: llama-server started pid=1943 reason=initial start (server was down)
+[2026-11-30 05:18:54] server healthy
+[2026-11-30 05:19:14] planned resume test: terminating runner at >=50 units
+[2026-11-30 05:19:14] RESTART: planned resume test: terminated runner; duplicate done-keys=0; relaunching
+[2026-11-30 07:20:11] RESTART: llama-server started pid=1714 reason=initial start (server was down)
+[2026-11-30 07:20:33] server healthy
+[2026-11-30 07:20:53] planned resume test: terminating runner at >=50 units
+[2026-11-30 07:20:53] RESTART: planned resume test: terminated runner; duplicate done-keys=0; relaunching
+[2026-11-30 09:12:42] RESTART: llama-server started pid=1716 reason=initial start (server was down)
+[2026-11-30 09:13:03] server healthy
+[2026-11-30 09:13:23] planned resume test: terminating runner at >=50 units
+[2026-11-30 09:13:23] RESTART: planned resume test: terminated runner; duplicate done-keys=0; relaunching
+[2026-11-30 09:28:24] wave1 runner exited 0; completed=936
+[2026-11-30 10:35:04] wave2 runner exited 0; completed=117
+[2026-11-30 11:15:25] RESTART: llama-server started pid=1782 reason=initial start (server was down)
+[2026-11-30 11:15:45] server healthy
+[2026-11-30 11:16:05] planned resume test: terminating runner at >=50 units
+[2026-11-30 11:16:06] RESTART: planned resume test: terminated runner; duplicate done-keys=0; relaunching
+[2026-11-30 11:25:46] wave1 runner exited 0; completed=960
+[2026-11-30 11:27:06] wave2 runner exited 0; completed=120
+[2026-11-30 13:30:18] RESTART: llama-server started pid=1710 reason=initial start (server was down)
+[2026-11-30 13:30:39] server healthy
+[2026-11-30 13:30:39] wave1 complete: 960 units
+[2026-11-30 13:30:39] wave2 complete: 120 units
+[2026-11-30 15:35:30] RESTART: llama-server started pid=1750 reason=initial start (server was down)
+[2026-11-30 15:35:50] server healthy
+[2026-11-30 15:35:50] wave1 complete: 960 units
+[2026-11-30 15:35:50] wave2 complete: 120 units
+[2026-11-30 17:35:05] RESTART: llama-server started pid=1719 reason=initial start (server was down)
+[2026-11-30 17:35:30] server healthy
+[2026-11-30 17:35:30] wave1 complete: 960 units
+[2026-11-30 17:35:30] wave2 complete: 120 units
+[2026-11-30 18:01:51] RESTART: runner wave3 exited rc=-15; genuine relaunches in last 2h=1
+[2026-11-30 19:44:08] RESTART: llama-server started pid=1715 reason=initial start (server was down)
+[2026-11-30 19:44:34] server healthy
+[2026-11-30 19:44:34] wave1 complete: 960 units
+[2026-11-30 19:44:34] wave2 complete: 120 units
+[2026-11-30 19:59:55] RESTART: llama-server started pid=1885 reason=initial start (server was down)
+[2026-11-30 20:00:32] server healthy
+[2026-11-30 20:00:32] wave1 complete: 960 units
+[2026-11-30 20:00:32] wave2 complete: 120 units
+[2026-11-30 20:26:12] wave3 runner exited 0; completed=960
+[2026-11-30 20:26:12] ALL WAVES COMPLETE
