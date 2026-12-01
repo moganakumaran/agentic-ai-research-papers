@@ -346,8 +346,8 @@ November 2026) found no study in it.
 pass\textsuperscript{k} as a reliability metric for agents. The metric
 is the probability that all k independent runs succeed. It shows steep
 degradation: GPT-4o falls below 25\% at pass\textsuperscript{8} in
-retail. Our frozen claim was stated in pass\textsuperscript{k} terms
-(§4). The study's pre-committed gate used run-mean pass@1, and §5.7
+retail. Our frozen claim was stated in pass\textsuperscript{k} terms.
+The study's pre-committed gate used run-mean pass@1 (§4), and §5.7
 reports pass\textsuperscript{k} for the primary contrasts. Failure
 taxonomies for multi-agent systems (e.g., MAST, Cemri et al., NeurIPS
 2025 Datasets \& Benchmarks) are general-domain. Our taxonomy (§3.5) is
@@ -385,8 +385,8 @@ L4 & Ambiguous, no corrected gold (defined before the study; never used)
 & 0 \\
 \end{longtable}
 
-Of these, 184 have SQL differing from the original gold under the
-SQL-only corrections used here. Under the full-corrections file, 220
+Of the 498 L1 tasks, 184 have SQL differing from the original gold under
+the SQL-only corrections used here. Under the full-corrections file, 220
 differ; that file also revises questions and evidence. See the
 provenance note below. The disputed task is question 1006, excluded from
 all primary metrics and logged; its gold error was discovered by this
@@ -399,17 +399,17 @@ resolving it; no task met this criterion.
 All results are reported dually, on original labels for the full primary
 set and on corrected labels for the L1 subset. The manifest, splits, and
 all file hashes were frozen before the study. The single post-freeze
-change (the L3 relabelling of q1006) was made by dated amendment, with
-the original hash preserved. Within the corrected-label subsets used
-below, 15 of the 49 primary tasks have golds that differ from the
-original (34 are audited-unchanged). And 21 of the 60 drift tasks have
-differing golds. A dilution caveat applies to those counts. Of the 15
-changed-gold primary tasks, 3 have corrected SQL that differs textually
-from the original but returns identical results on the undrifted
-database. So the result-changing subset is 12 tasks. Of the 21
-changed-gold drift tasks, 6 have corrected SQL that differs textually
-but returns identical results on the undrifted database. So the
-result-changing drift subset is 15 tasks.
+change to the frozen manifest (the L3 relabelling of q1006) was made by
+dated amendment, with the original hash preserved. Within the
+corrected-label subsets used below, 15 of the 49 primary tasks have
+golds that differ from the original (34 are audited-unchanged). And 21
+of the 60 drift tasks have differing golds. A dilution caveat applies to
+those counts. Of the 15 changed-gold primary tasks, 3 have corrected SQL
+that differs textually from the original but returns identical results
+on the undrifted database. So the result-changing subset is 12 tasks. Of
+the 21 changed-gold drift tasks, 6 have corrected SQL that differs
+textually but returns identical results on the undrifted database. So
+the result-changing drift subset is 15 tasks.
 
 \textbf{Corrected-label provenance (Amendment A16, 2026-11-24).} Jin et
 al.~release two corrections files. The full-corrections file's entries
@@ -466,9 +466,9 @@ its database. Each copy was built by one of seven operators: column
 rename 23, value recode 10, category merge 9, unit change 9, type change
 4, temporal grain 4, null semantics 1. Thirty-three variants (55\%) are
 \emph{silent}: the meaning changes under unchanged column names. The
-other 27 are overt variants, which serve as the control condition. Every
-variant was verified by execution before freezing. Figure 1 shows the
-composition by operator.
+other 27 are overt variants, which serve as the comparison condition for
+the silent variants. Every variant was verified by execution before
+freezing. Figure 1 shows the composition by operator.
 
 Scoring on the original-label view uses the drift-adjusted original
 gold, executed on the drifted database. Scoring on the corrected-label
@@ -695,15 +695,16 @@ all in one direction. The official scorer is strictly more lenient,
 because our multiset comparison counts duplicate rows with multiplicity.
 Both scorings are preserved and reported (§5.1). No headline conclusion
 changes under either. Predicted and gold SQL are each executed read-only
-against the task's database, under the same 10-second limit. Result sets
-are fetched up to 100,000 rows. A prediction that errors, times out, or
-is absent scores incorrect. A gold execution that errors or times out
-does the same: it makes the comparison false for every arm. Every cell
-value is first converted to its string representation. Column names are
-never compared. Column order matters only through row position. If the
-gold query contains ORDER BY, the two stringified row lists must be
-identical in order. Otherwise they are compared as multisets (sorted row
-tuples), so duplicate rows count with multiplicity. There is no numeric
+against the task's database, under the same 10-second limit (the drift
+rescoring of §3.2, at a 90-second limit, excepted). Result sets are
+fetched up to 100,000 rows. A prediction that errors, times out, or is
+absent scores incorrect. A gold execution that errors or times out does
+the same: it makes the comparison false for every arm. Every cell value
+is first converted to its string representation. Column names are never
+compared. Column order matters only through row position. If the gold
+query contains ORDER BY, the two stringified row lists must be identical
+in order. Otherwise they are compared as multisets (sorted row tuples),
+so duplicate rows count with multiplicity. There is no numeric
 tolerance. Values must match exactly after string conversion, so 1 and
 1.0 differ. Dates and timestamps compare as their stored strings. NULLs
 pass through the same string conversion on both sides.
@@ -794,15 +795,14 @@ corrected tasks are audited-unchanged, 34 of them. Restricting the view
 to the tasks whose golds actually changed still leaves the contrast at
 exactly zero.
 
-No distance tertile is significantly positive. Every tertile interval
+No distance tertile is significantly positive; every tertile interval
 spans zero. The null is not hiding among the most similar task pairs.
 
 Two post-hoc sensitivity analyses leave the null unchanged. Neither
 replaces the frozen primary analysis above. The first rescoring uses the
 official BIRD execution evaluator; the second resamples at the database
-level instead of the task level, in two ways. Both are in the table.
-Under no resampling scheme does an upper bound approach the +12-point GO
-margin.
+level instead of the task level, in two ways. Under no resampling scheme
+does an upper bound approach the +12-point GO margin.
 
 The store was not empty. In Session 1, A1 observed 177 failures and
 acquired 100 execution-verified episodes. The acquisition rate was
@@ -855,57 +855,53 @@ The corrected-label margins attenuate but do not vanish. Neither is
 significant. The +8.2 margin is also single-task fragile: it turns on
 one timeout-prone task (q356), as §7 discloses. The two headline
 contrasts use different task sets. So we also computed the
-original-label contrasts on the identical 49 tasks, from the stored
-traces. On those tasks, A3 scores 0.582 against A0's 0.480. Restricting
-the task set therefore does not shrink the win. The attenuation happens
-when the labels change on the same tasks. That excludes subset
-composition as its explanation: the original-label margin is significant
-on the 49, and the corrected-label margin is not. A paired
-difference-in-differences bootstrap on the same 49 tasks puts the
-label-attributable change at −2.0 points {[}−8.2, +4.6{]}. So the change
-in the margin is not itself statistically demonstrated. All of it sits
-in the 12 tasks whose corrected golds change execution results. The
-other 37 contribute exactly 0.00. What the label change establishes is
-narrower: the win's significance is not robust to label correction. That
-is a statement about significance, not a measured shrinkage of the
-effect. Two readings of the corrected-label attenuation remain live. The
-original-label win is partly a label-noise artifact. Or the 49-task
-corrected view is underpowered (±9 points) and cannot exclude a real
-effect. The corrected view cannot distinguish these readings. We report
-both rather than claim the win. The changed-gold sensitivity analysis
-does not support the artifact reading on its own. On the 15 tasks whose
-golds actually changed, the corrected A3−A0 contrast is +5.0 points
-(−6.7\ldots+20.0). On the 34 audited-unchanged tasks it is +9.6
-(−2.2\ldots+22.1). If anything, A3's corrected-label advantage is larger
-where the gold was unchanged. At n = 15 the intervals are ±13 points. So
-this is a non-confirmation, not a refutation, of either reading. A
-post-hoc re-analysis of the stored traces against Mahran's BIRD-FanOut
-lists checks a fan-out explanation of the attenuation. In that
-explanation, joins repeat rows and inflate aggregates. Only 4 of the 49
-tasks are fan-out-defective on those lists. Excluding them leaves the
-contrast on the remaining 45 tasks at +10.56 points (+1.11\ldots+21.11)
-under original labels. Under corrected labels it is +7.2
-(−1.7\ldots+17.2). That is close to the full-49 corrected margin (+8.2),
-so fan-out is not driving the attenuation. Mahran's labels are LLM-judge
-labels rather than human adjudications. So the four defective tasks
-support no inference on their own.
+original-label contrasts on the identical 49 tasks. On those tasks, A3
+scores 0.582 against A0's 0.480. Restricting the task set therefore does
+not shrink the win. The attenuation happens when the labels change on
+the same tasks. That excludes subset composition as its explanation: the
+original-label margin is significant on the 49, and the corrected-label
+margin is not. A paired difference-in-differences bootstrap on the same
+49 tasks puts the label-attributable change at −2.0 points {[}−8.2,
++4.6{]}. So the change in the margin is not itself statistically
+demonstrated. All of it sits in the 12 tasks whose corrected golds
+change execution results. The other 37 contribute exactly 0.00. What the
+label change establishes is narrower: the win's significance is not
+robust to label correction. That is a statement about significance, not
+a measured shrinkage of the effect. Two readings of the corrected-label
+attenuation remain live. The original-label win is partly a label-noise
+artifact. Or the 49-task corrected view is underpowered (±9 points) and
+cannot exclude a real effect. The corrected view cannot distinguish
+these readings. We report both rather than claim the win. The
+changed-gold sensitivity analysis does not support the artifact reading
+on its own. On the 15 tasks whose golds actually changed, the corrected
+A3−A0 contrast is +5.0 points (−6.7\ldots+20.0). On the 34
+audited-unchanged tasks it is +9.6 (−2.2\ldots+22.1). If anything, A3's
+corrected-label advantage is larger where the gold was unchanged. At n =
+15 the intervals are ±13 points. So this is a non-confirmation, not a
+refutation, of either reading. A post-hoc re-analysis of the stored
+traces against Mahran's BIRD-FanOut lists checks a fan-out explanation
+of the attenuation. In that explanation, joins repeat rows and inflate
+aggregates. Only 4 of the 49 tasks are fan-out-defective on those lists.
+Excluding them leaves the contrast on the remaining 45 tasks at +10.56
+points (+1.11\ldots+21.11) under original labels. Under corrected labels
+it is +7.2 (−1.7\ldots+17.2). That is close to the full-49 corrected
+margin (+8.2), so fan-out is not driving the attenuation. Mahran's
+labels are LLM-judge labels rather than human adjudications. So the four
+defective tasks support no inference on their own.
 
 There is a second, independent reason not to read the +9.8 as a clean
 selection win. A3's pipeline differs from the base agent's in more than
 the selection step. As run, A3 generates three candidates from one
 prompt each, with no error feedback and no retry. It returns the
 selector's pick without the self-verification step A0 and A1 apply
-(§3.3). And the verifier matters here. Section 5.6 shows it is a net
-harm: removing it raises A0 by 8.5 points. So part of A3's advantage may
-be verifier avoidance rather than selection. The verifier-matched
-contrast bears this out. Against the verifier-off no-memory baseline
-(Amendment A14), A3 beats A0 by only +1.3 points (−1.8\ldots+4.4) on
-original labels. On corrected labels the margin is +1.5
-(−4.6\ldots+7.1). Neither is significant. The replication (§5.5) adds a
-third leg: under a strictly enforced token cap, A3 is null on original
-labels too. So the +9.8 rests jointly on the label view, the token
-budget, and the verifier asymmetry. No single contrast rescues it as a
-method win.
+(§3.3). Section 5.6 shows the verifier is a net harm: removing it raises
+A0 by 8.5 points. So part of A3's advantage may be verifier avoidance
+rather than selection. The verifier-matched contrast bears this out.
+Against the verifier-off no-memory baseline (Amendment A14), A3 beats A0
+by only +1.3 points (−1.8\ldots+4.4) on original labels. On corrected
+labels the margin is +1.5 (−4.6\ldots+7.1). Neither is significant. The
+replication (§5.5) adds a third leg: under a strictly enforced token
+cap, A3 is null on original labels too.
 
 An earlier draft of this section reported the corrected-label A3 margin
 as exactly 0.0 points. It attributed the collapse to the label change on
@@ -932,8 +928,8 @@ token-matched. We report A3 as-run, with this caveat. The replication
 rarely
 fired}\label{generic-memory-is-also-null-and-the-fingerprint-rarely-fired}
 
-This section reports the generic-memory arm. It is also null. And the
-comparison reveals something about the fingerprint mechanism itself.
+It is also null. And the comparison reveals something about the
+fingerprint mechanism itself.
 
 A2 scores 0.492 pass@1. That is −4.6 points vs A0 (−9.5\ldots0.0) and
 −2.8 vs A1 (−7.7\ldots+1.6) on original labels. On corrected labels the
@@ -958,9 +954,9 @@ was an embedding model or a term-frequency fallback. The two variants'
 injected blocks also differ in one further respect. A1's block carries a
 bracketed metadata segment: failure class and error signature. A2's
 omits it. The A1--A2 contrast is therefore not a pure fingerprint
-ablation. The fingerprint mechanism itself, at this strictness, is
-nearly inert. We report that as a mechanism finding. It is also a bound
-on what our null says about fingerprint designs in general.
+ablation. We report the mechanism's near-inertness at this strictness as
+a mechanism finding. It is also a bound on what our null says about
+fingerprint designs in general.
 
 \subsubsection{5.4 Drift: a paired effect, neutral stale
 memory}\label{drift-a-paired-effect-neutral-stale-memory}
@@ -972,23 +968,23 @@ intrinsically harder than the repeated split. Undrifted A0 on the 51
 valid tasks scores 0.372 on original labels and 0.382 on corrected
 labels. Nine of the 60 drift tasks are semantically defective as posed
 (§3.2). They are excluded from the primary analysis below (clean-51).
-The 60-task numbers follow alongside. The paired drift effect on
-identical tasks is \textbf{−11.3 points on original labels
-(−19.6\ldots−3.9, significant)}. On corrected labels, scored against the
-drift-adjusted SQL-only corrected golds of §3.2, it is \textbf{−7.4
-points (−17.7\ldots+2.5, not significant)}. Drift is a real accuracy
-cost. It is about 11 points on original labels and 7 on corrected
-labels. It is not the halving that a naive cross-split comparison would
-suggest. On all 60 tasks the effects are −8.3 points on original labels
-(−18.3\ldots+1.7) and −5.8 points on corrected labels (−16.7\ldots+4.6).
-Neither is significant. The corrected view carries a methodological
-note. An earlier version of this analysis scored the drifted side
-against \emph{unadjusted} corrected golds. It reported −15.4 points
-(−26.7\ldots−4.2). That number was an artifact of the scoring rule, not
-of agent behavior. On the 23 rename tasks, the unadjusted corrected gold
-does not execute on the drifted database (22 of 23). So every corrected
-pass on the drifted side was false by construction, while the undrifted
-side scored normally. The adjusted view removes that artifact.
+The paired drift effect on identical tasks is \textbf{−11.3 points on
+original labels (−19.6\ldots−3.9, significant)}. On corrected labels,
+scored against the drift-adjusted SQL-only corrected golds of §3.2, it
+is \textbf{−7.4 points (−17.7\ldots+2.5, not significant)}. Drift is a
+real accuracy cost. It is about 11 points on original labels and 7 on
+corrected labels. It is not the halving that a naive cross-split
+comparison would suggest. On all 60 tasks the effects are −8.3 points on
+original labels (−18.3\ldots+1.7) and −5.8 points on corrected labels
+(−16.7\ldots+4.6). Neither is significant. The corrected view carries a
+methodological note. An earlier version of this analysis scored the
+drifted side against \emph{unadjusted} corrected golds. It reported
+−15.4 points (−26.7\ldots−4.2). That number was an artifact of the
+scoring rule, not of agent behavior. On the 23 rename tasks, the
+unadjusted corrected gold does not execute on the drifted database (22
+of 23). So every corrected pass on the drifted side was false by
+construction, while the undrifted side scored normally. The adjusted
+view removes that artifact.
 
 Table 4 reports the arm contrasts against the drifted baseline on the
 clean-51 (A0 0.260 original, 0.309 corrected):
@@ -1008,12 +1004,11 @@ A4 − A1 (stale vs live) & +3.4 (−2.0\ldots+9.3) & +3.4
 (−2.9\ldots+9.8) \\
 \end{longtable}
 
-On the clean-51, the arm contrasts' point estimates coincide across
-label views. Their intervals coincide exactly for A1−A0 and A4−A0. The
-A4−A1 interval is slightly wider on corrected labels (−2.9\ldots+9.8)
-than on original labels (−2.0\ldots+9.3). The picture on all 60 tasks:
-arm contrasts of −4.6 (A1−A0), −1.7 (A4−A0), and +2.9 (A4−A1), on both
-label views.
+On the clean-51, point estimates coincide across label views, and
+intervals coincide exactly except A4−A1, slightly wider on corrected
+labels (−2.9\ldots+9.8) than on original labels (−2.0\ldots+9.3). The
+picture on all 60 tasks: arm contrasts of −4.6 (A1−A0), −1.7 (A4−A0),
+and +2.9 (A4−A1), on both label views.
 
 Read the A4−A1 row as descriptive, not as an isolation of staleness.
 A4's frozen stores hold 16--22 episodes per run. A1's drift-phase store
@@ -1025,18 +1020,17 @@ label views. On the 24 clean silent-drift tasks it is \textbf{exactly
 0.0} on original labels (−6.3\ldots+5.2). On the corrected view it is
 +1.0 points (−5.2\ldots+7.3). That is the condition where pre-drift
 episodes were hypothesized to mislead most. A4's frozen stores were not
-empty: 16--22 episodes per run (§3.3). So the neutrality is not an
-empty-store artifact. Live memory (A1) is likewise null under drift on
-both views: −5.4 points on each (−11.3\ldots+0.5). One subset number
-deserves a caution rather than a headline. On silent tasks under the
-corrected view, A1−A0 is −7.3 points (−13.5\ldots−2.1) on the 24 clean
-silent tasks. That is nominally significant. It was also nominally
-significant on all 33 silent tasks (−5.3, −10.6\ldots−0.8). Given the
-number of subset contrasts reported in this section, we read it as
-suggestive at most. With 51 tasks the intervals are ±5--12 points. So a
-small stale-memory harm cannot be excluded. The hypothesized
-\emph{direction} of harm, however, is not observed for the frozen-memory
-arm anywhere in the split.
+empty (§3.3). So the neutrality is not an empty-store artifact. Live
+memory (A1) is likewise null under drift on both views: −5.4 points on
+each (−11.3\ldots+0.5). One subset number deserves a caution rather than
+a headline. On silent tasks under the corrected view, A1−A0 is −7.3
+points (−13.5\ldots−2.1) on the 24 clean silent tasks. That is nominally
+significant. It was also nominally significant on all 33 silent tasks
+(−5.3, −10.6\ldots−0.8). Given the number of subset contrasts reported
+in this section, we read it as suggestive at most. With 51 tasks the
+intervals are ±5--12 points. So a small stale-memory harm cannot be
+excluded. The hypothesized \emph{direction} of harm, however, is not
+observed for the frozen-memory arm anywhere in the split.
 
 \subsubsection{5.5 Replication on an open-weight model: the memory null
 is not a single-model
@@ -1050,17 +1044,16 @@ We replicated the repeated-failure split on
 A1, and A3; A2 and drift were not replicated. The substrate, splits,
 prompts, harness, scoring, and analysis were the same. Two deviations
 are disclosed. The replication set temperature 0, where the main study
-sent no sampling parameters (§4). And its A3 cap was re-estimated and
-enforced over the whole trajectory, as described below. Total cost was
-\$2.37. The replication's A3 cap was A1's measured mean in the
-replication itself: 1,614 tokens. Unlike the main study, it was enforced
-over the whole trajectory, including the selector call. One process
-disclosure, in the spirit of this paper: the replication's first A3 run
-was discarded before analysis. We had found a flaw in the cap estimator.
-It systematically under-budgeted the first candidate call, and 36\% of
-trajectories had made zero attempts. The estimator was fixed under a
-dated protocol amendment (A13), and A3 was re-run in full. We preserved
-the discarded run in the artifacts.
+sent no sampling parameters (§4). And its A3 cap was re-estimated, as
+described below. Total cost was \$2.37. The replication's A3 cap was
+A1's measured mean in the replication itself: 1,614 tokens. Unlike the
+main study, it was enforced over the whole trajectory, including the
+selector call. One process disclosure, in the spirit of this paper: the
+replication's first A3 run was discarded before analysis. We had found a
+flaw in the cap estimator. It systematically under-budgeted the first
+candidate call, and 36\% of trajectories had made zero attempts. The
+estimator was fixed under a dated protocol amendment (A13), and A3 was
+re-run in full. We preserved the discarded run in the artifacts.
 
 The headline result is a second, independent null for failure memory. A0
 and A1 both score \textbf{0.583 pass@1}. The paired difference is
@@ -1068,10 +1061,12 @@ and A1 both score \textbf{0.583 pass@1}. The paired difference is
 tasks. A3 is also null in the replication: +0.8 vs A0 (−6.4\ldots+8.3).
 On corrected labels (49 tasks), A1−A0 is +3.6 points (0.0\ldots+8.7).
 That interval touches zero and is not a significant effect. A3−A0 is
-+2.6 (−6.1\ldots+11.2). On the 15 changed-gold tasks alone, the
-replication's corrected A1−A0 is exactly 0.0. Every per-task paired
-difference is zero. So the replication null is likewise not a dilution
-artifact.
++2.6 (−6.1\ldots+11.2). Against A1, A3 is likewise null on both views:
++0.8 points (−8.0\ldots+9.5) on original labels and −1.0 points
+(−11.2\ldots+9.2) on corrected labels. On the 15 changed-gold tasks
+alone, the replication's corrected A1−A0 is exactly 0.0. Every per-task
+paired difference is zero. So the replication null is likewise not a
+dilution artifact.
 
 Two caveats qualify the replication, and we report both. First, Qwen's
 memory store was thin. Its Session-1 acquisition rate was \textbf{0.132:
@@ -1107,15 +1102,15 @@ mini's 0.539. It does not move the memory contrast.
 and the null is not its
 artifact}\label{verifier-ablation-the-self-verifier-is-a-net-harm-and-the-null-is-not-its-artifact}
 
-This section ablates the self-verifier. The verifier turns out to be a
-net harm, and the memory null survives its removal.
+The verifier turns out to be a net harm, and the memory null survives
+its removal.
 
 The base agent's self-verifier could in principle absorb exactly the
 corrections memory would supply. If it did, the memory null would be an
 artifact of agent design. An ablation under Amendment A14 answers this
-directly. The answer has two parts. The ablation covers arms A0 and A1
-on the repeated split, with the verifier disabled: executed SQL is
-accepted immediately. It runs 4 runs and 1,600 trajectories.
+directly. The ablation covers arms A0 and A1 on the repeated split, with
+the verifier disabled: executed SQL is accepted immediately. It covers 4
+runs and 1,600 trajectories.
 
 First, the verifier is not a hidden helper. It is a \textbf{net harm}.
 Removing it \emph{raises} A0 from 0.539 to \textbf{0.624} and A1 from
