@@ -155,9 +155,9 @@ The pre-committed GO criterion was +12 points, with the interval excluding zero.
 
 The corrected-label null is not a dilution artifact. Most of the corrected tasks are audited-unchanged, 34 of them. Restricting the view to the tasks whose golds actually changed still leaves the contrast at exactly zero.
 
-No distance tertile is significantly positive. Every tertile interval spans zero. The null is not hiding among the most similar task pairs.
+No distance tertile is significantly positive; every tertile interval spans zero. The null is not hiding among the most similar task pairs.
 
-Two post-hoc sensitivity analyses leave the null unchanged. Neither replaces the frozen primary analysis above. The first rescoring uses the official BIRD execution evaluator; the second resamples at the database level instead of the task level, in two ways. Both are in the table. Under no resampling scheme does an upper bound approach the +12-point GO margin.
+Two post-hoc sensitivity analyses leave the null unchanged. Neither replaces the frozen primary analysis above. The first rescoring uses the official BIRD execution evaluator; the second resamples at the database level instead of the task level, in two ways. Under no resampling scheme does an upper bound approach the +12-point GO margin.
 
 The store was not empty. In Session 1, A1 observed 177 failures and acquired 100 execution-verified episodes. The acquisition rate was 0.565, under the no-gold policy of §3.4. The other 77 failures were unresolved and logged.
 
