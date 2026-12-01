@@ -18,7 +18,7 @@
   \defaultfontfeatures{Scale=MatchLowercase}
   \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
 \fi
-\usepackage[]{newtxtext}
+\usepackage[]{newtx}
 \ifPDFTeX\else
   % xetex/luatex font selection
 \fi
@@ -90,7 +90,6 @@
 \begin{document}
 
 \setstretch{1.1}
-
 \section{Episodic Failure Memory Does Not Help Text-to-SQL Agents: An
 Attempt-Matched, Corrected-Label Evaluation on
 BIRD}\label{episodic-failure-memory-does-not-help-text-to-sql-agents-an-attempt-matched-corrected-label-evaluation-on-bird}
@@ -107,86 +106,53 @@ drift
 
 \subsection{Abstract}\label{abstract}
 
-Episodic memory of past failures is widely assumed to help LLM agents.
-Memory mechanisms are a standard component of agent architectures. We
-test that assumption for Text-to-SQL agents over relational databases.
-We use the evaluation conditions the claim actually requires. The
-protocol was frozen before any run. Comparisons are paired and
-attempt-matched, with complete token accounting. Scoring uses both
-original benchmark labels and independently audited corrected labels. On
-a purpose-built split of 100 structurally similar task pairs from BIRD,
-episodic memory does not improve pass@1 over a no-memory baseline.
-
-The memory we test is narrow by design. It stores similarity-retrieved
-raw episodic traces of the agent's own repairs. A repair enters the
-store only if it executed and the agent's own verifier accepted it. The
-design has two variants of one retrieval design. One disclosure belongs
-here: the similarity backend --- an embedding model, with a hashed
-term-frequency fallback --- was not logged per run (§7). The
-failure-fingerprinted variant scores −1.8 points (95\% CI
-−5.7\ldots+2.1). Its fingerprint fast-path fired in only 9 of 400
-Session-2 trajectories. The generic variant scores −4.6 points
-(−9.5\ldots0.0). Both variants cost equal or greater tokens than the
-baseline.
-
-The null replicates exactly on an open-weight model: 0.0 points
-(−4.6\ldots+4.6). That model's memory store was thin; its acquisition
-rate was 0.132 (§5.5). Pass\^{}k shows no statistically detectable
-difference either, for k = 2 and k = 4. That statement is limited by the
-resolution four runs per task afford.
-
-We also test memory under drift. The drift split has 60 tasks, and 55\%
-of them involve silent semantic drift. Nine tasks are semantically
-defective as posed. We exclude them from the primary drift analysis,
-leaving 51 tasks, 24 of them silent (Amendment A16). The frozen
-pre-drift memory is the hypothesized stale-memory hazard. On the 24
-clean silent tasks, it is neutral at this precision. Its point estimate
-is 0.0 on original labels (−6.3\ldots+5.2), and +1.0 on the corrected
-view. Drift itself does hurt. A paired control on identical tasks puts
-the drift effect at −11.3 points on original labels (−19.6\ldots−3.9).
-On corrected labels, the effect is −7.4 points (−17.7\ldots+2.5). The
-corrected view is scored against drift-adjusted SQL-only corrected
-golds. The original-label interval excludes zero at n = 51; the
-corrected interval does not. On all 60 tasks, the effects are −8.3
-points on original labels and −5.8 points on corrected labels. Neither
-is significant.
-
-The study's one positive arm is diagnostic rather than decisive.
-Generate-and-select beats no-memory by +9.8 points on original labels.
-On corrected labels, its margin is +8.2 points, and that margin is not
-significant (95\% CI −1.0\ldots+18.4). The arm also ran 17\% over its
-nominal token budget. The two contrasts rest on different task sets: 97
-tasks against 49. On the identical 49 tasks, changing only the labels
-moves the margin from +10.2 to +8.2 points. That move crosses the
+Episodic memory of past failures is widely assumed to help LLM agents,
+and memory mechanisms are now standard in agent architectures. We test
+that assumption for Text-to-SQL agents on relational databases, under
+the evaluation conditions the claim requires: a protocol frozen before
+any run, paired attempt-matched comparisons with complete token
+accounting, and scoring against both original benchmark labels and
+independently audited corrected labels. On a purpose-built split of 100
+structurally similar task pairs from BIRD, episodic memory does not
+improve pass@1 over a no-memory baseline. The memory tested is narrow by
+design: similarity-retrieved raw episodic traces of the agent's own
+repairs, admitted only if they executed and passed the agent's own
+verifier. Its two variants are one retrieval design. The
+failure-fingerprinted variant scores −1.8 points (95\% confidence
+interval (CI) −5.7\ldots+2.1), its fingerprint fast-path firing in only
+9 of 400 Session-2 trajectories; the generic variant scores −4.6 points
+(−9.5\ldots0.0). Both cost equal or greater tokens than the baseline.
+The null replicates on an open-weight model: 0.0 points
+(−4.6\ldots+4.6), though that model's store was thin (acquisition rate
+0.132). Under drift (60 tasks, 55\% silent), the primary analysis covers
+51 tasks, 24 of them silent. The frozen pre-drift memory, the
+hypothesized stale-memory hazard, is neutral at this precision on the 24
+clean silent tasks: 0.0 on original labels (−6.3\ldots+5.2), +1.0
+corrected. Drift itself hurts: a paired control on identical tasks puts
+its effect at −11.3 points on original labels (−19.6\ldots−3.9) and −7.4
+on corrected labels (−17.7\ldots+2.5), the corrected view scored against
+drift-adjusted SQL-only corrected golds. The study's one positive arm is
+diagnostic, not decisive. Generate-and-select beats no-memory by +9.8
+points on original labels. On corrected labels the margin is +8.2
+points, not significant (95\% CI −1.0\ldots+18.4), and the arm ran 17\%
+over its nominal token budget. On the identical 49 tasks, changing only
+the labels moves the margin from +10.2 to +8.2 points, crossing the
 significance boundary. A paired difference-in-differences bootstrap puts
-the label-attributable change at −2.0 points {[}−8.2, +4.6{]}. So
-attenuation itself is not statistically demonstrated. What is
-demonstrated is narrower: the win's significance is not robust to label
-correction. All of the movement sits in the 12 tasks whose corrected
-golds change execution results. One earlier number is withdrawn. An
-earlier draft reported the corrected margin as exactly 0.0. That figure
-used corrected golds from a file that also revises the questions the
-agents never saw. It is withdrawn under Amendment A16 (§7). The
-corrected view still does not support the win. Against the
-verifier-matched baseline, the advantage shrinks to +1.3 points (+1.5
-corrected; §5.2), and it is non-significant. The reason is structural:
-generate-and-select bypasses the self-verifier the other arms use. The
-replication does not rescue the arm either. Under a strictly enforced
-cap, it is null on original labels as well.
-
-A post-hoc verifier ablation adds a further caution (Amendment A14,
-extended by the A15 store transplant). The base agent's self-verifier is
-a net harm: −8.5 to −9.8 points. The memory null persists without it. It
-also persists when the verifier-off agent is given a full-size
-transplanted memory store (§5.6). We release the evaluation design, the
-drift split construction, and a strict no-gold memory-acquisition
-methodology as reusable artifacts. That methodology acquired episodes at
-a 56.5\% rate. The acquired episodes' post-hoc precision against gold is
-24.0\% (§7). Our conclusion is narrow, and we argue it is useful. On
-this substrate, under attempt-matched comparison, episodic failure
-memory of the form we test is not where the gains are. Evaluations that
-do not control labels and tokens cannot be trusted to say where they
-are.
+the label-attributable change at −2.0 points {[}−8.2, +4.6{]}:
+attenuation itself is not statistically demonstrated. All movement sits
+in the 12 tasks whose corrected golds change execution results. Against
+a verifier-matched baseline, the advantage shrinks to +1.3 points and is
+non-significant, because generate-and-select bypasses the self-verifier
+the other arms use. A post-hoc verifier ablation adds a caution: the
+base agent's self-verifier is a net harm of −8.5 to −9.8 points, and the
+memory null persists without it. We release the evaluation design,
+drift-split construction, and strict no-gold memory-acquisition
+methodology as reusable artifacts; acquisition ran at 56.5\%, with
+post-hoc precision against gold of 24.0\%. Our conclusion is narrow, and
+we argue it is useful: on this substrate, under attempt-matched
+comparison, episodic failure memory of the form we test is not where the
+gains are, and evaluations that do not control labels and tokens cannot
+be trusted to say where they are.
 
 \subsection{1. Introduction}\label{introduction}
 
@@ -201,30 +167,33 @@ join traps appear across questions on the same database.
 
 Yet the evidence base for failure memory in data work is thin in a
 specific way. CHASE-SQL, the multi-agent Text-to-SQL system with the
-highest BIRD execution accuracy reported at its time (73.01\% dev,
-73.0\% test), is a generate-and-select method. Its gains come at
-explicitly higher test-time compute. It says nothing about memory.
-General-domain agent research offers a cautionary signal instead.
-Consolidated LLM memory has been shown to degrade performance below a
-no-memory baseline in some settings. Recent work on stale retrieval and
-silent environment change shows memory hurting agents in ways retrieval
-metrics do not detect. But no published study, to our knowledge, tests
-failure memory that the agent itself acquires and approves, with compute
-accounting against audited labels. Two recent studies do test memory for
-Text-to-SQL agents. In both, the stored memory is verified before it is
-stored: against an oracle in one case, and as ``verified corrected
-queries'' in the other (§2). The labels are suspect too. A recent audit
-of BIRD and Spider 2.0 put the annotation error rate at 52.8\% on the
-BIRD Mini-Dev subset it audited, with leaderboard rank shifts of up to
-nine places after correction. An evaluation that ignores both problems
-(uncontrolled compute and noisy labels) can produce wins that do not
-exist.
+highest BIRD execution accuracy reported at its time (73.01\% dev), is a
+generate-and-select method. Its gains come at explicitly higher
+test-time compute. It says nothing about memory. General-domain agent
+research offers a cautionary signal instead. Consolidated LLM memory has
+been shown to degrade performance below a no-memory baseline in some
+settings. Recent work on stale retrieval and silent environment change
+shows memory hurting agents in ways retrieval metrics do not detect. But
+no published study, to our knowledge, tests failure memory in the
+configuration that matters here: acquired by the agent itself and
+approved with no external verification before storage (no oracle, no
+gold, no human). Nor has it been tested under attempt-matched compute
+accounting against audited labels (the accounting is defined in §4). Two
+recent studies do test memory for Text-to-SQL agents. In both, the
+stored memory is verified before it is stored: against an oracle in one
+case, and as ``verified corrected queries'' in the other (§2). The
+labels are suspect too. A recent audit of BIRD and Spider 2.0 put the
+annotation error rate at 52.8\% on the BIRD Mini-Dev subset it audited,
+with leaderboard rank shifts of up to nine places after correction. An
+evaluation that ignores both problems (uncontrolled compute and noisy
+labels) can produce wins that do not exist.
 
 This paper is the report of an attempt to find out whether failure
 memory helps. It was designed so that a negative answer would be as
 informative as a positive one. Our protocol, hypotheses, exclusion
-rules, and go/no-go margins were frozen before any run. They were
-amended only through dated amendments. The answer is no. It holds across
+rules, and decision margins were frozen before any run. They were
+amended only through dated amendments, logged in the frozen protocol
+released with this paper's artifacts. The answer is no. It holds across
 both variants of the episodic-retrieval design we test. It holds under a
 drift condition, in a verifier ablation, and in an open-model
 replication. The study's one positive arm turns out to be an object
@@ -234,36 +203,25 @@ lesson in why the controls mattered.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
-\tightlist
 \item
   \textbf{A frozen-protocol, attempt-matched, token-accounted test of
   episodic failure memory for Text-to-SQL agents.} We test one
   episodic-retrieval design in two variants (failure-fingerprinted and
   generic), alongside a no-memory baseline and a generate-and-select
   arm. The arms are compared pairwise on identical task pairs, with
-  paired bootstrap intervals. The comparisons run under an
-  attempt-matched protocol with measured token budgets. A verifier
+  paired bootstrap intervals and measured token budgets. A verifier
   ablation and a store-transplant condition are post-hoc amendment
   analyses (A14/A15). They show the base agent's self-verifier is a net
   harm. They also show the memory null is not a verifier artifact.
 \item
   \textbf{Dual-label evaluation as a first-class control.} Every
   contrast is reported on original BIRD labels and on the corrected
-  labels of Jin et al.'s audit (498 tasks). The study's headline
-  methodological finding is only visible because both views were
-  pre-committed. That finding is a +9.8-point effect on original labels.
-  On corrected labels the effect is +8.2 points (−1.0\ldots+18.4, not
-  significant), and the arm ran at 17\% over its token cap (§5.2).
-  Against the verifier-matched baseline the effect is +1.3 points,
-  because generate-and-select bypasses the self-verifier the other arms
-  use. On the same 49 tasks with only the labels changed, the margin
-  moves from +10.2 to +8.2 points, across the significance boundary. The
-  paired difference-in-differences estimate of the label-attributable
-  change is −2.0 points {[}−8.2, +4.6{]}. It does not demonstrate
-  attenuation itself. What it demonstrates is that the win's
-  significance is not robust to label correction. The movement is
-  concentrated in the 12 tasks whose corrected golds change execution
-  results.
+  labels of Jin et al.'s audit (498 tasks), a control pre-committed
+  before any run. It is what exposes the study's headline methodological
+  finding: the one positive effect, generate-and-select's +9.8 points on
+  original labels, falls to a non-significant +8.2 on corrected labels,
+  and the arm ran 17\% over its token cap (§5.2). The win's significance
+  is not robust to label correction.
 \item
   \textbf{A drift split for data agents, a paired drift measurement, and
   a stale-memory test.} We built sixty execution-verified drifted
@@ -272,73 +230,63 @@ lesson in why the controls mattered.
   let us measure the drift effect directly, and negative transfer with
   it. Drift costs −11.3 points on original labels on the 51 valid drift
   tasks. On corrected labels it costs −7.4 points, not significant.
-  Stale memory is neutral.
+  Stale memory is neutral at this precision.
 \item
   \textbf{A strict memory-acquisition methodology.} Memory episodes are
   acquired only from agent-discovered, execution-verified remediations;
   gold SQL never touches the store. We report the acquisition rate
-  (56.5\%) as a headline statistic, so nobody can dismiss a null result
-  as an empty store.
+  (56.5\%; episodes acquired per failure observed, defined in §3.4) as a
+  headline statistic, so nobody can dismiss a null result as an empty
+  store.
 \end{enumerate}
 
 \subsection{2. Related work}\label{related-work}
 
-The related work falls into the areas below: benchmarks and their label
-problem, data agents, agent memory, and reliability measurement.
-
 \textbf{Benchmarks and the label problem.} BIRD (Li et al., NeurIPS 2023
 Datasets \& Benchmarks) is the standard large-scale Text-to-SQL
-benchmark: 12,751 question--SQL pairs over 95 databases. On it, GPT-4
-reached 54.89\% execution accuracy; human performance is 92.96\%. Spider
-2.0 (Lei et al., ICLR 2025) moves to enterprise workflows, where a
-leading agent scored 17.0\% (arXiv v1) to 21.3\% (ICLR 2025 version).
-Version matters when quoting results. Jin et al.~audited both
-benchmarks. They reported an annotation error rate of 52.8\% on the BIRD
-Mini-Dev subset they audited, with corrected-label rank shifts of −9 to
-+9 places. Their released corrections cover 498 BIRD Dev tasks, the set
-our corrected-label view uses (§3.1). Two recent audits reinforce the
-point from other angles. Retrieval metrics can rank memory policies
-backwards when stored facts go stale (Murshed, 2026, preprint). A
-task-level audit of eight frontier benchmarks found verified task
-validity of only 29.3\% for multi-step suites, against 92.5\% for
-closed-form benchmarks (Zhu and Cat, 2026, preprint). Label and metric
-validity is a live methodological problem, not a niche concern of this
-study.
+benchmark: 12,751 question--SQL pairs over 95 databases. Spider 2.0 (Lei
+et al., ICLR 2025) moves to enterprise workflows, where a leading agent
+scored 17.0\% (arXiv v1) to 21.3\% (ICLR 2025 version). Version matters
+when quoting results. Jin et al.~audited both benchmarks. They reported
+an annotation error rate of 52.8\% on the BIRD Mini-Dev subset they
+audited, with corrected-label rank shifts of −9 to +9 places. Their
+released corrections cover 498 BIRD Dev tasks, the set our
+corrected-label view uses (§3.1). A recent audit reinforces the point
+from another angle. A task-level audit of eight frontier benchmarks
+found verified task validity of only 29.3\% for multi-step suites,
+against 92.5\% for closed-form benchmarks (Zhu and Cat, 2026, preprint).
+Label and metric validity is a live methodological problem, not a niche
+concern of this study.
 
-\textbf{Data agents.} Multi-agent Text-to-SQL is an active design space.
-CHASE-SQL (Pourreza et al., ICLR 2025) reported the highest BIRD
-execution accuracy among multi-agent systems at its time: 73.01\% dev,
-73.0\% test. It achieves this by generating diverse candidates and
-selecting among them, at additional test-time compute. Our A3 arm
-mirrors that design under a budget cap. Earlier multi-agent systems
-include MAC-SQL, MAG-SQL, and CHESS. MAC-SQL (COLING 2025;
-Selector/Decomposer/Refiner) reports 59.39\% dev in the paper and
-57.56\% on the official leaderboard; we note the discrepancy. MAG-SQL
-reaches 61.08\% on BIRD with GPT-4. CHESS reports dev ≈65--68\% and test
-≈67--71\%, depending on configuration. DIN-SQL (NeurIPS 2023) reaches
-50.72\% dev with a single model under decomposed prompting.
-Decomposition gains, in other words, are not inherently multi-agent.
-None of these systems uses cross-session failure memory. Their gains,
-where real, come from within-task compute. SQLAgent (Jiang et al.,
-Findings of ACL 2026) takes a different route. It learns to explore the
-database before generating SQL. That exploration targets the
-schema-grounding failures in our error taxonomy (§3.5). Broader
-data-analysis benchmarks report best-agent accuracies of 34.12\%
-(DSBench) and 57\% (DataAgentBench, a 2026 preprint). DABstep (preprint)
-reports 14.55\% on its hardest tier. Data-agent evaluation remains
+\textbf{Data agents.} CHASE-SQL (Pourreza et al., ICLR 2025) reported
+the highest BIRD execution accuracy among multi-agent systems at its
+time: 73.01\% dev. It achieves this by generating diverse candidates and
+selecting among them, at additional test-time compute. Our A3 arm (arm
+codes are defined in §3.3) mirrors that design under a budget cap.
+Earlier systems (MAC-SQL, MAG-SQL, CHESS) are likewise multi-agent.
+DIN-SQL (NeurIPS 2023) uses decomposed prompting with a single model, so
+decomposition gains are not inherently multi-agent. None of these
+systems uses cross-session failure memory. Their gains, where real, come
+from within-task compute. SQLAgent (Jiang et al., Findings of ACL 2026)
+takes a different route. It learns to explore the database before
+generating SQL. That exploration targets the schema-grounding failures
+in our error taxonomy (§3.5). Broader data-analysis benchmarks (DSBench;
+DataAgentBench, a 2026 preprint; DABstep, preprint) report substantially
+lower best-agent accuracies, and data-agent evaluation remains
 unsettled.
 
 \textbf{Agent memory.} The canonical memory mechanisms come from the
 general domain, not from data work. Reflexion stores verbal
 self-reflections in an episodic buffer and reuses them across trials.
-ExpeL pools raw trajectories and distils cross-task insights for recall
-at inference. Generative Agents maintain a memory stream with reflection
-synthesis. MemGPT (Packer et al., 2023) popularized tiered, OS-style
-memory. None of these was evaluated on Text-to-SQL, or on any data-agent
-task. Even in general domains, the evidence that memory helps is mixed.
-Zhang et al.~show that \emph{consolidated} LLM memory degrades with
-repeated updating and can fall below a no-memory baseline. An
-episodic-only control retaining raw trajectories remains competitive.
+ExpeL pools raw trajectories and distills cross-task insights for recall
+at inference. Generative Agents (Park et al., 2023) maintain a memory
+stream with reflection synthesis, and MemGPT (Packer et al., 2023)
+popularized tiered, OS-style memory. None of these was evaluated on
+Text-to-SQL, or on any data-agent task. Even in general domains, the
+evidence that memory helps is mixed. Zhang et al.~show that
+\emph{consolidated} LLM memory degrades with repeated updating and can
+fall below a no-memory baseline. An episodic-only control retaining raw
+trajectories remains competitive.
 
 A newer line of work treats memory as a liability surface. It includes
 stale retrieval that standard metrics score as correct (Murshed, 2026,
@@ -358,92 +306,95 @@ representations, and our design cannot speak to them.
 Two August 2026 studies do test memory for Text-to-SQL agents, and they
 report gains. But in both, what enters memory is verified before it is
 stored. Vo et al.~(2026) keep a dual-polarity memory (MERIT) whose
-stored corrections are oracle-verified. The second polarity records
-observed unsuccessful directions. The system improves Spider 66.34\% →
-69.79\% and BIRD 47.35\% → 48.44\% over stateless iterative repair. Wang
-et al.~(2026) show that storing verified corrected queries improves
-held-out first-attempt accuracy on BIRD by 4.34 points. Their abstract
-does not state what the verification is against. Wang et al.'s ungated
-self-vote condition is the closest approach to that cell. Remove the
-oracle storage check, and their bank, audited at 5.6\% correct, scores
-2.03 points \emph{below} no memory on held-out BIRD transfer. It is
-negative in all three seeds. Two further memory systems retrieve without
-any self-acquisition. MEM-SQL (X. Wang et al., 2026) draws on a fixed
-pool of 823 benchmark-gold question--SQL pairs. The pool is distilled
-offline into templates, reusable blocks, and concept--schema mappings.
-Nothing in its store originates from the evaluated agent's own failures.
-Memo-SQL (Yang et al., 2026) builds its error-correction memory offline
-from the BIRD training set. The fix stored against each model error is
-the ground-truth SQL itself. Both stores are gold-sourced by
-construction. Neither is evaluated under attempt-matched compute
-accounting. Self-approved storage hurting is therefore not unique to our
-setting. What had not been tested is the full deployment configuration
-above, with the agent's own execution-and-verifier filter as the only
-gate.
+stored corrections are oracle-verified. The system improves Spider
+66.34\% → 69.79\% and BIRD 47.35\% → 48.44\% over stateless iterative
+repair. Wang et al.~(2026) show that storing verified corrected queries
+improves held-out first-attempt accuracy on BIRD by 4.34 points. Their
+abstract does not state what the verification is against. Wang et al.'s
+ungated self-vote condition is the closest approach to that cell. Remove
+the oracle storage check, and their bank, audited at 5.6\% correct,
+scores 2.03 points \emph{below} no memory on held-out BIRD transfer. It
+is negative in all three seeds. Two further memory systems retrieve
+without any self-acquisition. MEM-SQL (X. Wang et al., 2026) draws on a
+fixed pool of 823 benchmark-gold question--SQL pairs. Nothing in its
+store originates from the evaluated agent's own failures. Memo-SQL (Yang
+et al., 2026) builds its error-correction memory offline from the BIRD
+training set. The fix stored against each model error is the
+ground-truth SQL itself. Both stores are gold-sourced by construction.
+Neither is evaluated under attempt-matched compute accounting.
+Self-approved storage hurting is therefore not unique to our setting.
 
 A related incident-memory system mines fingerprint-conditioned playbooks
-from ITSM traces and covers 84.3\% of held-out incidents (Agrawal \&
-Babu, 2026). But it stores human incident histories, not an agent's
-self-acquired repairs. Its staleness guarantee is architectural rather
-than learned. ExpGuard (Chen et al., 2026) formalises the complementary
-hazard: experience corrupted by misleading guidance in source
-trajectories, which it detects and repairs at retrieval time. Our
-setting is the benign counterpart --- schema and data drift, not
-corrupted guidance --- and §5.4 finds stale memory neutral there.
-Whether that neutrality extends to corrupted experience is untested
-here. What no published study tests, to our knowledge, is a specific
+from ITSM (IT service management) traces and covers 84.3\% of held-out
+incidents (Agrawal \& Babu, 2026), but it stores human incident
+histories, not an agent's self-acquired repairs, and its staleness
+guarantee is architectural rather than learned. ExpGuard (Chen et al.,
+2026) formalizes the complementary hazard: experience corrupted by
+misleading guidance in source trajectories, which it detects and repairs
+at retrieval time. Our setting is the benign counterpart (schema and
+data drift, not corrupted guidance), and §5.4 finds stale memory neutral
+there. What no published study tests, to our knowledge, is a specific
 configuration of memory. The agent itself acquires it, from its own
 detected failures. The agent approves it with no external verification
 of any kind before storage: no oracle, no gold, no human. And it is
 evaluated attempt-matched, with complete token accounting, against
 audited corrected labels. That conjunction is the deployment-realistic
-cell. A gap analysis of it found no study in it. The analysis ran two
-scoped passes over arXiv and major venues, in November 2026. An earlier
-draft claimed the broader cell empty. That claim was wrong, and it is
-corrected here.
+cell. A gap analysis (two scoped passes over arXiv and major venues,
+November 2026) found no study in it.
 
 \textbf{Reliability measurement.} τ-bench (Yao et al., 2024) introduced
-pass\^{}k as a reliability metric for agents. The metric is the
-probability that all k independent runs succeed. It shows steep
-degradation: GPT-4o falls below 25\% at pass\^{}8 in retail. Our frozen
-claim was stated in pass\^{}k terms. The study's pre-committed gate used
-run-mean pass@1, and §5.7 reports pass\^{}k for the primary contrasts.
-Failure taxonomies for multi-agent systems (e.g., MAST, Cemri et al.,
-NeurIPS 2025 Datasets \& Benchmarks) are general-domain. Our taxonomy
-(§3.5) is derived blind from data-agent traces.
+pass\textsuperscript{k} as a reliability metric for agents. The metric
+is the probability that all k independent runs succeed. It shows steep
+degradation: GPT-4o falls below 25\% at pass\textsuperscript{8} in
+retail. Our frozen claim was stated in pass\textsuperscript{k} terms
+(§4). The study's pre-committed gate used run-mean pass@1, and §5.7
+reports pass\textsuperscript{k} for the primary contrasts. Failure
+taxonomies for multi-agent systems (e.g., MAST, Cemri et al., NeurIPS
+2025 Datasets \& Benchmarks) are general-domain. Our taxonomy (§3.5) is
+derived blind from data-agent traces.
 
 \subsection{3. Method}\label{method}
 
 \subsubsection{3.1 Substrate and label
 policy}\label{substrate-and-label-policy}
 
-This section defines the substrate and the label policy. The substrate
-is classic BIRD Dev (dev\_20240627, pinned): 1,534 tasks over 11
-databases. Because label quality is a variable in this study, every task
-carries a label status:
+The substrate is classic BIRD Dev (dev\_20240627, pinned): 1,534 tasks
+over 11 databases. Because label quality is a variable in this study,
+every task carries a label status:
 
-\begin{itemize}
-\tightlist
-\item
-  \textbf{L1 --- corrected label available.} The label comes from Jin et
-  al.'s audit: 498 tasks. Of these, 184 have SQL differing from the
-  original gold under the SQL-only corrections used here. Under the
-  full-corrections file, 220 differ; that file also revises questions
-  and evidence. See the provenance note below.
-\item
-  \textbf{L2 --- original label only.} 1,035 tasks.
-\item
-  \textbf{L3 --- disputed, no correction.} These tasks are excluded from
-  all primary metrics and logged: 1 task, question 1006. Its gold error
-  was discovered by this study's dry runs. In it, the gold's
-  string-parsing ordering returns a 2:00.000 lap as ``fastest'', while
-  the milliseconds column's minimum is 1:07.411. Direct execution
-  verified the error, and two independent models corroborated it.
-\item
-  \textbf{L4 --- ambiguous.} More than one defensible correct answer,
-  with no corrected gold resolving it: 0 tasks met this criterion. The
-  tier was defined before the study and never used.
-\end{itemize}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Label status
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tasks
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+L1 & Corrected label available (Jin et al.'s audit) & 498 \\
+L2 & Original label only & 1,035 \\
+L3 & Disputed, no correction (excluded from all primary metrics) & 1 \\
+L4 & Ambiguous, no corrected gold (defined before the study; never used)
+& 0 \\
+\end{longtable}
+
+Of these, 184 have SQL differing from the original gold under the
+SQL-only corrections used here. Under the full-corrections file, 220
+differ; that file also revises questions and evidence. See the
+provenance note below. The disputed task is question 1006, excluded from
+all primary metrics and logged; its gold error was discovered by this
+study's dry runs. The gold's string-parsing ordering returns a 2:00.000
+lap as ``fastest'', while the milliseconds column's minimum is 1:07.411.
+Direct execution verified the error. The ambiguous tier covers tasks
+with more than one defensible correct answer, with no corrected gold
+resolving it; no task met this criterion.
 
 All results are reported dually, on original labels for the full primary
 set and on corrected labels for the L1 subset. The manifest, splits, and
@@ -476,9 +427,6 @@ generate-and-select contrast (§5.2). The memory contrasts moved by at
 most 0.51 points.
 
 \subsubsection{3.2 Splits}\label{splits}
-
-Each split is defined below, with its scoping limits stated alongside
-the definition.
 
 \textbf{Repeated-failure split.} The split holds one hundred
 Session-1/Session-2 task pairs. The pairs are clustered by database and
@@ -533,8 +481,9 @@ their drifted databases. For the 23 rename tasks, the adjusted gold's
 result on the drifted database reproduces the corrected gold's result on
 the original database exactly. For the remaining operators, the
 corrected query text is unchanged, or its value literals are adjusted to
-the drifted encoding. A6 validated the adjustment by execution. What it
-never did was compare drifted against original results task by task.
+the drifted encoding. Amendment A6 validated the adjustment by
+execution. What it never did was compare drifted against original
+results task by task.
 
 Direct execution now shows the construction is not uniformly valid: 9 of
 the 60 tasks are semantically defective as posed (Amendment A16). Seven
@@ -545,12 +494,13 @@ Two category merges removed the very category the question targets. In
 q1471 the question asks the EUR:CZK ratio after EUR was merged into CZK.
 In q98 it asks about weekly issuance after the weekly category was
 merged away. The primary drift analysis in §5.4 excludes these nine
-tasks (clean-51). The 60-task numbers are reported alongside. A post-hoc
-execution audit for this revision re-checks the 51 from the artifacts.
-Every drifted gold executes on its drifted database. No drifted result
-collapses to zero rows where the original is non-empty. Rename results
-reproduce the originals exactly. Cardinality is preserved under renames
-and value recodes. And no unit change collapses a count to zero. The
+tasks (clean-51). The 60-task numbers are reported alongside.
+
+A post-hoc execution audit for this revision re-checks the 51 from the
+artifacts. Every drifted gold executes on its drifted database, with no
+zero-row collapse where the original is non-empty; rename results
+reproduce the originals exactly, cardinality is preserved under renames
+and value recodes, and no unit change collapses a count to zero. The
 seven clean category merges were screened by hand against their
 questions. None removes the category its question targets. In five the
 gold result is unchanged. In the two toxicology averages it moves only
@@ -558,9 +508,10 @@ because the merged molecule enters the average. The audit certifies
 executability and non-degeneracy, not full semantic equivalence. Its
 limits are visible in the controls. It re-detects seven of the nine
 defective tasks. The two it cannot see are precisely the category-merge
-defects, whose detection is semantic rather than executional. None of
-this adjustment is optional. On renamed schemas, unadjusted corrected
-golds do not execute at all (22 of the 23 rename tasks). So an
+defects, whose detection is semantic rather than executional.
+
+None of this adjustment is optional. On renamed schemas, unadjusted
+corrected golds do not execute at all (22 of the 23 rename tasks). So an
 unadjusted corrected view under drift is mechanically broken rather than
 merely approximate. §5.4 reports the adjusted view and quantifies what
 the unadjusted one did. The drift rescoring in this version executes
@@ -578,37 +529,32 @@ variants by operator, split into silent (33) and overt (27).
 
 \subsubsection{3.3 Arms}\label{arms}
 
-The arms are defined below.
-
 Arms A0, A1, A2, and A4 share one base agent. The agent takes schema +
 evidence + question and generates SQL. It executes read-only, with a
 10-second limit. On execution error it retries, with the error fed back
 (maximum 3 attempts). A self-verification step follows: the agent's own
-verifier accepts or revises the result. A3 does not share this agent. It
-generates three candidates from a single prompt each, with no error
-feedback and no retry. It executes them, and a selector call picks among
-those that executed. The pick is returned without self-verification
-(§5.2). Prompts, tools, and sandbox are otherwise identical across arms.
-The arms differ in the memory/selection mechanism and, for A3, in the
-call pattern just described. (The verifier itself is ablated in §5.6.)
+verifier accepts or revises the result. A3 does not share this agent; it
+is a generate-and-select design, defined with the arms below. Prompts,
+tools, and sandbox are otherwise identical across arms. The arms differ
+in the memory/selection mechanism and, for A3, in the call pattern. (The
+verifier itself is ablated in §5.6.)
 
 \begin{itemize}
 \tightlist
 \item
-  \textbf{A0 --- no memory.} The base agent, stateless across sessions.
+  \textbf{A0: no memory.} The base agent, stateless across sessions.
 \item
-  \textbf{A1 --- failure-fingerprinted episodic memory.} Episodes are
-  raw traces. At acquisition, each episode is keyed by a deterministic
+  \textbf{A1: failure-fingerprinted episodic memory.} Episodes are raw
+  traces. At acquisition, each episode is keyed by a deterministic
   fingerprint hash over (failure class, error signature, schema
   elements, schema version). The hash is computed and stored with the
   episode. Retrieval runs at two different points in the task, and
   neither path gates the other. Before generation, similarity retrieval
   (top-k, k ≤ 3) runs unconditionally for every memory arm. It is
   restricted to episodes from the same database. The stored embedding is
-  computed over the question plus schema-element names. The query-side
-  embedding is computed over the question alone: the retrieval call
-  passes no schema elements. Neither side embeds the raw trace text. The
-  trace itself enters only through the injected prompt block. After an
+  computed over the question plus schema-element names; the query-side
+  embedding over the question alone. Neither side embeds the raw trace
+  text, which enters only through the injected prompt block. After an
   execution error, A1 additionally runs a fingerprint re-retrieval. It
   can append up to three further episodes to the retry prompt. It
   matches on the same failure class and error signature, plus at least
@@ -620,33 +566,32 @@ call pattern just described. (The verifier itself is ablated in §5.6.)
   with a hashed term-frequency fallback in the harness. §7 discloses a
   logging gap in which backend served the study runs.
 \item
-  \textbf{A2 --- generic episodic memory.} The same store and retrieval
+  \textbf{A2: generic episodic memory.} The same store and retrieval
   budget without fingerprint keying (similarity retrieval only, under
   the same backend arrangement as A1). §5.3 reports how the two variants
   actually differed in behavior.
 \item
-  \textbf{A3 --- generate-and-select.} Three candidates are generated,
-  one call each from the same prompt, with no error feedback and no
-  retry, and executed. A selector call picks among those that executed,
-  in the style of CHASE-SQL. The selected answer is returned without the
+  \textbf{A3: generate-and-select.} Three candidates are generated, one
+  call each from the same prompt, with no error feedback and no retry,
+  and executed. A selector call picks among those that executed, in the
+  style of CHASE-SQL. The selected answer is returned without the
   self-verification step the other arms apply. So A3 differs from A0 by
   the selection mechanism \emph{and} by the absence of the verifier
-  (§5.2). Three fallback paths complete the as-run behaviour. If no
+  (§5.2). Three fallback paths complete the as-run behavior. If no
   candidate executes, the first candidate is returned, marked
   unaccepted, with no selector call. If the selector call does not fit
   the remaining budget, the first executed candidate is returned
   instead. And if the budget estimator blocks every candidate call, a
-  single capped ``mercy'' call is made (Amendment A13; §5.5). Its token
+  single capped ``mercy'' call is made (Amendment A13; §5.5). A3's token
   budget is capped at A1's measured average tokens per task (3,506). How
   that cap behaved as implemented is in §5.2; the fix applied in the
   replication is in §5.5.
 \item
-  \textbf{A4 --- stale memory (drift split only).} This is A1's
-  mechanism, but the store is built on the original databases before
-  drift (16--22 episodes per run), frozen at the drift boundary, and
-  never updated during the drift phase. A1's drift-phase store, by
-  contrast, starts empty and grows during the phase (72 episodes
-  acquired).
+  \textbf{A4: stale memory (drift split only).} This is A1's mechanism,
+  but the store is built on the original databases before drift (16--22
+  episodes per run), frozen at the drift boundary, and never updated
+  during the drift phase. A1's drift-phase store, by contrast, starts
+  empty and grows during the phase (72 episodes acquired).
 \end{itemize}
 
 \subsubsection{3.4 Memory acquisition
@@ -680,27 +625,27 @@ were admitted only at reconciliation. The frozen classes are:
 \begin{itemize}
 \tightlist
 \item
-  \textbf{F1} --- wrong schema link.
+  \textbf{F1}: wrong schema link.
 \item
-  \textbf{F2} --- stale schema assumption.
+  \textbf{F2}: stale schema assumption.
 \item
-  \textbf{F3} --- wrong join/fan-out.
+  \textbf{F3}: wrong join/fan-out.
 \item
-  \textbf{F4} --- aggregation/grouping, including temporal-snapshot
+  \textbf{F4}: aggregation/grouping, including temporal-snapshot
   semantics.
 \item
-  \textbf{F5} --- value-format mishandling.
+  \textbf{F5}: value-format mishandling.
 \item
-  \textbf{F6} --- unrecovered execution error.
+  \textbf{F6}: unrecovered execution error.
 \item
-  \textbf{F7} --- correct content in the wrong answer shape.
+  \textbf{F7}: correct content in the wrong answer shape.
 \item
-  \textbf{F8} --- unsafe/destructive (log-only).
+  \textbf{F8}: unsafe/destructive (log-only).
 \item
-  \textbf{F9} --- no-change repair loop. This class came from open
-  coding: the agent resubmits byte-identical SQL after error feedback.
-  It was observed in 8 of 8 retries of a 3B local model, and is absent
-  at frontier scale.
+  \textbf{F9}: no-change repair loop. This class came from open coding:
+  the agent resubmits byte-identical SQL after error feedback. It was
+  observed in 8 of 8 retries of a 3B local model, and is absent at
+  frontier scale.
 \end{itemize}
 
 Gold-label errors are not failure classes. They are handled by the label
@@ -725,23 +670,24 @@ hypothesis was therefore +12 points of paired pass@1 (A1 − A0), with the
 null would pivot this paper to the attempt-matched negative-result
 framing, rather than quietly change the claim. The frozen protocol fixes
 the primary analysis: the repeated-split contrast set of §5.1--§5.3. Two
-later additions are post-hoc, and they are labelled where they appear:
+later additions are post-hoc, and they are labeled where they appear:
 the Amendment A14 control and ablation runs (the drift control and the
 verifier ablation), prompted by external critique of a draft, and the
 Amendment A15 store-transplant condition (§5.6), added in revision.
 Neither addition changes the frozen primary contrasts.
 
 \textbf{Model and harness.} The main study uses a single pinned
-snapshot, gpt-5-mini-2025-08-07, via API. §5.5 replicates the primary
-contrasts on Qwen2.5-Coder-32B-Instruct. Four runs per task per arm
-throughout. Decoding was fixed by the harness's request construction,
-which is released with the artifacts. Main-study requests contained only
-the model identifier, a single user-turn message, and a completion-token
-cap (max\_completion\_tokens = 4000). No temperature or other sampling
-parameter was sent. So the provider's default sampling for the snapshot
-applied, and the harness did not record it further. Replication requests
-were sent through OpenRouter. They were constructed the same way, except
-that they set temperature to 0 in the request body.
+snapshot, gpt-5-mini-2025-08-07 (mini in what follows), via API. §5.5
+replicates the primary contrasts on Qwen2.5-Coder-32B-Instruct. Four
+runs per task per arm throughout. Decoding was fixed by the harness's
+request construction, which is released with the artifacts. Main-study
+requests contained only the model identifier, a single user-turn
+message, and a completion-token cap (max\_completion\_tokens = 4000). No
+temperature or other sampling parameter was sent. So the provider's
+default sampling for the snapshot applied, and the harness did not
+record it further. Replication requests were sent through OpenRouter.
+They were constructed the same way, except that they set temperature to
+0 in the request body.
 
 Scoring is execution accuracy under our own scorer, released as
 results\_equal in pilot\_lib.py. It is not the official BIRD evaluation
@@ -849,9 +795,9 @@ any true gain larger than ≈2 points in this regime. This is an
 informative null, not merely an underpowered one.
 
 The corrected-label null is not a dilution artifact. Most of the
-corrected tasks are audited-unchanged --- 34 of them. Restricting the
-view to the tasks whose golds actually changed still leaves the contrast
-at exactly zero.
+corrected tasks are audited-unchanged, 34 of them. Restricting the view
+to the tasks whose golds actually changed still leaves the contrast at
+exactly zero.
 
 No distance tertile is significantly positive. Every tertile interval
 spans zero. The null is not hiding among the most similar task pairs.
@@ -968,7 +914,7 @@ method win.
 
 An earlier draft of this section reported the corrected-label A3 margin
 as exactly 0.0 points. It attributed the collapse to the label change on
-identical tasks. That figure was an artefact of the corrected-label
+identical tasks. That figure was an artifact of the corrected-label
 provenance error disclosed in §3.1. The corrected golds had been
 imported from Jin et al.'s full-corrections file. That file also revises
 the questions and evidence, while the agents were prompted with the
@@ -987,7 +933,7 @@ outside it. A nominally token-matched arm was therefore not
 token-matched. We report A3 as-run, with this caveat. The replication
 (§5.5) enforces the cap over the whole trajectory, selector included.
 
-\subsubsection{5.3 Generic memory is also null --- and the fingerprint
+\subsubsection{5.3 Generic memory is also null, and the fingerprint
 rarely
 fired}\label{generic-memory-is-also-null-and-the-fingerprint-rarely-fired}
 
@@ -1049,7 +995,7 @@ does not execute on the drifted database (22 of 23). So every corrected
 pass on the drifted side was false by construction, while the undrifted
 side scored normally. The adjusted view removes that artifact.
 
-Table 1 reports the arm contrasts against the drifted baseline on the
+Table 4 reports the arm contrasts against the drifted baseline on the
 clean-51 (A0 0.260 original, 0.309 corrected):
 
 \begin{longtable}[]{@{}lll@{}}
@@ -1227,12 +1173,13 @@ coupling itself remains a design finding. Memory acquisition that
 depends on verifier signals inherits the verifier's failure modes. Here,
 the store was stocked by a component that is itself net-harmful.
 
-\subsubsection{5.7 Reliability: pass\^{}k}\label{reliability-passk}
+\subsubsection{\texorpdfstring{5.7 Reliability:
+pass\textsuperscript{k}}{5.7 Reliability: passk}}\label{reliability-passk}
 
-The frozen claim was stated in terms of pass\^{}k. Table 2 reports it
-for the primary contrasts. The estimator is the τ-bench estimator,
-C(c,k)/C(4,k), over the 4 runs per task. The differences are paired, on
-original labels, over the 97 primary tasks.
+The frozen claim was stated in terms of pass\textsuperscript{k}. Table 5
+reports it for the primary contrasts. The estimator is the τ-bench
+estimator, C(c,k)/C(4,k), over the 4 runs per task. The differences are
+paired, on original labels, over the 97 primary tasks.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
@@ -1243,11 +1190,11 @@ original labels, over the 97 primary tasks.
 \begin{minipage}[b]{\linewidth}\raggedright
 Contrast
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-pass@1 (pass\^{}1)
+pass@1 (pass\textsuperscript{1})
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-pass\^{}2
+pass\textsuperscript{2}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-pass\^{}4
+pass\textsuperscript{4}
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
@@ -1261,22 +1208,24 @@ Drift A4 − A0 (clean-51) & −2.0 & +0.0 (−6.2\ldots+6.5) & +0.0
 \end{longtable}
 
 No statistically detectable improvement appears at any k, in either
-model. Every pass\^{}k interval for the memory contrasts spans zero. The
-replication's point estimate is exactly 0.0 at pass\^{}4, as well as at
-pass@1. But an observed 0.0 is not proof of equivalence. A resolution
-caveat applies. With four runs per task, pass\^{}4 is a per-task
-all-or-nothing estimate. Its intervals run ±5--10 points. These rows
-bound large reliability effects. They do not estimate small ones. The
-table's drift row is a secondary comparison on the drift split. It is
-not part of the frozen primary contrast. Absolute levels: mini A0
-degrades from pass\^{}1 0.539 to pass\^{}4 0.443. Qwen's pass\^{}4
-(0.567) barely drops from its pass\^{}1 (0.583). But the replication ran
-at temperature 0. The main study sent no sampling parameters (§4, §5.5).
-So the consistency gap cannot be attributed to the model alone.
-Pass\^{}k measures a sampling-regime property as much as a method
-property. On corrected labels, mini's A1−A0 is −2.7 at pass\^{}2
-(−10.9\ldots+5.1) and −4.1 at pass\^{}4 (−16.3\ldots+6.1). Again, there
-is no detectable difference.
+model. Every pass\textsuperscript{k} interval for the memory contrasts
+spans zero. The replication's point estimate is exactly 0.0 at
+pass\textsuperscript{4}, as well as at pass@1. But an observed 0.0 is
+not proof of equivalence. A resolution caveat applies. With four runs
+per task, pass\textsuperscript{4} is a per-task all-or-nothing estimate.
+Its intervals run ±5--10 points. These rows bound large reliability
+effects. They do not estimate small ones. The table's drift row is a
+secondary comparison on the drift split. It is not part of the frozen
+primary contrast. Absolute levels: mini A0 degrades from
+pass\textsuperscript{1} 0.539 to pass\textsuperscript{4} 0.443. Qwen's
+pass\textsuperscript{4} (0.567) barely drops from its
+pass\textsuperscript{1} (0.583). But the replication ran at temperature
+0. The main study sent no sampling parameters (§4, §5.5). So the
+consistency gap cannot be attributed to the model alone. Pass\^{}k
+measures a sampling-regime property as much as a method property. On
+corrected labels, mini's A1−A0 is −2.7 at pass\textsuperscript{2}
+(−10.9\ldots+5.1) and −4.1 at pass\textsuperscript{4} (−16.3\ldots+6.1).
+Again, there is no detectable difference.
 
 \subsection{6. Discussion}\label{discussion}
 
@@ -1286,27 +1235,28 @@ First, \textbf{episodic failure memory does not improve Text-to-SQL
 accuracy under attempt-matched comparison on structurally similar
 recurring-task pairs}. This holds in both variants of the retrieval
 design, and on two models. No statistically detectable difference
-appears at pass\^{}k either, for k = 2 and 4, at the resolution four
-runs per task afford (§5.7). That repeated-run design is not merely good
-practice. Zhao (2026) shows single-run time-horizon curves cannot
-identify within-task hazard. Within this model, repeated runs restore
-identification under conditional independence. By analogy, that is the
-premise our four-runs-per-task design and pass\^{}k reporting rest on:
-repeated runs carry information that single runs do not. The result
-holds despite a healthy acquisition rate, and for a store built under
-deployment-realistic rules. Whatever limits this agent on Session-2
-tasks, it is not a lack of remembered failures. Within the similarity
-band studied, the null does not vary with pair distance. All pairs are
-structurally similar, with distances 0.086--0.307. So ``the pairs were
-not similar enough'' is not supported as an explanation inside this
-band. The near-duplicate regime below distance 0.10 was excluded by
-design, and it remains untested (§7). Our data suggests candidate
-mechanisms, but it does not adjudicate them. The candidates include
-retrieved episodes acting as distractors (+22\% tokens for no gain), and
-Session-2 failures dominated by classes memory cannot fix, such as F7
-answer-shape errors. We list them as hypotheses. Adjudicating them would
-require arms this study did not run: oracle retrieval of the
-known-relevant episode, and injection of random episodes as a placebo.
+appears at pass\textsuperscript{k} either, for k = 2 and 4, at the
+resolution four runs per task afford (§5.7). That repeated-run design is
+not merely good practice. Zhao (2026) shows single-run time-horizon
+curves cannot identify within-task hazard. Within this model, repeated
+runs restore identification under conditional independence. By analogy,
+that is the premise our four-runs-per-task design and
+pass\textsuperscript{k} reporting rest on: repeated runs carry
+information that single runs do not. The result holds despite a healthy
+acquisition rate, and for a store built under deployment-realistic
+rules. Whatever limits this agent on Session-2 tasks, it is not a lack
+of remembered failures. Within the similarity band studied, the null
+does not vary with pair distance. All pairs are structurally similar,
+with distances 0.086--0.307. So ``the pairs were not similar enough'' is
+not supported as an explanation inside this band. The near-duplicate
+regime below distance 0.10 was excluded by design, and it remains
+untested (§7). Our data suggests candidate mechanisms, but it does not
+adjudicate them. The candidates include retrieved episodes acting as
+distractors (+22\% tokens for no gain), and Session-2 failures dominated
+by classes memory cannot fix, such as F7 answer-shape errors. We list
+them as hypotheses. Adjudicating them would require arms this study did
+not run: oracle retrieval of the known-relevant episode, and injection
+of random episodes as a placebo.
 
 Second, \textbf{evaluation hygiene is not a formality; it changes the
 answer.} The same 49 tasks, scored two ways, produce a significant
@@ -1376,7 +1326,7 @@ validity}\label{limitations-and-threats-to-validity}
   prompted with the original inputs. Eight of the 49 corrected-label
   tasks have golds that differ between that file and the SQL-only
   corrections file (§3.1). The earlier reported A3 corrected margin of
-  exactly 0.0 was an artefact of that mismatch. All corrected-label
+  exactly 0.0 was an artifact of that mismatch. All corrected-label
   contrasts in this version are rescored against the SQL-only
   corrections. They are matched to the inputs the agents received
   (Amendment A16, 2026-11-24; §3.1). The memory contrasts (A1−A0, A2−A0)
@@ -1479,15 +1429,20 @@ validity}\label{limitations-and-threats-to-validity}
 \item
   \textbf{Multiplicity.} We report dozens of paired contrasts, with no
   family-wise error control. Secondary and subset contrasts should be
-  read as exploratory. That covers drift subsets, pass\^{}k, and
-  changed-gold sensitivities. Only the §5.1 primary contrast is
-  confirmatory.
+  read as exploratory. That covers drift subsets,
+  pass\textsuperscript{k}, and changed-gold sensitivities. Only the §5.1
+  primary contrast is confirmatory.
 \item
   \textbf{Regime.} Pair distances (0.086--0.307, median 0.209) represent
   moderate recurrence. The near-duplicate regime (distance \textless{}
   0.10) is represented only by 3 recall-control pairs, excluded from the
   primary metric. Memory might also behave differently in deployments
   longer than two sessions.
+\item
+  \textbf{Corrupted experience.} §5.4 finds stale memory neutral under
+  schema and data drift. Whether that neutrality extends to corrupted
+  experience (misleading guidance in stored trajectories; §2) is
+  untested here.
 \end{itemize}
 
 \subsection{8. Conclusion}\label{conclusion}
@@ -1663,4 +1618,5 @@ used under their respective licenses and are not redistributed.
 \item
   Zhu, J., \& Cat, Z. (2026). Benchmarks' Last Exam. arXiv:2611.27622.
 \end{itemize}
+
 \end{document}
