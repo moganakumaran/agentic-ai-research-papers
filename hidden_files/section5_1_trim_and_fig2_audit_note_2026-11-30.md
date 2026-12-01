@@ -132,3 +132,63 @@ drift_spec.csv) shows exactly that: column rename 23 and type change 4 in overt 
 semantics 1 in silent blue (33 total); counts sum to 60 and match §3.2's operator
 counts (23/10/9/9/4/4/1). Caption and content agree; the in-figure title restates the
 caption, which is redundant but harmless. No defect.
+
+---
+
+## Addendum (2026-11-30, later) — PVLDB Figure 2 placement fix attempt: include-setting sweep
+
+Mohan approved fixing the PVLDB Figure 2 placement. A full include-setting sweep
+was run (TinyTeX pdflatex -> bibtex -> pdflatex x2 per setting; rendered size
+measured with pdfimages; refs page = page carrying the REFERENCES heading).
+The generator's fonts are 9.5 pt panel headers / 9 pt row labels / 8.5 pt value
+annotations / 8 pt GO label on an 8.6 in-wide canvas, so effective type scales
+linearly with rendered width (type_pt x W / 8.6). Baseline for comparison:
+committed main.pdf = 12 pp, refs begin p. 11, Figure 2 on p. 7.
+
+| Include setting | Rendered W x H | Eff. type (8-9.5 pt text) | Pages | Refs begin | Notes |
+|---|---|---|---|---|---|
+| width=\textwidth, height=0.38\textheight, keepaspectratio (committed) | 2.33 x 3.29 in | ~2.3-2.6 pt | 12 | p. 11 | height cap binds; illegible |
+| height=0.40\textheight | 2.45 x 3.46 in | ~2.4-2.7 pt | 12 | p. 11 | |
+| height=0.45\textheight | 2.76 x 3.90 in | ~2.7-3.1 pt | 12 | p. 11 | largest 12-page setting found |
+| height=0.50\textheight | 3.07 x 4.33 in | ~3.0-3.4 pt | 13 | p. 11 | p. 13 holds only ~155 words (Appendix A tail) |
+| height=0.60\textheight | 3.68 x 5.20 in | ~3.6-4.1 pt | 13 | p. 11 | |
+| height=0.65\textheight | 3.99 x 5.63 in | ~3.9-4.5 pt | 13 | p. 11 | |
+| height=0.70\textheight | 4.30 x 6.07 in | ~4.2-4.8 pt | 13 | p. 12 | |
+| height=0.85\textheight | 5.21 x 7.36 in | ~5.1-5.8 pt | 13 | p. 12 | legible, but +1 page and refs slip |
+| width=\textwidth (cap removed) | 6.99 x 9.87 in | ~6.8-7.7 pt | 13 | - | "Float too large for page by 133.7 pt"; figure deferred to p. 13 |
+
+**Conclusion: no include setting achieves legibility within the page budget.**
+The binding constraint is total volume, not float placement: the committed
+12-page paper has essentially no slack (p. 12 is full; the first overflow, at
+height=0.50\textheight, spills only ~155 words onto p. 13). The largest setting
+that preserves 12 pp / refs p. 11 is height=0.45\textheight -> 2.76 in wide,
+~3 pt effective type — still illegible. Note the goal's two thresholds are
+themselves slightly inconsistent for this plot: 4.5 in wide yields only
+~4.4-5.0 pt for the 8-8.5 pt annotations; a true 5.5 pt needs ~5.7-5.9 in
+rendered width (the arXiv build at 5.53 in gives ~5.5-6 pt). Every setting at
+or above ~5.2 in wide costs a 13th page and, from 0.70\textheight up, pushes
+REFERENCES to p. 12.
+
+**What a real fix requires (decision for Mohan; nothing applied):**
+1. Regenerate the plot in a wide, multi-column panel layout whose placed
+   height at width=\textwidth (7 in) stays <= ~3.9 in (the height the current
+   page budget can absorb, per the 0.45\textheight point), with fonts re-set
+   in absolute points for the 7 in canvas (~7-8.5 pt renders at face value).
+   That is an aspect flip from the current 0.71:1 (w:h) to >= ~1.8:1, e.g.
+   panels in a 2-column grid; row pitch and the -24...+27 axis fit, but it is
+   a genuine re-layout of the figure, not a re-render.
+2. Or accept ~5.2 in-wide placement (height=0.85\textheight) and find ~half a
+   page elsewhere — the paper goes to 13 pp as-is, which the 12-page PVLDB
+   limit does not allow without trims (out of scope here).
+3. Or split Figure 2 into two smaller figures placed at different points;
+   volume-neutral only if combined height stays within the same ~3.9 in
+   budget at legible font sizes, which again means re-set fonts/layout.
+
+**End state of this attempt:** main.tex and main.pdf restored byte-identical
+to the committed versions (git-clean); the sweep's builds were discarded.
+A fresh build of the committed tex was verified during the sweep: 12 pp,
+refs p. 11, Figure 2 p. 7 at 2.33 in, 0 em dashes in extracted text, 0
+undefined references. (Its extracted text differs from the committed main.pdf
+on pp. 3-12 solely by the five wording fixes of commit 60bbd1a plus reflow —
+the committed PDF was built 2026-12-01 02:10, before that commit, whose
+worker note already recorded "PDFs not rebuilt".)
