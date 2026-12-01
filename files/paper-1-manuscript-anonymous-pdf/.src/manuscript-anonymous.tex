@@ -1229,22 +1229,21 @@ not merely good practice. Zhao (2026) shows single-run time-horizon
 curves cannot identify within-task hazard. Within this model, repeated
 runs restore identification under conditional independence. By analogy,
 that is the premise our four-runs-per-task design and
-pass\textsuperscript{k} reporting rest on: repeated runs carry
-information that single runs do not. The result holds despite a healthy
-acquisition rate, and for a store built under deployment-realistic
-rules. Whatever limits this agent on Session-2 tasks, it is not a lack
-of remembered failures. Within the similarity band studied, the null
-does not vary with pair distance. All pairs are structurally similar,
-with distances 0.086--0.307. So ``the pairs were not similar enough'' is
-not supported as an explanation inside this band. The near-duplicate
-regime below distance 0.10 was excluded by design, and it remains
-untested (§7). Our data suggests candidate mechanisms, but it does not
-adjudicate them. The candidates include retrieved episodes acting as
-distractors (+22\% tokens for no gain), and Session-2 failures dominated
-by classes memory cannot fix, such as F7 answer-shape errors. We list
-them as hypotheses. Adjudicating them would require arms this study did
-not run: oracle retrieval of the known-relevant episode, and injection
-of random episodes as a placebo.
+pass\textsuperscript{k} reporting rest on. The result holds despite a
+healthy acquisition rate, and for a store built under
+deployment-realistic rules. Whatever limits this agent on Session-2
+tasks, it is not a lack of remembered failures. Within the similarity
+band studied, the null does not vary with pair distance. All pairs are
+structurally similar, with distances 0.086--0.307. So ``the pairs were
+not similar enough'' is not supported as an explanation inside this
+band. The near-duplicate regime below distance 0.10 was excluded by
+design, and it remains untested (§7). Our data suggests candidate
+mechanisms, but it does not adjudicate them. The candidates include
+retrieved episodes acting as distractors (+22\% tokens for no gain), and
+Session-2 failures dominated by classes memory cannot fix, such as F7
+answer-shape errors. We list them as hypotheses. Adjudicating them would
+require arms this study did not run: oracle retrieval of the
+known-relevant episode, and injection of random episodes as a placebo.
 
 Second, \textbf{evaluation hygiene is not a formality; it changes the
 answer.} The same 49 tasks, scored two ways, produce a significant
@@ -1259,7 +1258,7 @@ Label audits and whole-trajectory token accounting are load-bearing for
 agent evaluation claims. That includes, we note, claims made for memory
 systems evaluated without them. The verifier ablation adds a third
 hygiene item. A standard agent component, assumed beneficial, was worth
-−9 points until someone ablated it.
+about −9 points until someone ablated it.
 
 Third, \textbf{drift costs accuracy directly, and no stale-memory harm
 was observed at this scale.} Measured properly, drift costs −11.3 points
@@ -1269,10 +1268,9 @@ tasks, on the 51 valid drift tasks. On corrected labels, drift costs
 semantic change. It scores 0.0 points on the 24 clean silent tasks on
 original labels, and +1.0 corrected. This study ran no drift-detection
 or re-exploration arm. So it supports no ordering among remedies. What
-it measures is narrower. Drift itself costs about 11 points on original
-labels. And the pre-drift memory expected to poison post-drift behavior
-did not detectably do so. The intervals are wide enough that a small
-stale-memory harm remains possible.
+it measures is narrower. The pre-drift memory expected to poison
+post-drift behavior did not detectably do so. The intervals are wide
+enough that a small stale-memory harm remains possible.
 
 \subsection{7. Limitations and threats to
 validity}\label{limitations-and-threats-to-validity}
@@ -1303,9 +1301,7 @@ validity}\label{limitations-and-threats-to-validity}
   labels: from a significant +10.2 to a non-significant +8.2, on the
   same 49 tasks. Against the verifier-matched baseline it shrinks
   further. It is reported as not robust to label correction. It is not
-  reported as proof the original-label effect is spurious. The
-  changed-gold composition of the corrected subsets, and the
-  sensitivities computed on them, are reported in §3.1 and §5.
+  reported as proof the original-label effect is spurious.
 \item
   \textbf{Corrected-label provenance (Amendment A16).} An earlier
   version of this paper scored the corrected-label view against golds
@@ -1318,16 +1314,16 @@ validity}\label{limitations-and-threats-to-validity}
   contrasts in this version are rescored against the SQL-only
   corrections. They are matched to the inputs the agents received
   (Amendment A16, 2026-11-24; §3.1). The memory contrasts (A1−A0, A2−A0)
-  moved by at most 0.51 points under the rescoring. The A3 contrasts
-  moved more, as §5.2 reports. One contrast is sensitive to executor
-  wall-clock timeouts under load. The SQL-only A3−A0 margin turns on a
-  single task (q356, card\_games). Its gold and predictions take
-  \textasciitilde0.1 s of CPU. But they were interrupted by the
-  10-second wall-clock deadline during a loaded rescoring run. That
-  moved the margin from +8.2 to +6.1 in that run. The reported +8.2 is
-  what the harness executor reproduces whenever executions complete. The
-  margin's interval already spans zero. This fragility is an additional
-  reason not to over-read it.
+  moved by at most 0.51 points under the rescoring; the A3 contrasts
+  moved more (§5.2). One contrast is sensitive to executor wall-clock
+  timeouts under load. The SQL-only A3−A0 margin turns on a single task
+  (q356, card\_games). Its gold and predictions take \textasciitilde0.1
+  s of CPU. But they were interrupted by the 10-second wall-clock
+  deadline during a loaded rescoring run. That moved the margin from
+  +8.2 to +6.1 in that run. The reported +8.2 is what the harness
+  executor reproduces whenever executions complete; the interval already
+  spans zero, and this fragility is an additional reason not to
+  over-read it.
 \item
   \textbf{Drift power, defects, and scoring.} Fifty-one valid drift
   tasks yield ±5--12-point intervals. So small stale-memory effects in
@@ -1338,16 +1334,15 @@ validity}\label{limitations-and-threats-to-validity}
   corrected-label drift view scores against SQL-only corrected golds.
   Those golds are adjusted by the same operator transforms as the
   original golds. Each was validated by execution (§3.2, §5.4). An
-  unadjusted corrected view is not a fallback option. Its golds fail to
-  execute on renamed schemas. And it manufactured a spurious −15.4-point
+  unadjusted corrected view is not a fallback option: its golds fail to
+  execute on renamed schemas, and it manufactured a spurious −15.4-point
   drift effect in an earlier analysis of this study. Drift rescoring
   executes predictions and golds with a 90-second limit. The 15-second
   limit A6 used does not reproduce A6's own published drift contrasts on
   this machine (§3.2). The 15-second levels are lower by
   \textasciitilde4 points per arm: 77 against 87 passes for A0. The
-  operator mix itself is an author-chosen stress test: 23 of 60 renames.
-  The mix is not a sample from any observed distribution of schema
-  evolution.
+  operator mix is an author-chosen stress test (23 of 60 renames), not a
+  sample from any observed distribution of schema evolution.
 \item
   \textbf{Fairness notion.} The headline A1−A0 contrast is
   attempt-matched, not token-matched. A1 used 22\% more tokens than A0:
@@ -1368,7 +1363,7 @@ validity}\label{limitations-and-threats-to-validity}
   harness records it. We judge the risk to the conclusions low. The
   fingerprint analysis (§5.3) shows the same retrieval path served both
   A1 and A2. So the internal comparison between the variants is
-  unaffected. What the gap leaves open is the backend's identity. That
+  unaffected. What the gap leaves open is the backend's identity, which
   is why the treatment is described as similarity retrieval. We disclose
   it rather than guess. A related identifiability limit concerns
   retrieval itself. The traces record only each retrieved episode's
@@ -1405,8 +1400,8 @@ validity}\label{limitations-and-threats-to-validity}
   correct 24, A1 and A0 pass identically: 41.7\% each. That subset holds
   24 trajectories over 14 tasks, and it is descriptive only. Where the
   paired episode was incorrect, A1 trails A0 by 9.2 points
-  (−16.9\ldots+2.0). Both subsets are adversely selected. A task enters
-  them only if its Session-1 partner failed and was repaired. So neither
+  (−16.9\ldots+2.0). Both subsets are adversely selected: a task enters
+  them only if its Session-1 partner failed and was repaired, so neither
   figure is a causal retrieval effect. They show something narrower:
   even correct paired content, where it can be identified, delivered no
   measurable gain. The nulls reported here are therefore nulls for a
@@ -1438,11 +1433,11 @@ validity}\label{limitations-and-threats-to-validity}
 Under a frozen protocol, episodic failure memory did not help a
 Text-to-SQL agent on BIRD. The comparison was attempt-matched, with full
 token accounting. Scoring ran against both original and audited labels.
-The result holds in both variants of the retrieval design we test. It
-holds on two models, on structurally similar task pairs, and under
-drift. Under drift, stale memory also did not hurt. The study's one
-apparent win was not robust to corrected labels on the identical tasks:
-from +10.2 significant to +8.2 non-significant. Against the
+The result holds in both variants of the retrieval design we test, on
+two models, on structurally similar task pairs, and under drift. Under
+drift, stale memory also did not hurt. The study's one apparent win,
+generate-and-select, was not robust to corrected labels on the identical
+tasks: from +10.2 significant to +8.2 non-significant. Against the
 verifier-matched baseline it shrank to +1.3 points. Its replication
 under an enforced token cap was not significant on either label view. We
 read this less as a verdict on memory in principle than as a measurement

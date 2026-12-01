@@ -268,7 +268,7 @@ Third, \textbf{drift costs accuracy directly, and no stale-memory harm was obser
 
 \section{Conclusion}
 
-Under a frozen protocol, attempt-matched comparison with full token accounting, and both original and audited labels, episodic failure memory did not help a Text-to-SQL agent on BIRD: in both retrieval-design variants, on two models, on structurally similar task pairs, and under drift, where stale memory also did not hurt. The study's one apparent win was not robust to corrected labels on the identical tasks (from $+10.2$ significant to $+8.2$ non-significant), shrank to $+1.3$ points against the verifier-matched baseline, and its replication under an enforced token cap was not significant on either label view. We read this less as a verdict on memory in principle than as a measurement of where the burden of proof now sits. Claims that agent memory helps, and agent evaluation results generally, should survive corrected labels and whole-trajectory compute accounting before they are believed.
+Under a frozen protocol, attempt-matched comparison with full token accounting, and both original and audited labels, episodic failure memory did not help a Text-to-SQL agent on BIRD: in both retrieval-design variants, on two models, on structurally similar task pairs, and under drift, where stale memory also did not hurt. The study's one apparent win, generate-and-select, was not robust to corrected labels on the identical tasks (from $+10.2$ significant to $+8.2$ non-significant), shrank to $+1.3$ points against the verifier-matched baseline, and its replication under an enforced token cap was not significant on either label view. We read this less as a verdict on memory in principle than as a measurement of where the burden of proof now sits. Claims that agent memory helps, and agent evaluation results generally, should survive corrected labels and whole-trajectory compute accounting before they are believed.
 
 \section*{Artifact availability}
 
@@ -278,6 +278,7 @@ The study artifacts are released in a public repository (\url{https://github.com
 \bibliography{refs}
 
 \appendix
+\small
 \section{Prompts}
 
 All model calls in the harness are single user-turn messages; there is no separate system prompt. The templates below are reproduced verbatim from the released harness (\texttt{pilot.py} and \texttt{pilot\_lib.py}); \texttt{\{...\}} marks a runtime substitution exactly as it appears in the code.
